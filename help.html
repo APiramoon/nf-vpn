@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>آموزش و سؤالات متداول — NF VPN</title>
+<link rel="icon" href="/logo.png">
+<script async src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0b1020;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.1);--text:#f2f5ff;--hint:#98a3c7;--acc:#22d3ee;--acc2:#8b5cf6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;font-size:15px;line-height:1.9}
+.bgfx{position:fixed;inset:-20%;z-index:-1;filter:blur(70px);opacity:.55;pointer-events:none}
+.bgfx i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;animation:fl 22s ease-in-out infinite}
+.bgfx i:nth-child(1){background:#0e7490;top:-8%;right:-15%}.bgfx i:nth-child(2){background:#6d28d9;bottom:-10%;left:-20%;animation-delay:-9s}
+@keyframes fl{0%,100%{transform:none}50%{transform:translate(5%,6%) scale(1.07)}}
+.wrap{max-width:600px;margin:0 auto;padding:18px 14px 40px}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:50px;height:50px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.top b{display:block;font-size:19px;font-weight:900;line-height:1.35}.top small{color:var(--hint)}
+.segs{display:flex;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:5px;margin:16px 0 12px;position:sticky;top:8px;z-index:3;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.seg{flex:1;border:0;background:none;color:var(--hint);font:inherit;font-weight:800;padding:10px 6px;border-radius:14px;cursor:pointer}
+.seg.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 6px 20px rgba(34,211,238,.25)}
+.search{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;border-radius:16px;padding:12px 14px;margin-bottom:12px;outline:none}
+.search:focus{border-color:var(--acc)}
+.it{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:10px;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:up .35s ease-out both}
+@keyframes up{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.hd{display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;font-weight:800;font-size:15px;line-height:1.6}
+.hd .ic{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:12px;background:rgba(34,211,238,.12);font-size:18px}
+.hd .q{flex:1}.hd .ch{color:var(--hint);transition:transform .25s}
+.it.open .hd .ch{transform:rotate(180deg)}
+.bd{display:none;padding:0 16px 16px;white-space:pre-wrap;font-size:14.5px;color:#e4e8f7;border-top:1px solid var(--line);padding-top:12px}
+.it.open .bd{display:block}
+.bd a{color:var(--acc);text-decoration:none;font-weight:700;word-break:break-all}
+.bd code{background:rgba(255,255,255,.08);border-radius:6px;padding:1px 6px;font-size:13px;direction:ltr;unicode-bidi:embed}
+.bd b{color:#fff}
+.share{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--hint);cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:16px;padding:13px 8px;font-weight:800;font-size:14px;color:#fff}
+.b1{background:linear-gradient(135deg,var(--acc),#0891b2)}.b2{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.empty{color:var(--hint);text-align:center;margin:30px 0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111827;border:1px solid var(--line);border-radius:12px;padding:8px 16px;font-size:13.5px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<div class="bgfx"><i></i><i></i></div>
+<div class="wrap">
+  <div class="top"><img src="/logo.png" alt=""><div><b>آموزش و سؤالات متداول</b><small>هر چی لازمه بدونی درباره‌ی NF VPN</small></div></div>
+  <div class="segs"><button class="seg on" data-t="guides">📚 آموزش</button><button class="seg" data-t="faq">❓ سؤالات متداول</button></div>
+  <input class="search" id="q" placeholder="🔎 جستجو… (مثلاً آیفون، هشدار، حجم)">
+  <div id="list"><div class="empty">در حال بارگذاری…</div></div>
+  <div class="cta"><a class="btn b1" id="getcfg" href="/">🔑 گرفتن کانفیگ</a><a class="btn b2" id="ticket" href="#">🎫 سؤالم اینجا نیست</a></div>
+</div>
+<div class="toast" id="toast">لینک کپی شد ✅</div>
+<script>
+const $ = id => document.getElementById(id);
+const ALLOWED = /^(b|i|u|code|a|br)$/i;
+function safeHtml(s){ // bodies are ours, but keep only simple tags and make links clickable
+  const d = document.createElement("div"); d.innerHTML = s;
+  d.querySelectorAll("*").forEach(n => { if (!ALLOWED.test(n.tagName)) n.replaceWith(document.createTextNode(n.textContent)); else [...n.attributes].forEach(a => { if (!(n.tagName === "A" && a.name === "href")) n.removeAttribute(a.name); }); });
+  const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3 && /https?:\/\//.test(c.data)) { const span = document.createElement("span");
+      span.innerHTML = c.data.replace(/[&<>]/g, x => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[x])).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank">${u}</a>`); c.replaceWith(span); }
+    else if (c.nodeType === 1 && c.tagName !== "A") walk(c); }); };
+  walk(d); d.querySelectorAll("a").forEach(a => a.target = "_blank"); return d.innerHTML;
+}
+let DATA = {guides: [], faq: []}, TAB = (location.hash || "").startsWith("#faq") ? "faq" : "guides";
+const OPEN = decodeURIComponent((location.hash.split("/")[1] || ""));
+function tg(){ return window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null; }
+function openLink(u){ const t = tg(); try { if (t && /^https:\/\/t\.me\//.test(u)) { t.openTelegramLink(u); return; } } catch(e){} window.open(u, "_blank"); }
+document.addEventListener("click", e => { const a = e.target.closest("a"); if (a && a.href && /^https?:/.test(a.href) && !a.href.startsWith(location.origin + "/#")) { if (a.href.startsWith(location.origin) && !/t\.me/.test(a.href)) return; e.preventDefault(); openLink(a.href); } });
+function render(){
+  document.querySelectorAll(".seg").forEach(b => b.classList.toggle("on", b.dataset.t === TAB));
+  const q = $("q").value.trim().toLowerCase();
+  const items = (TAB === "faq" ? DATA.faq.map(f => ({id: f.id, icon: "❓", title: f.q, body: f.a})) : DATA.guides)
+    .filter(x => !q || (x.title + " " + x.body).toLowerCase().includes(q));
+  if (!items.length) { $("list").innerHTML = '<div class="empty">چیزی پیدا نشد؛ از «سؤالم اینجا نیست» بپرس 🙂</div>'; return; }
+  $("list").innerHTML = items.map((x, i) => `<div class="it ${(OPEN && x.id === OPEN) || (q && items.length <= 3) ? "open" : ""}" id="it-${x.id}" style="animation-delay:${i * 40}ms">` +
+    `<div class="hd" onclick="this.parentNode.classList.toggle('open')"><span class="ic">${x.icon}</span><span class="q">${x.title.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</span><span class="ch">▾</span></div>` +
+    `<div class="bd">${safeHtml(x.body)}<div><span class="share" onclick="share('${x.id}')">🔗 کپی لینک این بخش</span></div></div></div>`).join("");
+  if (OPEN) { const el = $("it-" + OPEN); if (el) setTimeout(() => el.scrollIntoView({behavior: "smooth", block: "start"}), 200); }
+}
+function share(id){ const u = location.origin + "/help#" + TAB + "/" + id; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { $("toast").style.display = "block"; setTimeout(() => $("toast").style.display = "none", 1600); }).catch(() => prompt("لینک:", u)); }
+document.querySelectorAll(".seg").forEach(b => b.onclick = () => { TAB = b.dataset.t; history.replaceState(null, "", "#" + TAB); render(); window.scrollTo({top: 0, behavior: "smooth"}); });
+$("q").oninput = render;
+try { const t = tg() || (window.Telegram && Telegram.WebApp); if (t) { t.ready(); t.expand(); t.setHeaderColor("#0b1020"); t.setBackgroundColor("#0b1020"); } } catch(e){}
+fetch("/help/api", {cache: "no-store"}).then(r => r.json()).then(d => { DATA = d;
+  if (d.bot) { $("ticket").href = "https://t.me/" + d.bot + "?start=ticket"; }
+  render(); }).catch(() => { $("list").innerHTML = '<div class="empty">بارگذاری نشد؛ اینترنتت رو چک کن.</div>'; });
+</script>
+</body>
+</html>

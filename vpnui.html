@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>VPN</title>
+<style>
+@font-face{font-family:'F-Baran';src:url('fonts/f-Baran.woff') format('woff');font-display:swap;size-adjust:116%}
+@font-face{font-family:'F-Bardiya_Bold';src:url('fonts/f-Bardiya_Bold.woff') format('woff');font-display:swap;size-adjust:104%}
+@font-face{font-family:'F-Davat';src:url('fonts/f-Davat.woff') format('woff');font-display:swap;size-adjust:116%}
+@font-face{font-family:'F-Elham';src:url('fonts/f-Elham.woff') format('woff');font-display:swap;size-adjust:104%}
+@font-face{font-family:'F-Elm';src:url('fonts/f-Elm.woff') format('woff');font-display:swap;size-adjust:104%}
+@font-face{font-family:'F-Esfehan_Bold';src:url('fonts/f-Esfehan_Bold.woff') format('woff');font-display:swap;size-adjust:104%}
+@font-face{font-family:'F-Helal';src:url('fonts/f-Helal.woff') format('woff');font-display:swap;size-adjust:104%}
+@font-face{font-family:'Plex';src:url('fonts/PlexArabic-400.woff') format('woff');font-weight:600;font-display:swap}
+/* English UI: Latin digits (the Persian fonts draw 0-9 as ۰-۹) */
+@font-face{font-family:'LDig';src:url('fonts/PlexArabic-400.woff') format('woff');font-weight:600;unicode-range:U+0030-0039}@font-face{font-family:'LDig';src:url('fonts/PlexArabic-500.woff') format('woff');font-weight:600;unicode-range:U+0030-0039}@font-face{font-family:'LDig';src:url('fonts/PlexArabic-600.woff') format('woff');font-weight:600;unicode-range:U+0030-0039}@font-face{font-family:'LDig';src:url('fonts/PlexArabic-600.woff') format('woff');font-weight:700;unicode-range:U+0030-0039}@font-face{font-family:'LDig';src:url('fonts/PlexArabic-600.woff') format('woff');font-weight:800;unicode-range:U+0030-0039}@font-face{font-family:'LDig';src:url('fonts/PlexArabic-600.woff') format('woff');font-weight:900;unicode-range:U+0030-0039}
+@font-face{font-family:'Plex';src:url('fonts/PlexArabic-500.woff') format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:'Plex';src:url('fonts/PlexArabic-700.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'Plex';src:url('fonts/PlexArabic-700.woff') format('woff');font-weight:800;font-display:swap}
+@font-face{font-family:'Plex';src:url('fonts/PlexArabic-700.woff') format('woff');font-weight:900;font-display:swap}
+@font-face{font-family:'Plex';src:url('fonts/PlexArabic-600.woff') format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:'Plex';src:url('fonts/PlexArabic-700.woff') format('woff');font-weight:700 900;font-display:swap}
+@font-face{font-family:'Sora';src:url('fonts/Sora.woff') format('woff');font-weight:100 800;font-display:swap}
+@font-face{font-family:'Mono';src:url('fonts/JetBrainsMono.woff') format('woff');font-weight:100 800;font-display:swap}
+:root{--fb:'Plex';--fh:'F-Bardiya_Bold';--on:#5fe3b0;--bad:#ff6b8a;--warn:#ffb15a;--mint:#5fe3b0;--plasma:#ffb15a;--nova:#ff6b8a;--vio:#a99bff;--sky:#6faeff;--nav:rgba(5,8,22,.94);--stars:.7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--fb),'Plex',"Vazirmatn",-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;font-size:15px;line-height:1.6;overflow:hidden;font-weight:700;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(560px 440px at 62% -8%,var(--bg2) 0%,transparent 70%),radial-gradient(460px 400px at 0% 108%,var(--accsoft),transparent 70%),linear-gradient(var(--bg),var(--bg) 100%)}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:var(--stars);z-index:0;
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 78% 9%,#fff6 50%,transparent 51%),radial-gradient(1.4px 1.4px at 55% 32%,#bfe9ff88 50%,transparent 51%),
+  radial-gradient(1px 1px at 30% 62%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 88% 48%,#fff6 50%,transparent 51%),radial-gradient(1.2px 1.2px at 8% 80%,#fff5 50%,transparent 51%),
+  radial-gradient(1px 1px at 66% 74%,#fff4 50%,transparent 51%),radial-gradient(1px 1px at 42% 6%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 93% 88%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 22% 40%,#fff4 50%,transparent 51%)}
+button{font:inherit;color:inherit;cursor:pointer}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:'Mono',ui-monospace,monospace;direction:ltr;unicode-bidi:embed}
+.mut{color:var(--hint)}
+
+/* tabs */
+.tab{position:fixed;inset:0 0 calc(76px + env(safe-area-inset-bottom)) 0;overflow-y:auto;overflow-x:hidden;display:none;z-index:1;-webkit-overflow-scrolling:touch}
+.tab.on{display:block;animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wrap{max-width:480px;margin:0 auto;padding:14px 18px 22px}
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ttl{font:800 26px/1.15 'Sora','Plex',sans-serif;letter-spacing:.4px}
+.ttl.fa{font-family:var(--fh),var(--fb),'Plex',sans-serif;font-weight:700;letter-spacing:0}
+.ttl small{display:block;font:600 13px var(--fb),'Plex',sans-serif;color:var(--hint);letter-spacing:0;margin-top:5px}
+.ibs{display:flex;gap:8px;flex:none}
+.ibtn{position:relative;min-width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;color:var(--text);font:700 12.5px 'Sora',sans-serif}
+.ibtn .dot,.navi .dot{position:absolute;top:8px;inset-inline-end:9px;width:8px;height:8px;border-radius:50%;background:var(--nova);box-shadow:0 0 8px var(--nova);display:none}
+.ann{margin-top:12px;background:var(--accsoft);border:1px solid var(--accline);border-radius:16px;padding:10px 14px;font-size:13.5px;white-space:pre-wrap}
+
+/* segmented control */
+.modeseg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:4px;margin:14px 0 0}
+.modeseg button{flex:1;border:0;background:none;color:var(--hint);font-weight:600;font-size:14px;padding:9px 4px;border-radius:12px;transition:all .2s}
+.modeseg button.on{background:var(--raise);color:var(--acc);box-shadow:inset 0 0 0 1px var(--accline)}
+.modeseg button.on[data-m=sub]{color:var(--plasma);box-shadow:inset 0 0 0 1px rgba(255,177,90,.38)}
+
+/* cards & bits */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;margin-top:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.c-mint{color:var(--mint);background:rgba(95,227,176,.1);border-color:rgba(95,227,176,.3)}
+.c-acc{color:var(--acc);background:var(--accsoft);border-color:var(--accline)}
+.c-pl{color:var(--plasma);background:rgba(255,177,90,.1);border-color:rgba(255,177,90,.3)}
+.c-nova{color:var(--nova);background:rgba(255,107,138,.1);border-color:rgba(255,107,138,.3)}
+.bar{height:6px;border-radius:6px;background:var(--card2);overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .6s}
+.btn{border:0;border-radius:16px;padding:14px 10px;font-weight:700;font-size:15px;color:var(--text);background:var(--raise)}
+.primary,.btnp{background:linear-gradient(180deg,var(--accl,#b9f4ff),var(--acc));color:var(--accink,#05202b);box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 10px 28px var(--glow)}
+.btnp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:15px;font-weight:700;font-size:16px}
+.btnp.off{background:rgba(255,107,138,.08);color:var(--nova);box-shadow:inset 0 0 0 1px rgba(255,107,138,.4)}
+.btnp.busy{background:var(--raise);color:var(--acc);box-shadow:inset 0 0 0 1px var(--accline)}
+.ghost{background:var(--raise)}
+.wide{width:100%;margin-top:10px}
+
+/* hero: a glass with "NF" in it — empty when off, fills with water while connecting, full when connected */
+.hero{position:relative;width:236px;height:236px;margin:8px auto 0}
+.hero svg.orb{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.power{position:absolute;inset:26px;border-radius:50%;padding:0;border:0;overflow:hidden;cursor:pointer;transition:box-shadow .5s,transform .15s;
+  -webkit-mask-image:-webkit-radial-gradient(white,black);
+  background:radial-gradient(circle at 50% 35%,var(--card2) 0%,#05070f 100%);
+  box-shadow:0 0 0 2px var(--accline),0 0 50px var(--glow),inset 0 0 30px rgba(0,0,0,.6)}
+.power:active{transform:scale(.95)}
+.power .water{position:absolute;left:0;right:0;bottom:0;height:0%;transition:height 1.6s cubic-bezier(.4,.1,.2,1)}
+.power .water i{position:absolute;left:0;bottom:100%;width:200%;height:22px;margin-bottom:-1px;background-repeat:repeat-x;background-size:50% 100%;
+  animation:wave 3.2s linear infinite}
+.power .water i.w2{opacity:.5;animation-duration:5s;animation-direction:reverse;height:26px}
+.power .water b{position:absolute;inset:0;display:block}
+@keyframes wave{to{transform:translateX(-50%)}}
+#center .power .water b{background:linear-gradient(180deg,var(--acc) 0%,var(--acc2) 100%);opacity:.85}
+#center .power .water i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath d='M0 11 C50 0 50 0 100 11 S150 22 200 11 V22 H0Z' fill='%237fe3ff'/%3E%3C/svg%3E");opacity:.85}
+#center.on .power .water b{background:linear-gradient(180deg,#5fe3b0 0%,#1f9d84 100%)}
+#center.on .power .water i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath d='M0 11 C50 0 50 0 100 11 S150 22 200 11 V22 H0Z' fill='%235fe3b0'/%3E%3C/svg%3E")}
+#center.busy .power .water{height:48%;animation:slosh 1.8s ease-in-out infinite}
+@keyframes slosh{50%{height:56%}}
+#center.on .power .water{height:84%}
+.power .nf{position:absolute;left:50%;top:50%;width:96px;height:64px;margin:-32px 0 0 -48px;z-index:2;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.power .nf .o{stroke:var(--acc);stroke-width:9;filter:drop-shadow(0 0 10px var(--glow));transition:stroke .6s}
+.power .nf .h{stroke:var(--bg);stroke-width:3.2;transition:stroke .6s,opacity .6s}
+#center.busy .power .nf .o{stroke:#fff}
+#center.on .power .nf .o{stroke:#fff;filter:drop-shadow(0 2px 8px rgba(0,0,0,.3))}
+#center.on .power .nf .h,#center.busy .power .nf .h{opacity:0}
+.power::after{content:"";position:absolute;top:8%;left:18%;width:40%;height:24%;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 40% 40%,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);pointer-events:none}
+#center.on .power{box-shadow:0 0 0 2px rgba(95,227,176,.6),0 0 80px rgba(95,227,176,.35),inset 0 0 30px rgba(0,0,0,.4)}
+#center.busy .power{animation:breath 1.4s ease-in-out infinite}
+@keyframes breath{50%{box-shadow:0 0 0 2px var(--accline),0 0 90px var(--glow),inset 0 0 30px rgba(0,0,0,.6)}}
+/* waves only move while there is water (battery) */
+#center:not(.on):not(.busy) .power .water i{animation:none;opacity:0}
+.status{text-align:center;font-size:16px;font-weight:700;margin-top:2px}
+#center.on .status{color:var(--mint)}
+.sub{color:var(--hint);font-size:13.5px;text-align:center;min-height:21px;margin-top:2px;padding:0 10px}
+.timer{display:none;text-align:center;font:600 15px/1.3 'Mono',monospace;font-variant-numeric:tabular-nums;color:var(--hint);letter-spacing:1px;direction:ltr;margin-top:5px;opacity:.85}
+#center.on .timer{color:var(--mint);opacity:1}
+.timer.show{display:block}
+
+/* server pill (home) */
+.srvdd{margin-top:12px}
+.ddhead{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:9px 12px;text-align:start}
+.ddhead .flag{width:38px;height:38px;border-radius:12px;background:var(--accsoft);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;flex:none}
+.ddhead .nm{flex:1;min-width:0;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddhead .nm small{display:block;font-size:11.5px;color:var(--hint);font-weight:600}
+.pg{font:600 12px 'Mono',monospace;direction:ltr;color:var(--hint)}
+.pg.good{color:var(--mint)}.pg.mid{color:var(--plasma)}.pg.bad{color:var(--nova)}
+.arr{color:var(--hint);display:flex}
+[dir=ltr] .arr{transform:scaleX(-1)}
+
+/* stats */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 9px;min-width:0}
+.mini small{display:block;font-size:11px;color:var(--hint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini b{display:block;font-size:14px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrow b{font-size:15px}
+.traffic{display:none}
+.traffic.show{display:block}
+.spd{display:flex;justify-content:space-between;align-items:center}
+.spd span{display:flex;align-items:center;gap:6px;font:600 14px 'Mono',monospace;direction:ltr}
+.spd .d{color:var(--acc)}.spd .u{color:var(--vio)}
+.spark{width:100%;height:54px;display:block;margin-top:6px}
+.tot{display:flex;justify-content:space-between;font-size:11.5px;color:var(--hint);margin-top:4px}
+.tot b{font:600 11.5px 'Mono',monospace;color:var(--text);direction:ltr;unicode-bidi:embed}
+
+/* subscription card */
+.subcard{display:none;align-items:center;gap:14px;cursor:pointer}
+.subcard.show{display:flex}
+.ring{width:84px;height:84px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px;line-height:1.2}
+.ring small{display:block;font-size:10px;color:var(--hint);font-weight:600}
+.subcard .who{font:700 17px 'Sora','Plex',sans-serif;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subcard .meta{font-size:12.5px;color:var(--hint);line-height:1.9;margin-top:4px}
+.subcard .meta b{color:var(--text)}
+
+/* servers tab */
+.srvlist{margin-top:12px}
+.sv{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);margin-top:8px;text-align:start}
+.sv .flag{width:40px;height:40px;border-radius:13px;background:var(--accsoft);border:1px solid var(--line);display:grid;place-items:center;font-size:21px;flex:none;color:var(--acc)}
+.sv .nm{flex:1;min-width:0}
+.sv .nm b{display:block;font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv .nm small{display:block;margin-top:3px}
+.sv .nm small .chip{padding:0 8px;font-size:10.5px;direction:ltr}
+.sv.sel{border-color:var(--accline);background:linear-gradient(180deg,var(--accsoft),var(--card));box-shadow:0 0 22px var(--accsoft)}
+.sv.on .flag{box-shadow:0 0 0 2px var(--mint)}
+.sv.best{border-style:solid;border-color:var(--accline)}
+.sig{display:flex;gap:2px;align-items:flex-end;height:14px;flex:none}
+.sig i{width:3px;border-radius:2px;background:var(--line)}
+.sig i:nth-child(1){height:4px}.sig i:nth-child(2){height:7px}.sig i:nth-child(3){height:10px}.sig i:nth-child(4){height:14px}
+.sig.good i{background:var(--mint)}.sig.mid i:nth-child(-n+3){background:var(--plasma)}.sig.bad i:nth-child(1){background:var(--nova)}
+.sv .pg{min-width:58px;text-align:left}
+.note{border-style:dashed;font-size:12.5px;padding:11px 14px}
+
+/* tools */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px;min-height:112px;text-align:start;display:block;width:100%}
+.tile:active,.srow:active,.sv:active,.ddhead:active{transform:scale(.98)}
+.tile .ti{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;margin-bottom:10px}
+.tile b{display:block;font-size:14px;font-weight:600;line-height:1.5}
+.tile small{display:block;font-size:11.5px;color:var(--hint);line-height:1.5}
+.tile .bd{position:absolute;top:12px;inset-inline-end:12px;display:none}
+.tile .bd.show,.tile em.show{display:inline-flex}
+.tile em{font-style:normal;position:absolute;top:12px;inset-inline-end:12px;display:none}
+.t1{background:var(--accsoft);color:var(--acc)}.t2{background:rgba(95,227,176,.1);color:var(--mint)}.t3{background:rgba(169,155,255,.12);color:var(--vio)}
+.t4{background:rgba(255,177,90,.1);color:var(--plasma)}.t5{background:rgba(255,107,138,.1);color:var(--nova)}.t6{background:rgba(111,174,255,.12);color:var(--sky)}
+
+/* settings */
+.sgroup{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:12px;overflow:hidden}
+.srow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:13px 14px;text-align:start;border-top:1px solid var(--line)}
+.srow:first-child{border-top:0}
+.srow .ti{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.srow .tx{flex:1;min-width:0}.srow .tx b{display:block;font-size:14.5px;font-weight:600}.srow .tx small{display:block;font-size:12px;color:var(--hint)}
+.srow em{font-style:normal;display:none}
+.srow em.show{display:inline-flex}
+.brand{display:flex;align-items:center;gap:12px;margin-top:14px}
+.brand img{width:54px;height:54px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.brand b{display:block;font:800 18px 'Sora','Plex',sans-serif}.brand small{color:var(--hint);font-size:12.5px}
+.dfoot{text-align:center;color:var(--hint);font-size:12px;margin-top:16px}
+
+/* bottom navigation */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;height:calc(76px + env(safe-area-inset-bottom));padding:0 6px env(safe-area-inset-bottom);
+  background:var(--nav);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;backdrop-filter:blur(12px)}
+.navi{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--hint);width:66px;padding:8px 0;border:0;background:none;border-radius:16px;transition:color .2s}
+.navi svg{width:22px;height:22px}
+.navi.on{color:var(--acc);background:linear-gradient(180deg,var(--accsoft),transparent);box-shadow:inset 0 0 0 1px var(--accline)}
+.navi.on::before{content:"";position:absolute;top:-1px;width:34px;height:2px;border-radius:2px;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+
+/* sheets */
+.sheet{position:fixed;inset:0;background:var(--shade);display:none;align-items:flex-end;justify-content:center;z-index:30;backdrop-filter:blur(4px)}
+.sheet.on{display:flex}
+.box{background:var(--sheet);border:1px solid var(--accline);border-bottom:0;border-radius:28px 28px 0 0;width:100%;max-width:480px;padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;
+  animation:up .26s cubic-bezier(.2,.9,.3,1);box-shadow:0 -20px 60px rgba(0,0,0,.45)}
+.box::before{content:"";display:block;width:42px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 12px}
+@keyframes up{from{transform:translateY(50px);opacity:.4}to{transform:none;opacity:1}}
+.box h3{margin:0 0 10px;font-size:18px;font-weight:700}
+.box ul{margin:0 0 16px;padding:0;padding-inline-start:18px}.box li{margin:7px 0}
+.closeb{width:100%;margin-top:10px;background:var(--raise)}
+.don{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:10px;text-align:start}
+.don i{font-style:normal;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:900;color:#fff;flex:none}
+.don b{display:block;font-size:15px}.don small{display:block;color:var(--hint);font-size:12px}
+.don span.go{margin-inline-start:auto;color:var(--hint);font-size:20px}
+.addr{direction:ltr;text-align:left;font-family:'Mono',monospace;font-size:12.5px;word-break:break-all;background:var(--card2);border:1px dashed var(--accline);border-radius:14px;padding:12px;margin:4px 0 14px;user-select:all}
+.warnnet{background:rgba(255,177,90,.1);border:1px solid rgba(255,177,90,.4);color:var(--plasma);border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:12px}
+.ths{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.th{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 6px;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.th.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--accline)}
+.th i{width:34px;height:34px;border-radius:50%;display:block}
+pre.log{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px;font:11px/1.5 'Mono',monospace;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;max-height:50vh;overflow:auto;margin:0 0 10px}
+.langs{display:flex;flex-direction:column;gap:8px}
+.lang{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:13px 14px;font-size:16px;font-weight:600;text-align:start}
+.lang.on{border-color:var(--acc);background:var(--accsoft)}
+.lang span{margin-inline-start:auto;color:var(--acc)}
+.bphint{font-size:13px;color:var(--hint);line-height:1.85;margin:0 0 6px}
+.bphint b{color:var(--text)}
+.bpsearch,.subinp{width:100%;background:var(--card2);border:1px solid var(--accline);color:inherit;font:inherit;border-radius:14px;padding:12px 13px;margin:8px 0;outline:none}
+.subinp{direction:ltr;font:600 13px 'Mono',monospace}
+.bplist{max-height:44vh;overflow:auto;margin:0 -4px;padding:0 4px}
+.bprow{display:flex;align-items:center;gap:11px;padding:9px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.bprow img,.bprow .noi{width:36px;height:36px;border-radius:10px;flex:none;background:var(--card)}
+.bprow .nm{flex:1;min-width:0}.bprow .nm b{display:block;font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bprow .nm small{display:block;font-size:11px;opacity:.6;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bprow .ck{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:14px;color:#04131a}
+.bprow.on .ck{background:var(--mint);border-color:transparent}
+.bprow .sg{font-size:10.5px;background:rgba(255,177,90,.15);color:var(--plasma);border-radius:99px;padding:0 7px;margin-inline-end:6px;font-weight:700;direction:rtl;display:inline-block}
+.subsum{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0;font-size:13.5px;line-height:1.9}
+.subsum .hid{opacity:.55;font-size:12px;text-decoration:line-through;direction:ltr;text-align:start}
+.shrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0}
+.sw{position:relative;width:52px;height:30px;border-radius:99px;background:var(--line);border:0;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{background:var(--mint)}
+[dir=rtl] .sw.on::after{transform:translateX(-22px)}[dir=ltr] .sw.on::after{transform:translateX(22px)}
+.shaddr{background:var(--card);border:1px dashed var(--accline);border-radius:16px;padding:12px 14px;margin:8px 0;font-size:14px}
+.shaddr .ad{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+.shaddr code{direction:ltr;font:700 14.5px 'Mono',monospace;letter-spacing:.3px;color:var(--acc)}
+.shaddr button{border:1px solid var(--line);background:var(--raise);border-radius:10px;padding:5px 10px;font-size:12.5px}
+.shtabs{display:flex;gap:6px;margin:12px 0 6px}.shtabs+.shtabs{margin-bottom:10px}
+.shtabs button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 4px;font-size:13px;font-weight:600}
+.shtabs button.on{background:var(--raise);color:var(--acc);border-color:var(--accline)}
+.shguide{font-size:13.5px;line-height:1.95;white-space:pre-line}.shguide b{font-weight:700}
+.shwarn{white-space:pre-line;font-size:12.5px;color:var(--hint);line-height:1.8;margin-top:10px;background:rgba(255,177,90,.08);border:1px solid rgba(255,177,90,.25);border-radius:14px;padding:8px 10px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:40;background:var(--shade);display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(6px)}
+.modal.on{display:flex}
+.mbox{background:linear-gradient(180deg,var(--sheet),var(--card2));border:1px solid var(--accline);border-radius:28px;width:100%;max-width:380px;padding:24px 20px 18px;text-align:center;
+  animation:pop .28s cubic-bezier(.2,1.3,.4,1);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+@keyframes pop{from{transform:scale(.88);opacity:0}to{transform:none;opacity:1}}
+.micon{width:66px;height:66px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;font-size:32px;background:var(--accsoft);border:1px solid var(--accline);box-shadow:0 0 30px var(--glow)}
+.mbox h3{margin:0 0 8px;font-size:18px;font-weight:700}
+.mbox p{margin:0 0 18px;color:var(--hint);white-space:pre-wrap;font-size:14.5px}
+.mbox p a{color:var(--acc);font-weight:700;text-decoration:none;direction:ltr;unicode-bidi:embed}
+.mbtns{display:flex;flex-direction:column;gap:8px}.mbtns .btn{width:100%}
+.dlbar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.dlbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .2s}
+.tg{background:linear-gradient(180deg,#56c1f5,#2aabee);color:#fff}
+.vip{background:linear-gradient(180deg,#ffd28a,#ff9a3d);color:#2a1500}
+.ben{width:100%;margin-top:10px;background:transparent;border:1px solid rgba(255,177,90,.45);color:var(--plasma)}
+
+/* full pages (support chat) */
+.page{position:fixed;inset:0;z-index:35;background:var(--bg);display:none;flex-direction:column}
+.page.on{display:flex;animation:fade .22s ease-out}
+.phead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card2)}
+.phead b{flex:1;font-size:17px;font-weight:700}
+[dir=ltr] .phead .ibtn:first-child svg{transform:scaleX(-1)}
+.chat{flex:1;overflow:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:8px;max-width:480px;width:100%;margin:0 auto}
+.msg{max-width:82%;padding:9px 12px;border-radius:16px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.6}
+.msg small{display:block;font-size:10.5px;opacity:.65;margin-top:3px;direction:ltr;text-align:left}
+.msg.u{align-self:flex-start;background:linear-gradient(180deg,var(--accl,#b9f4ff),var(--acc));color:var(--accink,#05202b);border-bottom-right-radius:5px}
+.msg.a{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.sys{align-self:center;background:transparent;color:var(--hint);font-size:12.5px;text-align:center}
+.composer{display:flex;gap:8px;padding:10px 12px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card2);max-width:480px;width:100%;margin:0 auto}
+.composer textarea{flex:1;resize:none;height:46px;max-height:120px;border-radius:14px;border:1px solid var(--accline);background:var(--card);color:var(--text);padding:11px 12px;font:inherit;font-size:14.5px;outline:none}
+.composer button{border:0;width:48px;border-radius:14px;background:linear-gradient(180deg,var(--accl,#b9f4ff),var(--acc));color:var(--accink,#05202b);display:grid;place-items:center}
+
+/* telegram proxies (tab) */
+.pxrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 12px;margin-bottom:9px;animation:up .25s ease-out}
+.pxrow .num{width:32px;height:32px;border-radius:11px;background:var(--accsoft);color:var(--acc);display:grid;place-items:center;font:700 13px 'Mono',monospace}
+.pxrow .inf{flex:1;min-width:0}.pxrow .inf b{display:block;font-size:14px;font-weight:600}
+.pxrow .inf small{display:block;color:var(--hint);font-size:11.5px;direction:ltr;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'Mono',monospace}
+.pxrow .ms{font:700 12.5px 'Mono',monospace;direction:ltr;min-width:58px;text-align:center;border-radius:10px;padding:4px 6px;background:var(--card2)}
+.pxrow .go{border:0;border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px;background:linear-gradient(180deg,#56c1f5,#2aabee);color:#fff}
+.pxinfo{color:var(--hint);font-size:13px;margin:12px 0;display:flex;align-items:center;gap:8px}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--acc);animation:rot .8s linear infinite;display:inline-block}
+
+/* splash */
+.splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;transition:opacity .45s;
+  background:radial-gradient(520px 420px at 60% -8%,#25205a 0%,transparent 70%),linear-gradient(#0a0d22,#04060f 70%)}
+.splash.hide{opacity:0;pointer-events:none}
+.splash .hero{width:230px;height:230px}
+.splash .hero img{position:absolute;inset:75px;width:80px;height:80px;border-radius:24px;box-shadow:0 0 50px rgba(127,227,255,.35);animation:pop .7s cubic-bezier(.2,1.2,.4,1) both}
+.sword{font:800 40px 'Sora',sans-serif;letter-spacing:12px;padding-left:12px;margin-top:8px;background:linear-gradient(180deg,#fff,#9fe6ff);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+.stag{color:#97a3c9;font-size:15px;margin-top:6px}
+.sbottom{width:220px;margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.supd{color:#97a3c9;font-size:12.5px;text-align:center}
+.sbar{width:100%;height:4px;border-radius:4px;background:rgba(150,190,255,.14);overflow:hidden}
+.sbar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#5cc8e8,#b9f4ff);box-shadow:0 0 10px #7fe3ff}
+.serr{display:none}
+
+.toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);background:var(--toastbg);color:var(--toastfg);padding:10px 16px;border-radius:14px;
+  font-size:14px;opacity:0;transition:all .25s;z-index:60;max-width:88vw;text-align:center;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+
+/* app font: headings and body can use different families (chosen in settings) */
+.status,.box h3,.mbox h3,.tile b,.srow .tx b,.btnp,.btn,.modeseg button,.navi,.ddhead .nm>span,.phead b,.brand small,.subcard .meta b,.don b,.lang,.th{font-family:var(--fh),var(--fb),'Plex',sans-serif}
+input,textarea,select{font-family:var(--fb),'Plex',sans-serif}
+.tot2{display:flex;justify-content:space-around;align-items:center;gap:10px}
+.tot2 span{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--hint)}
+.tot2 b{font:700 14px 'Mono',monospace;color:var(--text);direction:ltr;unicode-bidi:embed}
+.tot2 .d svg{color:var(--acc)}.tot2 .u svg{color:var(--vio)}
+.fonts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.fopt{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:10px 12px;text-align:start;display:flex;flex-direction:column;gap:2px;min-width:0}
+.fopt.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--accline);background:var(--accsoft)}
+.fopt .pv{font-size:19px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fopt small{font:600 11.5px 'Plex',sans-serif;color:var(--hint)}
+.fopt.wide{grid-column:1/-1}
+.imgpop{position:fixed;inset:0;z-index:45;background:rgba(2,4,12,.78);display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(6px)}
+.imgpop.on{display:flex}
+.ipbox{position:relative;max-width:440px;width:100%;animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
+.ipbox img{display:block;width:100%;max-height:78vh;object-fit:contain;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.ipx{position:absolute;top:-12px;inset-inline-end:-6px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,34,.9);color:#fff;font-size:17px;display:grid;place-items:center}
+
+.pxrow .bts{display:flex;gap:6px;flex:none}
+.pxrow .det{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-weight:600;font-size:12.5px;background:var(--raise);color:var(--text)}
+.pxf{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.pxf .k{color:var(--hint);font-size:12.5px;flex:none;min-width:58px}
+.pxf .v{flex:1;min-width:0;font:600 13px 'Mono',monospace;direction:ltr;text-align:left;word-break:break-all}
+.pxf button{flex:none;border:1px solid var(--line);background:var(--raise);border-radius:10px;padding:5px 10px;font-size:12px}
+.pg{unicode-bidi:isolate}
+
+/* everything bold & readable */
+small,.mut,.hint,p,input,textarea,button{font-weight:600}
+b,strong,h1,h2,h3,.ttl,.status{font-weight:800}
+
+/* ---- app background photo ---- */
+#bgimg{position:fixed;inset:0;z-index:0;display:none;background-size:cover;background-position:center;pointer-events:none}
+#bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,7,18,.50) 0%,rgba(4,7,18,.38) 40%,rgba(4,7,18,.78) 100%)}
+body.hasbg #bgimg{display:block}
+body.hasbg .stars{display:none}
+body.hasbg{--card:rgba(10,14,30,.62);--card2:rgba(8,11,24,.72);--raise:rgba(30,38,66,.66);--line:rgba(255,255,255,.13);--nav:rgba(5,8,22,.80)}
+body.hasbg .card,body.hasbg .sv,body.hasbg .ddhead,body.hasbg .tile,body.hasbg .modeseg,body.hasbg .nav{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body.hasbg .ttl,body.hasbg .status,body.hasbg .sub,body.hasbg .ttl small{text-shadow:0 1px 8px rgba(0,0,0,.55)}
+#bggrid h4{margin:14px 2px 8px;font-size:13.5px;color:var(--hint)}
+.bgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bgo{position:relative;height:150px;border-radius:16px;border:2px solid var(--line);overflow:hidden;padding:0;background:var(--card2) center/cover no-repeat;display:flex;align-items:flex-end;justify-content:center}
+.bgo.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--accsoft),0 0 18px var(--glow)}
+.bgo span{position:relative;z-index:1;width:100%;padding:16px 6px 6px;font-size:11.5px;color:#fff;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.75));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgo.on::after{content:"✓";position:absolute;top:6px;inset-inline-end:6px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#04101e;font:900 14px/24px sans-serif;text-align:center}
+.bgo.def{background:radial-gradient(90px 80px at 70% 10%,var(--bg2),transparent 70%),radial-gradient(80px 70px at 0% 100%,var(--accsoft),transparent 70%),var(--bg)}
+.bgo.own{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-style:dashed;color:var(--acc);font-size:30px}
+.bgo.own span{background:none;padding:0 6px;color:var(--text)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 7l4 4 5-6 5 6 4-4-2 12H5z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.2-2.9L3 3"/><path d="M15 9l6-6"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></symbol>
+  <symbol id="i-upd" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.2-2.2 1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2c0 4-2 7-5 9"/><path d="M6 9c1 2.5 3 4.5 6 5.5"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/></symbol>
+  <symbol id="i-sendmsg" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+  <linearGradient id="g-ring" x1="0" x2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ffd28a"/></linearGradient>
+  <radialGradient id="g-glow"><stop offset="0" stop-color="var(--acc)" stop-opacity=".22"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></radialGradient>
+  <linearGradient id="pg"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--acc2)"/></linearGradient>
+</defs></svg>
+<div class="stars"></div><div id="bgimg"></div>
+
+<div class="splash" id="splash">
+  <div class="hero"><svg class="orb" viewBox="0 0 250 250"><circle cx="125" cy="125" r="112" fill="none" stroke="rgba(150,205,255,.35)" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round" class="dots"/>
+    <g class="o1" style="animation:rot 10s linear infinite"><ellipse cx="125" cy="125" rx="104" ry="44" fill="none" stroke="rgba(127,227,255,.5)" stroke-width="2" transform="rotate(-28 125 125)"/><circle cx="196" cy="68" r="7" fill="#ffb15a"/></g>
+    <g class="o2" style="animation:rot 14s linear infinite reverse"><ellipse cx="125" cy="125" rx="104" ry="44" fill="none" stroke="rgba(169,155,255,.5)" stroke-width="2" transform="rotate(38 125 125)"/><circle cx="58" cy="182" r="6" fill="#d9d2ff"/></g>
+    <circle cx="168" cy="226" r="4" fill="#5fe3b0"/></svg><img src="logo.png" alt=""></div>
+  <div class="sword">NF VPN</div>
+  <div class="stag">اینترنت آزاد، با یه لمس.</div>
+  <div class="sbottom"><div class="sbar"><i id="sbar"></i></div><div class="supd" id="supd">در حال بروزرسانی…</div></div>
+  <div style="display:none"><svg><defs><linearGradient id="pg2"><stop id="pgA"/><stop id="pgB"/></linearGradient></defs><circle id="pval"/></svg>
+    <b id="pnum"></b><div id="sname"></div><div id="sstep"></div><div id="serr"><p id="serrmsg"></p><small id="serrdet"></small></div></div>
+</div>
+
+<!-- ============ HOME ============ -->
+<section class="tab on" id="t-home"><div class="wrap">
+  <div class="hdr">
+    <div class="ttl"><span id="appname">NF VPN</span><small id="hsub">اینترنت آزاد، با یه لمس</small></div>
+    <div class="ibs">
+      <button class="ibtn" onclick="langSheet(true)" aria-label="language"><svg class="i"><use href="#i-globe"/></svg><span id="langcode">FA</span></button>
+      <button class="ibtn" onclick="openNews()" aria-label="news"><svg class="i"><use href="#i-bell"/></svg><span class="dot" id="ndot"></span></button>
+    </div>
+  </div>
+  <div class="ann" id="ann" style="display:none"></div>
+  <div class="modeseg"><button data-m="free" onclick="setMode('free')">🎁 رایگان</button><button data-m="sub" onclick="setMode('sub')">👑 اشتراک من</button></div>
+
+  <div class="card subcard" id="subcard" onclick="subSheet(true)">
+    <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--line)" stroke-width="3"/><circle id="subring" cx="18" cy="18" r="15.5" fill="none" stroke="url(#g-ring)" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 100"/></svg><div id="subringt">—</div></div>
+    <div style="flex:1;min-width:0"><div class="row"><span class="who" id="subwho">—</span><span class="chip c-mint" id="subst">●</span></div>
+      <div class="meta" id="submeta"></div></div>
+  </div>
+
+  <div id="center">
+    <div class="hero"><svg class="orb" viewBox="0 0 250 250"><circle cx="125" cy="125" r="122" fill="url(#g-glow)"/></svg>
+      <button class="power" id="power" onclick="toggle()" aria-label="connect"><div class="water"><i></i><i class="w2"></i><b></b></div><svg class="nf" viewBox="0 0 96 64"><g class="o"><path d="M8 58V6l34 52V6"/><path d="M58 58V6h30M58 30h24"/></g><g class="h"><path d="M8 58V6l34 52V6"/><path d="M58 58V6h30M58 30h24"/></g></svg></button>
+    </div>
+    <div class="status" id="status">آماده‌ی اتصال</div>
+    <div class="sub" id="sub">برای وصل شدن دکمه رو بزن</div>
+    <div class="timer" id="timer">00:00:00</div>
+  </div>
+
+  <div class="srvdd" id="srvdd"><button class="ddhead" onclick="ddToggle(true)"><span class="flag" id="ddflag">🌐</span><span class="nm"><span id="ddname">🇺🇸 آمریکا</span><small id="ddproto"></small></span><span class="pg" id="ddping"></span><span class="arr"><svg class="i"><use href="#i-chev"/></svg></span></button></div>
+
+  <div class="card traffic" id="traffic">
+    <div class="tot2"><span class="d"><svg class="i"><use href="#i-down"/></svg>دانلود <b id="rx">0</b></span><span class="u"><svg class="i"><use href="#i-up"/></svg>آپلود <b id="tx">0</b></span></div>
+  </div>
+
+  <div class="card qrow">
+    <div class="row"><span class="mut" id="qlabel" style="font-size:13.5px">📦 حجم باقی‌مونده‌ی امروز</span><b id="quota">—</b></div>
+    <div class="bar"><i id="qbar"></i></div>
+  </div>
+  <div class="grid3">
+    <div class="mini" onclick="ddToggle(true)"><small>📍 لوکیشن</small><b id="loc">—</b></div>
+    <div class="mini"><small>⚡ پینگ</small><b id="ping" class="mono" style="text-align:start">—</b></div>
+    <div class="mini"><small id="dlabel">🔋 شارژ روزانه</small><b id="daily">—</b></div>
+  </div>
+</div></section>
+
+<!-- ============ SERVERS ============ -->
+<section class="tab" id="t-servers"><div class="wrap">
+  <div class="hdr"><div class="ttl fa">سرورها<small id="srvsub">—</small></div>
+    <div class="ibs"><button class="ibtn" onclick="srvReload()" aria-label="refresh"><svg class="i"><use href="#i-refresh"/></svg></button></div></div>
+  <div class="modeseg"><button data-m="free" onclick="setMode('free')">🎁 رایگان</button><button data-m="sub" onclick="setMode('sub')">👑 اشتراک من</button></div>
+  <div class="srvlist" id="srvlist"></div>
+  <div class="card note hidden" id="srvnote"></div>
+  <button class="btn wide hidden" id="srvadd" onclick="subSheet(true)">👑 افزودن اشتراک</button>
+</div></section>
+
+<!-- ============ TELEGRAM PROXIES ============ -->
+<section class="tab" id="t-proxy"><div class="wrap" id="pxpage">
+  <div class="hdr"><div class="ttl fa">پروکسی تلگرام<small>تست‌شده روی همین گوشی، مرتب بر اساس پینگ</small></div>
+    <div class="ibs"><button class="ibtn" onclick="pxRefresh(true)" aria-label="refresh"><svg class="i"><use href="#i-refresh"/></svg></button></div></div>
+  <div class="pxinfo" id="pxinfo"><span class="spin"></span> در حال پیدا کردن سریع‌ترین پروکسی‌ها برای اینترنت تو…</div>
+  <div id="pxlist"></div>
+  <p class="mut" style="font-size:12.5px;margin-top:14px;line-height:1.9">پروکسی‌ها روی همین گوشی تست می‌شن و به ترتیب کمترین پینگ مرتب می‌شن. هر چند وقت یه بار دوباره تست می‌شن و اونایی که از کار افتادن با پروکسی تازه عوض می‌شن. روی «اتصال» بزن تا توی تلگرام اضافه بشه.</p>
+</div></section>
+
+<!-- ============ TOOLS ============ -->
+<section class="tab" id="t-tools"><div class="wrap">
+  <div class="hdr"><div class="ttl fa">ابزارها<small>همه‌ی امکانات NF VPN یه جا</small></div></div>
+  <div class="tiles">
+    <button class="tile" onclick="subSheet(true)"><div class="ti t4"><svg class="i"><use href="#i-crown"/></svg></div><b>اشتراک من</b><small id="tsub">لینک ساب از هر جا</small></button>
+    <button class="tile" onclick="bypassSheet(true)"><span class="bd chip c-mint" id="bpcnt" style="display:none"></span><div class="ti t2"><svg class="i"><use href="#i-split"/></svg></div><b>برنامه‌های خارج از VPN</b><small>همراه‌بانک با VPN روشن</small></button>
+    <button class="tile" onclick="shareSheet(true)"><span class="bd chip c-mint" id="shon" style="display:none">ON</span><div class="ti t1"><svg class="i"><use href="#i-monitor"/></svg></div><b>اشتراک با کامپیوتر و گوشی</b><small>اینترنت بدون فیلتر روی بقیه‌ی دستگاه‌ها</small></button>
+    <button class="tile" onclick="tab('proxy')"><div class="ti t6"><svg class="i"><use href="#i-send"/></svg></div><b>پروکسی تلگرام</b><small id="tpx">بدون مصرف حجم</small></button>
+    <button class="tile" onclick="openHelp()"><div class="ti t3"><svg class="i"><use href="#i-book"/></svg></div><b>آموزش و سؤالات</b><small>قدم‌به‌قدم، با تصویر</small></button>
+    <button class="tile" onclick="openNews()"><div class="ti t1"><svg class="i"><use href="#i-spark"/></svg></div><b>تازه‌ها</b><small>تغییرات هر نسخه</small></button>
+    <button class="tile" onclick="supportPage(true)"><span class="bd chip c-mint" id="supbadge" style="display:none">پیام جدید</span><div class="ti t2"><svg class="i"><use href="#i-chat"/></svg></div><b>پشتیبانی</b><small>تیکت و گفت‌وگو</small></button>
+    <button class="tile" onclick="donate(true)"><div class="ti t5"><svg class="i"><use href="#i-heart"/></svg></div><b>حمایت از ما</b><small>ریالی · ترون · تتر · تون</small></button>
+  </div>
+</div></section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="tab" id="t-settings"><div class="wrap">
+  <div class="hdr"><div class="ttl fa">تنظیمات<small id="dstate">قطع</small></div></div>
+  <div class="brand"><img src="logo.png" alt=""><div><b id="dname">NF VPN</b><small id="dver">—</small></div></div>
+  <div class="sgroup">
+    <button class="srow" onclick="checkUpdate(true)"><span class="ti t1"><svg class="i"><use href="#i-upd"/></svg></span><span class="tx"><b>بررسی به‌روزرسانی</b><small id="uptxt">آخرین نسخه رو بگیر</small></span><em class="chip c-nova" id="upbadge" style="display:none">جدید</em></button>
+    <button class="srow" onclick="refresh()"><span class="ti t2"><svg class="i"><use href="#i-refresh"/></svg></span><span class="tx"><b>دریافت سرور جدید</b><small>اتصال دوباره با سرورهای تازه</small></span></button>
+  </div>
+  <div class="sgroup">
+    <button class="srow" onclick="langSheet(true)"><span class="ti t3"><svg class="i"><use href="#i-lang"/></svg></span><span class="tx"><b>زبان</b><small>فارسی · العربية · English</small></span></button>
+    <button class="srow" onclick="bgSheet(true)"><span class="ti t2"><svg class="i"><use href="#i-image"/></svg></span><span class="tx"><b>پس‌زمینه</b><small id="bgname">کیهانی (پیش‌فرض)</small></span></button>
+    <button class="srow" onclick="fontSheet(true)"><span class="ti t1"><svg class="i"><use href="#i-book"/></svg></span><span class="tx"><b>فونت برنامه</b><small id="fontname">—</small></span></button>
+    <button class="srow" onclick="themeSheet(true)"><span class="ti t4"><svg class="i"><use href="#i-palette"/></svg></span><span class="tx"><b>تغییر تم</b><small id="thname">—</small></span></button>
+  </div>
+  <div class="sgroup">
+    <button class="srow" onclick="shareApp()"><span class="ti t6"><svg class="i"><use href="#i-share"/></svg></span><span class="tx"><b>ارسال برنامه</b><small>برای دوستات بفرست</small></span></button>
+    <button class="srow" onclick="openLink(DATA.channel)"><span class="ti t1"><svg class="i"><use href="#i-send"/></svg></span><span class="tx"><b>کانال تلگرام ما</b><small>@NUFiLTER</small></span></button>
+    <button class="srow" onclick="logSheet(true)"><span class="ti t2"><svg class="i"><use href="#i-list"/></svg></span><span class="tx"><b>گزارش اتصال</b><small>برای پشتیبانی</small></span></button>
+    <button class="srow" onclick="aboutSheet(true)"><span class="ti t3"><svg class="i"><use href="#i-info"/></svg></span><span class="tx"><b>درباره‌ی برنامه</b><small>NF VPN</small></span></button>
+  </div>
+  <div class="dfoot" id="dfoot">نسخه‌ی —</div>
+</div></section>
+
+<nav class="nav">
+  <button class="navi on" data-t="home" onclick="tab('home')"><svg class="i"><use href="#i-home"/></svg>خانه</button>
+  <button class="navi" data-t="servers" onclick="tab('servers')"><svg class="i"><use href="#i-globe"/></svg>سرورها</button>
+  <button class="navi" data-t="proxy" onclick="tab('proxy')"><svg class="i"><use href="#i-send"/></svg>پروکسی</button>
+  <button class="navi" data-t="tools" onclick="tab('tools')"><svg class="i"><use href="#i-grid"/></svg>ابزارها<span class="dot" id="tdot"></span></button>
+  <button class="navi" data-t="settings" onclick="tab('settings')"><svg class="i"><use href="#i-gear"/></svg>تنظیمات<span class="dot" id="mdot"></span></button>
+</nav>
+<div id="drawer" class="hidden"></div><div id="shade" class="hidden"></div>
+
+<!-- ============ SHEETS ============ -->
+<div class="sheet" id="ben" onclick="if(event.target===this)showBen(false)"><div class="box">
+  <h3>💎 مزایای اشتراک ویژه</h3>
+  <ul id="benlist"></ul>
+  <button class="btn vip" style="width:100%" onclick="openLink(DATA.vip)">⭐ خرید اشتراک ویژه</button>
+  <button class="btn closeb" onclick="showBen(false)">بستن</button>
+</div></div>
+<div class="sheet" id="donsheet" onclick="if(event.target===this)donate(false)"><div class="box">
+  <h3>❤️ حمایت از برنامه</h3>
+  <p class="bphint">هزینه‌ی سرورها با حمایت شما پرداخت می‌شه تا این فیلترشکن رایگان بمونه. هر مبلغی کمک بزرگیه 🙏</p>
+  <div id="donlist"></div>
+  <button class="btn closeb" onclick="donate(false)">بستن</button>
+</div></div>
+<div class="sheet" id="langsheet" onclick="if(event.target===this)langSheet(false)"><div class="box">
+  <h3>🌐 Language / زبان / اللغة</h3>
+  <div class="langs">
+    <button class="lang" data-l="fa" onclick="setLang('fa')">🇮🇷 فارسی<span></span></button>
+    <button class="lang" data-l="ar" onclick="setLang('ar')">🇸🇦 العربية<span></span></button>
+    <button class="lang" data-l="en" onclick="setLang('en')">🇬🇧 English<span></span></button>
+  </div>
+  <button class="btn closeb" onclick="langSheet(false)">✕</button>
+</div></div>
+<div class="sheet" id="fontsheet" onclick="if(event.target===this)fontSheet(false)"><div class="box">
+  <h3>🔤 فونت برنامه</h3>
+  <div class="fonts" id="fontgrid"></div>
+  <button class="btn closeb" onclick="fontSheet(false)">بستن</button>
+</div></div>
+<div class="sheet" id="bgsheet" onclick="if(event.target===this)bgSheet(false)"><div class="box">
+  <h3>🏞 پس‌زمینه</h3>
+  <div id="bggrid"></div>
+  <input type="file" id="bgfile" accept="image/*" style="display:none" onchange="bgOwnFile(this)">
+  <button class="btn closeb" onclick="bgSheet(false)">بستن</button>
+</div></div>
+<div class="sheet" id="thsheet" onclick="if(event.target===this)themeSheet(false)"><div class="box">
+  <h3>🎨 انتخاب تم</h3>
+  <div class="ths" id="thgrid"></div>
+  <button class="btn closeb" onclick="themeSheet(false)">بستن</button>
+</div></div>
+<div class="sheet" id="subsheet" onclick="if(event.target===this)subSheet(false)"><div class="box">
+  <h3>👑 اشتراک من</h3>
+  <p class="bphint" id="subhint"></p>
+  <input class="subinp" id="suburl" placeholder="https://…/sub/…" autocomplete="off" spellcheck="false">
+  <div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="subPaste()">📋 چسباندن</button><button class="btn primary" style="flex:1.6" id="subaddb" onclick="subAdd()">✅ افزودن اشتراک</button></div>
+  <div id="subsum"></div>
+  <button class="btn closeb" onclick="subSheet(false)">بستن</button>
+</div></div>
+<div class="sheet" id="share" onclick="if(event.target===this)shareSheet(false)"><div class="box">
+  <h3>💻 اشتراک اینترنت با کامپیوتر و گوشی</h3>
+  <p class="bphint" id="shhint"></p>
+  <div class="shrow"><b id="shlabel">اشتراک‌گذاری</b><button class="sw" id="shsw" onclick="shareToggle()"></button></div>
+  <div class="shaddr" id="shaddr"></div>
+  <div class="shtabs"><button data-g="win" class="on" onclick="shareGuide('win')">🪟 ویندوز</button><button data-g="mac" onclick="shareGuide('mac')">💻 مک</button><button data-g="ios" onclick="shareGuide('ios')">🍏 آیفون</button></div>
+  <div class="shtabs" style="margin-top:0"><button data-g="and" onclick="shareGuide('and')">🤖 اندروید</button><button data-g="tg" onclick="shareGuide('tg')">✈️ تلگرام</button></div>
+  <div class="shguide" id="shguide"></div>
+  <div class="shwarn" id="shwarn"></div>
+  <button class="btn closeb" onclick="shareSheet(false)">بستن</button>
+</div></div>
+<div class="sheet" id="bypass" onclick="if(event.target===this)bypassSheet(false)"><div class="box">
+  <h3>🔀 برنامه‌های خارج از VPN</h3>
+  <p class="bphint" id="bphint"></p>
+  <button class="btn" style="width:100%;margin-bottom:4px" onclick="bypassSuggest()">✨ انتخاب خودکار بانک‌ها و برنامه‌های ایرانی</button>
+  <input class="bpsearch" id="bpq" placeholder="🔎 جستجوی برنامه…" oninput="bypassRender()">
+  <div class="bplist" id="bplist"><div style="text-align:center;opacity:.6;padding:20px">در حال خوندن برنامه‌ها…</div></div>
+  <button class="btn primary" style="width:100%;margin-top:12px" onclick="bypassSave()">✅ ذخیره</button>
+  <button class="btn closeb" onclick="bypassSheet(false)">بستن</button>
+</div></div>
+<div class="sheet" id="logsheet" onclick="if(event.target===this)logSheet(false)"><div class="box">
+  <h3>📋 گزارش اتصال</h3>
+  <pre class="log" id="logtext"></pre>
+  <button class="btn primary" style="width:100%" onclick="copyLog()">کپی گزارش (برای پشتیبانی)</button>
+  <button class="btn closeb" onclick="logSheet(false)">بستن</button>
+</div></div>
+<div class="sheet" id="about" onclick="if(event.target===this)aboutSheet(false)"><div class="box">
+  <h3>ℹ️ درباره‌ی برنامه</h3>
+  <p id="abouttext" class="bphint" style="font-size:14px"></p>
+  <button class="btn closeb" onclick="aboutSheet(false)">بستن</button>
+</div></div>
+<div class="modal" id="modal"><div class="mbox">
+  <div class="micon" id="micon">📢</div>
+  <h3 id="mtitle"></h3>
+  <p id="mtext"></p>
+  <div class="dlbar" id="mbar" style="display:none"><i id="mbari"></i></div>
+  <div class="mbtns" id="mbtns"></div>
+</div></div>
+<div class="page" id="suppage">
+  <div class="phead"><button class="ibtn" onclick="supportPage(false)" aria-label="back"><svg class="i"><use href="#i-back"/></svg></button><b>💬 پشتیبانی</b></div>
+  <div class="chat" id="chat"></div>
+  <div class="composer"><textarea id="supin" placeholder="پیامت رو بنویس…" maxlength="2000"></textarea><button onclick="supSend()" aria-label="send"><svg class="i"><use href="#i-sendmsg"/></svg></button></div>
+</div>
+<div class="sheet" id="pxsheet" onclick="if(event.target===this)sheet('pxsheet',false)"><div class="box">
+  <h3 id="pxsh">🛰 مشخصات پروکسی</h3>
+  <div id="pxdet"></div>
+  <button class="btn primary" style="width:100%;margin-top:6px" id="pxgo">✈️ اتصال در تلگرام</button>
+  <button class="btn closeb" onclick="sheet('pxsheet',false)">بستن</button>
+</div></div>
+<div class="imgpop" id="imgpop" onclick="popImgClose()"><div class="ipbox"><img id="ipimg" alt=""><button class="ipx" aria-label="close">✕</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- languages: fa (default), ar, en ---------- */
+const I18N = {fa: {"best": "اتصال به بهترین کانفیگ", "sub_hint": "اگه از ما یا <b>هر جای دیگه</b> اشتراک خریدی، لینک سابت رو اینجا بذار. همه‌ی کانفیگ‌هات <b>با همون اسم و پرچم</b> توی برنامه میاد و حجم و زمان باقی‌مونده‌ت رو می‌بینی. خط‌های اطلاعاتی (حجم، روز، «هر روز آپدیت کنید» و…) اضافه نمی‌شن. 🔄 اشتراکت خودکار به‌روز می‌شه.", "sh_hint": "با این گزینه اینترنتِ <b>بدون فیلترِ</b> این گوشی رو روی <b>کامپیوتر، لپ‌تاپ، آیفون یا یه گوشی اندروید دیگه</b> هم داری. کافیه اون دستگاه به <b>هات‌اسپات این گوشی</b> (یا همون وای‌فایی که این گوشی بهش وصله) وصل باشه؛ روی اون دستگاه هیچ برنامه‌ای لازم نیست.", "sh_and": "<b>۱.</b> هات‌اسپات این گوشی رو روشن کن و گوشی دوم رو بهش وصل کن (یا هر دو به یه وای‌فای).\n<b>۲.</b> توی NF VPN وصل شو و «اشتراک‌گذاری» رو روشن کن.\n<b>۳.</b> گوشی دوم: <b>تنظیمات ← Wi-Fi</b> ← روی اسم همین شبکه نگه دار (یا ⚙️ کنارش) ← <b>ویرایش شبکه / Modify</b>\n<b>۴.</b> <b>گزینه‌های پیشرفته</b> ← <b>پروکسی (Proxy) ← دستی (Manual)</b>\n<b>۵.</b> Hostname: {ip}  —  Port: {http}  ← <b>ذخیره</b>\n✅ مرورگر و بیشتر برنامه‌ها حالا بدون فیلتر باز می‌شن.\n\n💡 اگه گوشی دوم هم اندرویده، ساده‌تر اینه که خود NF VPN رو روش نصب کنه 😉\n✈️ برای تلگرام تب «تلگرام» رو ببین.", "sh_ios": "<b>۱.</b> هات‌اسپات این گوشی رو روشن کن و آیفون رو بهش وصل کن (یا هر دو به یه وای‌فای).\n<b>۲.</b> توی NF VPN وصل شو و «اشتراک‌گذاری» رو روشن کن.\n<b>۳.</b> آیفون: <b>Settings ← Wi-Fi</b> ← دکمه‌ی <b>ⓘ</b> کنار اسم همین شبکه\n<b>۴.</b> پایین صفحه <b>Configure Proxy ← Manual</b>\n<b>۵.</b> Server: {ip}  —  Port: {http}  ← <b>Save</b>\n✅ سافاری و بیشتر برنامه‌های آیفون حالا بدون فیلتر باز می‌شن.\n\n✈️ تلگرام آیفون پروکسی وای‌فای رو نمی‌خونه؛ تب «تلگرام» رو ببین.\n⚠️ بعد از استفاده، Configure Proxy رو برگردون روی <b>Off</b>.", "sh_win": "<b>۱.</b> هات‌اسپات گوشی رو روشن کن و کامپیوتر رو بهش وصل کن (یا هر دو به یه وای‌فای).\n<b>۲.</b> توی NF VPN وصل شو و «اشتراک‌گذاری» رو روشن کن.\n<b>۳.</b> ویندوز: <b>Settings ← Network & Internet ← Proxy</b>\n<b>۴.</b> بخش <b>Manual proxy setup</b> ← <b>Set up / Edit</b> ← <b>Use a proxy server</b> رو روشن کن.\n<b>۵.</b> Address: {ip}  —  Port: {http}  ← <b>Save</b>\n✅ تموم! مرورگر و بیشتر برنامه‌های کامپیوتر حالا از VPN گوشی رد می‌شن.\n\n⚠️ وقتی کارت تموم شد، توی همون صفحه <b>Use a proxy server</b> رو خاموش کن، وگرنه کامپیوتر بدون گوشی اینترنت نداره.", "sh_mac": "<b>۱.</b> هات‌اسپات گوشی رو روشن کن و مک رو بهش وصل کن (یا هر دو به یه وای‌فای).\n<b>۲.</b> توی NF VPN وصل شو و «اشتراک‌گذاری» رو روشن کن.\n<b>۳.</b> <b>System Settings ← Wi-Fi</b> ← کنار اسم شبکه <b>Details</b> ← <b>Proxies</b>\n<b>۴.</b> <b>Web proxy (HTTP)</b> و <b>Secure web proxy (HTTPS)</b> رو روشن کن و برای هر دو بنویس: Server: {ip}  —  Port: {http}\n<b>۵.</b> <b>OK</b> بزن ✅\n\n⚠️ بعد از استفاده این دو گزینه رو خاموش کن.", "sh_tg": "تلگرام (آیفون، اندروید یا دسکتاپ) پروکسی وای‌فای رو نمی‌خونه؛ این‌طوری تنظیمش کن:\n<b>۱.</b> دستگاه رو به هات‌اسپات این گوشی وصل کن و توی NF VPN «اشتراک‌گذاری» رو روشن کن.\n<b>۲.</b> تلگرام گوشی: <b>Settings ← Data and Storage ← Proxy ← Add Proxy</b>\n   تلگرام دسکتاپ: <b>Settings ← Advanced ← Connection type ← Use custom proxy</b>\n<b>۳.</b> نوع <b>SOCKS5</b>  —  Server: {ip}  —  Port: {socks}  ← <b>Save</b> ✅", "sh_warn": "🔒 فقط دستگاه‌هایی که به هات‌اسپات یا وای‌فای خودت وصلن می‌تونن استفاده کنن. روی وای‌فای عمومی (کافه، دانشگاه) روشنش نکن.\n📦 مصرف کامپیوتر هم از حجم روزانه‌ی همین گوشی کم می‌شه.\n🔋 گوشی باید روشن و به VPN وصل بمونه.", "bp_hint": "برنامه‌هایی که تیک بزنی <b>از VPN رد نمی‌شن</b> و با اینترنت عادی و آی‌پی ایران وصل می‌شن؛ مثل همراه‌بانک‌ها، درگاه پرداخت، اسنپ و دیوار. بقیه‌ی برنامه‌ها مثل قبل از VPN رد می‌شن."}, ar: {"مشکی‌قرمز": "أسود وأحمر", "سایبرپانک": "سايبربانك", "شفق قطبی": "الشفق القطبي", "آتش و یخ": "نار وجليد", "مشکی‌طلایی": "أسود وذهبي", "فیروزه‌ای": "فيروزي", "رندوم": "عشوائي", "در حال بروزرسانی…": "جارٍ التحديث…", "در حال بررسی سرعت سرورها…": "جارٍ فحص سرعة الخوادم…", "برای دانلود آپدیت اول وصل می‌شیم…": "سنتصل أولاً لتنزيل التحديث…", "اول به VPN وصل شو، بعد دوباره «اپدیت» رو بزن.": "اتصل بالـVPN أولاً، ثم اضغط «تحديث» مرة أخرى.", " از ": " من ", " مگ": " ميغا", " پروکسی فعال — در حال تست بقیه…": " بروكسي نشط — جارٍ اختبار البقية…", " پروکسی فعال، مرتب‌شده بر اساس پینگ": " بروكسي نشط، مرتبة حسب البينغ", " گیگ": " غيغا", " گیگ رایگان، فقط با یه دکمه وصل شو!\n\n": " غيغا مجاناً، اتصل بزر واحد فقط!\n\n", ") رو داری.": ").", "<br>فیلترشکن رایگان با یه دکمه؛ هر روز حجم رایگان خودکار شارژ می‌شه.": "<br>VPN مجاني بزر واحد؛ يتم شحن الحجم المجاني تلقائياً كل يوم.", "<br>نسخه‌ی ": "<br>الإصدار ", "best": "الاتصال بأفضل خادم", "؛ سرور بعدی…": "؛ الخادم التالي…", "آبی شب": "أزرق الليل", "آخرین نسخه (": "لديك أحدث إصدار (", "آدرس کپی شد ✅": "تم نسخ العنوان ✅", "آماده‌ی اتصال": "جاهز للاتصال", "اتصال": "اتصال", "اتصال برقرار نشد": "تعذّر الاتصال", "اتصال به ": "الاتصال بـ ", "اتصال به بهترین کانفیگ…": "الاتصال بأفضل خادم…", "اتصال خودکار": "اتصال تلقائي", "اجازه داده نشد": "لم يتم منح الإذن", "ادامه": "متابعة", "ارسال برنامه": "مشاركة التطبيق", "ارسال نشد؛ دوباره امتحان کن": "لم يُرسل؛ حاول مرة أخرى", "اقیانوسی": "محيطي", "الان سروری در دسترس نیست": "لا يوجد خادم متاح الآن", "این روش به‌زودی فعال می‌شه": "هذه الطريقة ستتوفر قريباً", "این سرور جواب نداد": "هذا الخادم لم يستجب", "اینترنتت رو چک کن و دوباره امتحان کن.\nمی‌تونی از لینک دانلود هم نسخه‌ی جدید رو بگیری.": "تحقق من الإنترنت وحاول مرة أخرى.\nيمكنك أيضاً تنزيل الإصدار الجديد من رابط التنزيل.", "اینترنتت رو چک کن و دوباره بزن": "تحقق من الإنترنت واضغط مرة أخرى", "اینترنتت رو چک کن؛ اگه درست نشد از «گزارش» برای پشتیبانی بفرست": "تحقق من الإنترنت؛ إن لم ينجح أرسل «السجل» إلى الدعم", "باشه": "حسناً", "برای اتصال، اجازه‌ی VPN رو تأیید کن و دوباره دکمه رو بزن": "للاتصال، وافق على إذن VPN واضغط الزر مرة أخرى", "برای وصل شدن دکمه رو بزن": "اضغط الزر للاتصال", "بررسی به‌روزرسانی": "التحقق من التحديثات", "بررسی ممکن نشد؛ اینترنتت رو چک کن": "تعذّر التحقق؛ تحقق من الإنترنت", "بستن": "إغلاق", "بعداً": "لاحقاً", "به هیچ سروری وصل نشد": "تعذّر الاتصال بأي خادم", "به‌روز هستی": "التطبيق محدّث", "به‌زودی": "قريباً", "تتر (USDT)": "تيثر (USDT)", "تتر BEP20": "تيثر BEP20", "ترون (TRX)": "ترون (TRX)", "تغییر تم": "تغيير السمة", "تون‌کوین (TON)": "تون كوين (TON)", "جدید": "جديد", "جهت ارتقای سرعت و کیفیت ، از منوی کشویی برنامه را اپدیت کنید": "لتحسين السرعة والجودة، حدّث التطبيق من القائمة الجانبية", "جهت حمایت از برنامه در کانال تلگرام جوین شوید\nT.me/NUFiLTER": "لدعم التطبيق، انضم إلى قناتنا على تيليجرام\nT.me/NUFiLTER", "حجم امروزت تموم شده": "انتهى حجم اليوم", "حجم امروزت تموم شده؛ فردا دوباره شارژ می‌شه": "انتهى حجم اليوم؛ سيُشحن غداً من جديد", "حمایت از برنامه": "دعم التطبيق", "حمایت از ما": "ادعمنا", "حمایت با ": "الدعم عبر ", "حمایت ریالی": "دعم بالريال", "خطا: ": "خطأ: ", "خطای برنامه": "خطأ في التطبيق", "خطای داخلی برنامه": "خطأ داخلي في التطبيق", "دانلود شد؛ در صفحه‌ی بعد «نصب» رو بزن": "تم التنزيل؛ اضغط «تثبيت» في الصفحة التالية", "دانلود نشد": "فشل التنزيل", "در حال آماده‌سازی…": "جارٍ التحضير…", "در حال اتصال به سرور…": "جارٍ الاتصال بالخادم…", "در حال اتصال…": "جارٍ الاتصال…", "در حال بررسی دوباره‌ی پروکسی‌ها…": "جارٍ إعادة فحص البروكسيات…", "در حال بررسی سرعت اتصال…": "جارٍ فحص سرعة الاتصال…", "در حال بررسی سرعت…": "جارٍ فحص السرعة…", "در حال بررسی…": "جارٍ التحقق…", "در حال دانلود نسخه‌ی جدید": "جارٍ تنزيل الإصدار الجديد", "در حال دانلود…": "جارٍ التنزيل…", "در حال دریافت سرور…": "جارٍ جلب الخادم…", "در حال ساخت کانفیگ اختصاصی روی سرور…": "جارٍ إنشاء إعدادك الخاص على الخادم…", "در حال وصل شدن به سرور…": "جارٍ الاتصال بالخادم…", "در حال پیدا کردن بهترین سرور…": "جارٍ البحث عن أفضل خادم…", "در حال پیدا کردن سریع‌ترین پروکسی‌ها برای اینترنت تو…": "جارٍ البحث عن أسرع البروكسيات لشبكتك…", "در حال پیدا کردن سریع‌ترین پروکسی‌ها…": "جارٍ البحث عن أسرع البروكسيات…", "درباره‌ی برنامه": "حول التطبيق", "دریافت سرور جدید": "جلب خادم جديد", "دریافت سرور ممکن نشد": "تعذّر جلب خادم", "رز": "وردي", "روشن": "فاتح", "زمردی": "زمردي", "سؤال یا مشکلت رو بنویس؛ جواب پشتیبانی همین‌جا نشون داده می‌شه 🙂": "اكتب سؤالك أو مشكلتك؛ سيظهر رد الدعم هنا 🙂", "سرور جواب نداد": "الخادم لم يستجب", "سلطنتی": "ملكي", "شبکه‌ی BNB Smart Chain — BEP20": "شبكة BNB Smart Chain — BEP20", "شبکه‌ی TON": "شبكة TON", "شبکه‌ی TRON — TRC20": "شبكة TRON — TRC20", "صفحه‌ی اصلی": "الرئيسية", "طلایی": "ذهبي", "غروب": "غروب", "فردا خودکار شارژ می‌شه": "سيُشحن تلقائياً غداً", "فعلاً پروکسی فعالی پیدا نشد؛ کمی بعد دوباره امتحان کن": "لم يُعثر على بروكسي نشط حالياً؛ حاول بعد قليل", "فقط روی این شبکه واریز کن؛ واریز روی شبکه‌ی دیگه از بین می‌ره:": "أرسل على هذه الشبكة فقط؛ الإرسال على شبكة أخرى سيضيع:", "قطع": "غير متصل", "متصل ✅": "متصل ✅", "نئونی": "نيون", "نسخه‌ی ": "الإصدار ", "نسخه‌ی جدید ": "إصدار جديد ", "نسخه‌ی فعلی تو: ": "إصدارك الحالي: ", "نسخه‌ی —": "الإصدار —", "هر روز ": "كل يوم ", "هزینه‌ی سرورها با حمایت شما پرداخت می‌شه تا این فیلترشکن رایگان بمونه. هر مبلغی کمک بزرگیه 🙏": "تُدفع تكاليف الخوادم بدعمكم ليبقى هذا الـVPN مجانياً. أي مبلغ يُعد مساعدة كبيرة 🙏", "وصل شدی ✅": "تم الاتصال ✅", "٪": "٪", "پاسخ نامعتبر از سرور": "رد غير صالح من الخادم", "پرداخت با کارت بانکی (درگاه ترونادو)": "الدفع بالبطاقة البنكية الإيرانية (بوابة ترونادو)", "پروکسی": "بروكسي", "پروکسی تلگرام": "بروكسي تيليجرام", "پروکسی‌ها روی همین گوشی تست می‌شن و به ترتیب کمترین پینگ مرتب می‌شن. هر چند وقت یه بار دوباره تست می‌شن و اونایی که از کار افتادن با پروکسی تازه عوض می‌شن. روی «اتصال» بزن تا توی تلگرام اضافه بشه.": "تُختبر البروكسيات على هاتفك نفسه وتُرتب من الأقل بينغاً. يُعاد اختبارها بين حين وآخر ويُستبدل المتوقف منها ببروكسي جديد. اضغط «اتصال» لإضافته إلى تيليجرام.", "پشتیبانی": "الدعم", "پنهان کردن": "إخفاء", "پیام جدید": "رسالة جديدة", "پیامت رو بنویس…": "اكتب رسالتك…", "کانال تلگرام ما": "قناتنا على تيليجرام", "تازه‌ها و تغییرات": "الجديد والتغييرات", "آموزش و سؤالات متداول": "الشروحات والأسئلة الشائعة", "کمی بعد دوباره امتحان کن": "حاول مرة أخرى بعد قليل", "کهکشانی": "مجرّي", "کپی گزارش (برای پشتیبانی)": "نسخ السجل (للدعم)", "گزارش اتصال": "سجل الاتصال", "گزارش کپی شد؛ برای پشتیبانی بفرست": "تم نسخ السجل؛ أرسله إلى الدعم", "۰٪": "٠٪", "ℹ️ درباره‌ی برنامه": "ℹ️ حول التطبيق", "♾ بدون محدودیت حجم روزانه": "♾ بدون حد يومي للحجم", "⚡ پینگ": "⚡ البينغ", "⚪️ قطع": "⚪️ غير متصل", "✈️ عضویت در کانال": "✈️ الانضمام إلى القناة", "✈️ کانال: ": "✈️ القناة: ", "❤️ حمایت از برنامه": "❤️ دعم التطبيق", "❤️ حمایت از ما": "❤️ ادعمنا", "⬆️ اپدیت کن": "⬆️ تحديث", "⬆️ دانلود و نصب": "⬆️ تنزيل وتثبيت", "⭐ خرید اشتراک ویژه": "⭐ شراء اشتراك مميز", "🇺🇸 آمریکا": "🇺🇸 أمريكا", "🌍 لوکیشن‌های بیشتر": "🌍 مواقع أكثر", "🌐 دانلود با مرورگر": "🌐 التنزيل عبر المتصفح", "🎁 رایگان": "🎁 مجاني", "🎉 سرورهای جدید اضافه شد!": "🎉 تمت إضافة خوادم جديدة!", "🎨 انتخاب تم": "🎨 اختر السمة", "💎 مزایای اشتراک ویژه": "💎 مزايا الاشتراك المميز", "💬 پشتیبانی": "💬 الدعم", "💬 پشتیبانی اختصاصی": "💬 دعم مخصص", "📋 کپی آدرس": "📋 نسخ العنوان", "📋 گزارش": "📋 السجل", "📋 گزارش اتصال": "📋 سجل الاتصال", "📍 لوکیشن": "📍 الموقع", "📥 دانلود: ": "📥 التنزيل: ", "📦 حجم باقی‌مونده‌ی امروز": "📦 الحجم المتبقي اليوم", "🔄 تلاش دوباره": "🔄 إعادة المحاولة", "🔄 دوباره": "🔄 مرة أخرى", "🔋 شارژ روزانه": "🔋 الشحن اليومي", "🔒 اتصال پایدارتر حتی در ساعات شلوغ": "🔒 اتصال أكثر استقراراً حتى في أوقات الذروة", "🚀 سرعت بسیار بالاتر": "🚀 سرعة أعلى بكثير", "🚀 فیلترشکن رایگان ": "🚀 VPN مجاني ", "🛰 پروکسی تلگرام": "🛰 بروكسي تيليجرام", "🟡 در حال اتصال": "🟡 جارٍ الاتصال", "🟢 متصل": "🟢 متصل", "آمریکا": "أمريكا", "زبان": "اللغة", "🌐 زبان": "🌐 اللغة", "اینترنت آزاد، با یه لمس": "إنترنت حر بلمسة واحدة", "اینترنت آزاد، با یه لمس.": "إنترنت حر بلمسة واحدة.", "سرورها": "الخوادم", "پروکسی تلگرام": "بروكسي تيليجرام", "تست‌شده روی همین گوشی، مرتب بر اساس پینگ": "مختبرة على هاتفك، مرتبة حسب البينغ", "ابزارها": "الأدوات", "همه‌ی امکانات NF VPN یه جا": "كل ميزات NF VPN في مكان واحد", "لینک ساب از هر جا": "رابط اشتراك من أي مكان", "همراه‌بانک با VPN روشن": "تطبيقات البنوك مع تشغيل الـVPN", "اشتراک با کامپیوتر و گوشی": "المشاركة مع الكمبيوتر والهاتف", "اینترنت بدون فیلتر روی بقیه‌ی دستگاه‌ها": "إنترنت غير محجوب على أجهزتك الأخرى", "بدون مصرف حجم": "دون استهلاك الحجم", "آموزش و سؤالات": "الشروحات والأسئلة", "قدم‌به‌قدم، با تصویر": "خطوة بخطوة مع الصور", "تازه‌ها": "الجديد", "تغییرات هر نسخه": "تغييرات كل إصدار", "تیکت و گفت‌وگو": "تذاكر ومحادثة", "ریالی · ترون · تتر · تون": "ريال · ترون · تيثر · تون", "تنظیمات": "الإعدادات", "آخرین نسخه رو بگیر": "احصل على أحدث إصدار", "اتصال دوباره با سرورهای تازه": "إعادة الاتصال بخوادم جديدة", "فارسی · العربية · English": "فارسی · العربية · English", "برای دوستات بفرست": "أرسله لأصدقائك", "برای پشتیبانی": "للدعم", "خانه": "الرئيسية", "👑 افزودن اشتراک": "👑 إضافة اشتراك", "دانلود این جلسه:": "تنزيل هذه الجلسة:", "آپلود:": "الرفع:", "قطع اتصال": "قطع الاتصال", "متصل و امن 🔒": "متصل وآمن 🔒", "اتصال خودکار به سریع‌ترین": "اتصال تلقائي بالأسرع", "هر بار بهترین سرور انتخاب می‌شه": "يتم اختيار أفضل خادم كل مرة", "پیشنهادی": "مقترح", "رایگان": "مجاني", "مرتب بر اساس پینگ": "مرتبة حسب البينغ", "خط اطلاعاتی": "أسطر معلومات", "مثل": "مثل", "نشون داده نمی‌شن": "لا تظهر", "از ": "من ", "باقی‌مونده": "متبقي", "به‌روز شده": "تم التحديث", "همین الان": "الآن", " دقیقه پیش": " دقيقة مضت", " پروکسی فعال": " بروكسي نشط", "کیهانی": "كوني", "📍 لوکیشن": "📍 الموقع", "⬆️ دریافت نسخه‌ی جدید": "⬆️ احصل على النسخة الجديدة", "برای دریافت آپدیت اول وصل می‌شیم…": "سنتصل أولاً لجلب التحديث…", "دانلود": "تنزيل", "آپلود": "رفع", "مشخصات": "التفاصيل", "اتصال": "اتصال", "کپی": "نسخ", "سرور": "الخادم", "پورت": "المنفذ", "سکرت": "السر", "لینک": "الرابط", "🛰 مشخصات پروکسی": "🛰 تفاصيل البروكسي", "✈️ اتصال در تلگرام": "✈️ الاتصال في تيليجرام", "فونت برنامه": "خط التطبيق", "🔤 فونت برنامه": "🔤 خط التطبيق", "اینترنت آزاد": "إنترنت حر", "این کانفیگ وصل نشد": "لم يتصل هذا الخادم", "یه کانفیگ دیگه انتخاب کن یا «اتصال خودکار» رو بزن": "اختر خادماً آخر أو اضغط «اتصال تلقائي»", "🌐 Language / زبان / اللغة": "🌐 Language / زبان / اللغة", "فونت گوشی": "خط الهاتف", "همون فونت پیش‌فرض گوشیت": "الخط الافتراضي لهاتفك", "ترکیبی (پیش‌فرض)": "مختلط (افتراضي)", "تیتر بردیا · متن باران": "عناوين برديا · نص باران", "فونت قبلی برنامه": "خط التطبيق السابق", "بردیا": "برديا", "باران": "باران", "کامران": "كامران", "حمید": "حميد", "دعوت": "دعوت", "الهام": "إلهام", "علم": "علم", "هلال": "هلال", "آسمان": "آسمان", "اصفهان": "أصفهان", "کج": "كج", "آسمان ایتالیک": "آسمان مائل", "باران ایتالیک": "باران مائل", "علم ایتالیک": "علم مائل", "باران توخالی": "باران مفرغ", "باران توخالی ایتالیک": "باران مفرغ مائل", "کامران توخالی": "كامران مفرغ", "علم حاشیه‌دار": "علم بإطار", "پس‌زمینه": "الخلفية", "🏞 پس‌زمینه": "🏞 الخلفية", "کیهانی (پیش‌فرض)": "كوني (افتراضي)", "عکس خودم": "صورتي", "عکس": "صورة", "در حال بارگذاری…": "جارٍ التحميل…", "این عکس خیلی بزرگه؛ یه عکس دیگه انتخاب کن": "الصورة كبيرة جداً؛ اختر صورة أخرى", "پس‌زمینه عوض شد ✅": "تم تغيير الخلفية ✅", "این فایل عکس نیست": "هذا الملف ليس صورة", "از گالری خودم": "من معرض صوري", "🌿 طبیعت": "🌿 الطبيعة", "🚗 ماشین": "🚗 السيارات", "🖼 بیشتر": "🖼 المزيد", "عکس‌ها بعد از اتصال به سرور اینجا میان": "تظهر الصور هنا بعد الاتصال بالخادم", "تیتر بردیا · متن پلکس": "عناوين برديا · نص بلكس", "خواناترین": "الأوضح", "دریاچه‌ی کوهستان": "بحيرة جبلية", "طلوع کوهستان": "شروق الجبل", "دریاچه‌ی ایسلند": "بحيرة آيسلندا", "دریاچه‌ی آلپ": "بحيرة الألب", "شفق قطبی": "الشفق القطبي", "شب‌های نروژ": "ليالي النرويج", "شفق و جنگل": "الشفق والغابة", "غروب ساحل": "غروب الشاطئ", "غروب دریا": "غروب البحر", "نخل‌ها در غروب": "نخيل عند الغروب", "پورشه‌ی سبز": "بورش خضراء", "اسپرت‌های زرد": "سيارات رياضية صفراء", "کلاسیک قرمز": "كلاسيكية حمراء", "نور آبی شب": "توهج أزرق ليلي", "شب زوریخ": "ليلة زيورخ", "ماشین و ماه": "السيارة والقمر", "چراغ‌های عقب": "الأضواء الخلفية", "عکس دریافت نشد؛ اینترنتت رو چک کن و دوباره بزن": "تعذّر جلب الصورة؛ تحقق من الإنترنت واضغط مرة أخرى", "sub_hint": "إذا اشتريت اشتراكاً منا أو من <b>أي مكان آخر</b>، ضع رابطه هنا. ستظهر كل خوادمك <b>بنفس الأسماء والأعلام</b> مع الحجم والأيام المتبقية. لا تُضاف أسطر المعلومات. 🔄 يتحدّث تلقائياً.", "🎁 رایگان": "🎁 مجاني", "👑 اشتراک من": "👑 اشتراكي", "اشتراک من": "اشتراكي", "📋 چسباندن": "📋 لصق", "✅ افزودن اشتراک": "✅ إضافة الاشتراك", "📦 حجم باقی‌مونده‌ی اشتراک": "📦 الحجم المتبقي للاشتراك", "⏳ زمان باقی‌مونده": "⏳ الوقت المتبقي", "نامحدود": "غير محدود", " سرور": " خادم", "سرور": "خادم", "تموم شده": "انتهى", " ساعت": " ساعة", " روز": " يوم", "منقضی شده": "منتهي", "حجم تموم شده": "انتهى الحجم", "فعال": "نشط", "خط اطلاعاتی نشون داده نمی‌شه": "أسطر معلومات مخفية", "به‌روزرسانی": "تحديث", "حذف اشتراک": "حذف", "یه لینک اشتراک کامل (با https://) بذار": "ضع رابط اشتراك كامل (مع https://)", "در حال دریافت…": "جارٍ التحميل…", "اشتراک اضافه شد ✅ ": "تمت إضافة الاشتراك ✅ ", "اشتراک حذف شد": "تم حذف الاشتراك", "اشتراک به‌روز شد ✅": "تم تحديث الاشتراك ✅", "سرور اشتراک خطا داد": "خادم الاشتراك أعاد خطأ", "لینک باز نشد؛ اینترنتت یا لینک رو چک کن": "تعذّر فتح الرابط؛ تحقق من الإنترنت أو الرابط", "اشتراکت منقضی شده؛ تمدیدش کن": "انتهى اشتراكك؛ جدّده", "حجم اشتراکت تموم شده؛ تمدیدش کن": "انتهى حجم اشتراكك؛ جدّده", "اشتراک اینترنت با کامپیوتر و گوشی": "مشاركة الإنترنت مع الكمبيوتر والهاتف", "💻 اشتراک اینترنت با کامپیوتر و گوشی": "💻 مشاركة الإنترنت مع الكمبيوتر والهاتف", "💻 مک": "💻 ماك", "🍏 آیفون": "🍏 آيفون", "🤖 اندروید": "🤖 أندرويد", "✈️ تلگرام": "✈️ تيليجرام", "sh_hint": "استخدم إنترنت هذا الهاتف <b>غير المحجوب</b> على <b>الكمبيوتر أو الآيفون أو هاتف أندرويد آخر</b>. يكفي أن يتصل الجهاز بـ<b>نقطة اتصال هذا الهاتف</b> أو نفس الواي فاي، دون تثبيت أي شيء.", "sh_and": "<b>١.</b> شغّل نقطة اتصال هذا الهاتف ووصّل الهاتف الثاني بها.\n<b>٢.</b> اتصل في NF VPN وفعّل «المشاركة».\n<b>٣.</b> الهاتف الثاني: <b>الإعدادات ← Wi-Fi ← تعديل الشبكة ← خيارات متقدمة ← البروكسي ← يدوي</b>\n<b>٤.</b> Hostname: {ip} — Port: {http} ← <b>حفظ</b> ✅", "sh_ios": "<b>١.</b> شغّل نقطة اتصال هذا الهاتف ووصّل الآيفون بها.\n<b>٢.</b> اتصل في NF VPN وفعّل «المشاركة».\n<b>٣.</b> الآيفون: <b>Settings ← Wi-Fi ← ⓘ ← Configure Proxy ← Manual</b>\n<b>٤.</b> Server: {ip} — Port: {http} ← <b>Save</b> ✅\n\n✈️ تيليجرام لا يستخدم بروكسي الواي فاي؛ راجع تبويب «تيليجرام».", "sh_win": "<b>١.</b> شغّل نقطة اتصال الهاتف ووصّل الكمبيوتر بها (أو اجعلهما على نفس الواي فاي).\n<b>٢.</b> اتصل في NF VPN وفعّل «المشاركة».\n<b>٣.</b> ويندوز: <b>Settings ← Network & Internet ← Proxy</b>\n<b>٤.</b> <b>Manual proxy setup</b> ← <b>Set up / Edit</b> ← فعّل <b>Use a proxy server</b>.\n<b>٥.</b> Address: {ip} — Port: {http} ← <b>Save</b> ✅\n\n⚠️ بعد الانتهاء أوقف <b>Use a proxy server</b>.", "sh_mac": "<b>١.</b> شغّل نقطة اتصال الهاتف ووصّل الماك بها.\n<b>٢.</b> اتصل في NF VPN وفعّل «المشاركة».\n<b>٣.</b> <b>System Settings ← Wi-Fi ← Details ← Proxies</b>\n<b>٤.</b> فعّل <b>Web proxy (HTTP)</b> و<b>Secure web proxy (HTTPS)</b>: Server: {ip} — Port: {http}\n<b>٥.</b> <b>OK</b> ✅", "sh_tg": "تيليجرام لا يستخدم بروكسي الواي فاي:\n<b>١.</b> اتصل بنقطة اتصال هذا الهاتف وفعّل «المشاركة».\n<b>٢.</b> تيليجرام: <b>Settings ← Data and Storage ← Proxy ← Add Proxy</b>\n<b>٣.</b> <b>SOCKS5</b> — Server: {ip} — Port: {socks} ← <b>Save</b> ✅", "sh_warn": "🔒 فقط الأجهزة المتصلة بشبكتك يمكنها الاستخدام. لا تفعّلها على شبكة عامة.\n📦 استهلاك الكمبيوتر يُحسب من حجم هذا الهاتف اليومي.", "اشتراک اینترنت با کامپیوتر": "مشاركة الإنترنت مع الكمبيوتر", "💻 اشتراک اینترنت با کامپیوتر": "💻 مشاركة الإنترنت مع الكمبيوتر", "اشتراک‌گذاری": "المشاركة", "🪟 ویندوز": "🪟 ويندوز", "🍎 مک": "🍎 ماك", "✈️ تلگرام دسکتاپ": "✈️ تيليجرام سطح المكتب", "هات‌اسپات گوشی": "نقطة اتصال الهاتف", "وای‌فای": "واي فاي", "کپی آی‌پی": "نسخ IP", "کپی شد ✅": "تم النسخ ✅", "اول اشتراک‌گذاری رو روشن کن، بعد آدرس اینجا نشون داده می‌شه.": "فعّل المشاركة أولاً؛ سيظهر العنوان هنا.", "اول به VPN وصل شو؛ بعد آدرس اینجا نشون داده می‌شه.": "اتصل بالـVPN أولاً؛ سيظهر العنوان هنا.", "گوشی به هیچ شبکه‌ای وصل نیست. هات‌اسپات گوشی رو روشن کن (یا به وای‌فای وصل شو) و «🔄» رو بزن.": "الهاتف غير متصل بأي شبكة محلية. شغّل نقطة الاتصال واضغط «🔄».", "دوباره وصل می‌شیم تا اعمال بشه…": "سنعيد الاتصال للتطبيق…", "روشن شد؛ حالا به VPN وصل شو": "تم التفعيل؛ اتصل الآن بالـVPN", "bp_hint": "التطبيقات التي تختارها <b>لا تمر عبر الـVPN</b> وتتصل بالإنترنت العادي وبعنوان IP إيراني؛ مثل تطبيقات البنوك وبوابات الدفع وسناب وديوار. باقي التطبيقات تمر عبر الـVPN كالمعتاد.", "برنامه‌های خارج از VPN": "تطبيقات خارج الـVPN", "🔀 برنامه‌های خارج از VPN": "🔀 تطبيقات خارج الـVPN", "✨ انتخاب خودکار بانک‌ها و برنامه‌های ایرانی": "✨ اختيار تلقائي للبنوك والتطبيقات الإيرانية", "✅ ذخیره": "✅ حفظ", "ایرانی": "إيراني", "برنامه‌ای پیدا نشد": "لم يُعثر على تطبيق", "در حال خوندن برنامه‌ها…": "جارٍ قراءة التطبيقات…", "🔎 جستجوی برنامه…": "🔎 ابحث عن تطبيق…", " برنامه‌ی ایرانی انتخاب شد؛ «ذخیره» رو بزن": " تطبيق إيراني تم اختياره؛ اضغط «حفظ»", "برنامه‌ی ایرانی دیگه‌ای پیدا نشد": "لا توجد تطبيقات إيرانية أخرى", "ذخیره شد؛ دوباره وصل می‌شیم تا اعمال بشه…": "تم الحفظ؛ سنعيد الاتصال لتطبيقه…", "ذخیره شد ✅ دفعه‌ی بعد که وصل بشی اعمال می‌شه": "تم الحفظ ✅ سيُطبق عند الاتصال التالي"}, en: {"مشکی‌قرمز": "Black & Red", "سایبرپانک": "Cyberpunk", "شفق قطبی": "Aurora", "آتش و یخ": "Fire & Ice", "مشکی‌طلایی": "Black & Gold", "فیروزه‌ای": "Turquoise", "رندوم": "Random", "در حال بروزرسانی…": "Updating…", "در حال بررسی سرعت سرورها…": "Checking server speed…", "برای دانلود آپدیت اول وصل می‌شیم…": "Connecting first to download the update…", "اول به VPN وصل شو، بعد دوباره «اپدیت» رو بزن.": "Connect to the VPN first, then tap “Update” again.", " از ": " of ", " مگ": " MB", " پروکسی فعال — در حال تست بقیه…": " active proxies — testing the rest…", " پروکسی فعال، مرتب‌شده بر اساس پینگ": " active proxies, sorted by ping", " گیگ": " GB", " گیگ رایگان، فقط با یه دکمه وصل شو!\n\n": " GB free, connect with just one tap!\n\n", ") رو داری.": ").", "<br>فیلترشکن رایگان با یه دکمه؛ هر روز حجم رایگان خودکار شارژ می‌شه.": "<br>A free one-tap VPN; your free data is refilled automatically every day.", "<br>نسخه‌ی ": "<br>Version ", "best": "Connect to the best server", "؛ سرور بعدی…": "; trying the next server…", "آبی شب": "Night blue", "آخرین نسخه (": "You have the latest version (", "آدرس کپی شد ✅": "Address copied ✅", "آماده‌ی اتصال": "Ready to connect", "اتصال": "Connect", "اتصال برقرار نشد": "Couldn't connect", "اتصال به ": "Connecting to ", "اتصال به بهترین کانفیگ…": "Connecting to the best server…", "اتصال خودکار": "Auto connect", "اجازه داده نشد": "Permission denied", "ادامه": "Continue", "ارسال برنامه": "Share the app", "ارسال نشد؛ دوباره امتحان کن": "Not sent; try again", "اقیانوسی": "Ocean", "الان سروری در دسترس نیست": "No server available right now", "این روش به‌زودی فعال می‌شه": "This method is coming soon", "این سرور جواب نداد": "This server didn't respond", "اینترنتت رو چک کن و دوباره امتحان کن.\nمی‌تونی از لینک دانلود هم نسخه‌ی جدید رو بگیری.": "Check your internet and try again.\nYou can also get the new version from the download link.", "اینترنتت رو چک کن و دوباره بزن": "Check your internet and tap again", "اینترنتت رو چک کن؛ اگه درست نشد از «گزارش» برای پشتیبانی بفرست": "Check your internet; if it still fails, send the “Log” to support", "باشه": "OK", "برای اتصال، اجازه‌ی VPN رو تأیید کن و دوباره دکمه رو بزن": "To connect, allow the VPN permission and tap the button again", "برای وصل شدن دکمه رو بزن": "Tap the button to connect", "بررسی به‌روزرسانی": "Check for updates", "بررسی ممکن نشد؛ اینترنتت رو چک کن": "Couldn't check; check your internet", "بستن": "Close", "بعداً": "Later", "به هیچ سروری وصل نشد": "Couldn't connect to any server", "به‌روز هستی": "You're up to date", "به‌زودی": "Coming soon", "تتر (USDT)": "Tether (USDT)", "تتر BEP20": "Tether BEP20", "ترون (TRX)": "TRON (TRX)", "تغییر تم": "Change theme", "تون‌کوین (TON)": "Toncoin (TON)", "جدید": "New", "جهت ارتقای سرعت و کیفیت ، از منوی کشویی برنامه را اپدیت کنید": "For better speed and quality, update the app from the side menu", "جهت حمایت از برنامه در کانال تلگرام جوین شوید\nT.me/NUFiLTER": "To support the app, join our Telegram channel\nT.me/NUFiLTER", "حجم امروزت تموم شده": "Today's data is used up", "حجم امروزت تموم شده؛ فردا دوباره شارژ می‌شه": "Today's data is used up; it refills tomorrow", "حمایت از برنامه": "Support the app", "حمایت از ما": "Support us", "حمایت با ": "Support with ", "حمایت ریالی": "Pay in rial", "خطا: ": "Error: ", "خطای برنامه": "App error", "خطای داخلی برنامه": "Internal app error", "دانلود شد؛ در صفحه‌ی بعد «نصب» رو بزن": "Downloaded; tap “Install” on the next screen", "دانلود نشد": "Download failed", "در حال آماده‌سازی…": "Getting ready…", "در حال اتصال به سرور…": "Connecting to the server…", "در حال اتصال…": "Connecting…", "در حال بررسی دوباره‌ی پروکسی‌ها…": "Re-checking proxies…", "در حال بررسی سرعت اتصال…": "Checking connection speed…", "در حال بررسی سرعت…": "Checking speed…", "در حال بررسی…": "Checking…", "در حال دانلود نسخه‌ی جدید": "Downloading the new version", "در حال دانلود…": "Downloading…", "در حال دریافت سرور…": "Getting a server…", "در حال ساخت کانفیگ اختصاصی روی سرور…": "Creating your personal config on the server…", "در حال وصل شدن به سرور…": "Connecting to the server…", "در حال پیدا کردن بهترین سرور…": "Finding the best server…", "در حال پیدا کردن سریع‌ترین پروکسی‌ها برای اینترنت تو…": "Finding the fastest proxies for your internet…", "در حال پیدا کردن سریع‌ترین پروکسی‌ها…": "Finding the fastest proxies…", "درباره‌ی برنامه": "About", "دریافت سرور جدید": "Get a new server", "دریافت سرور ممکن نشد": "Couldn't get a server", "رز": "Rose", "روشن": "Light", "زمردی": "Emerald", "سؤال یا مشکلت رو بنویس؛ جواب پشتیبانی همین‌جا نشون داده می‌شه 🙂": "Write your question or problem; support's reply will show up here 🙂", "سرور جواب نداد": "The server didn't respond", "سلطنتی": "Royal", "شبکه‌ی BNB Smart Chain — BEP20": "BNB Smart Chain network — BEP20", "شبکه‌ی TON": "TON network", "شبکه‌ی TRON — TRC20": "TRON network — TRC20", "صفحه‌ی اصلی": "Home", "طلایی": "Gold", "غروب": "Sunset", "فردا خودکار شارژ می‌شه": "It refills automatically tomorrow", "فعلاً پروکسی فعالی پیدا نشد؛ کمی بعد دوباره امتحان کن": "No working proxy found yet; try again in a bit", "فقط روی این شبکه واریز کن؛ واریز روی شبکه‌ی دیگه از بین می‌ره:": "Send only on this network; funds sent on another network are lost:", "قطع": "Disconnected", "متصل ✅": "Connected ✅", "نئونی": "Neon", "نسخه‌ی ": "Version ", "نسخه‌ی جدید ": "New version ", "نسخه‌ی فعلی تو: ": "Your version: ", "نسخه‌ی —": "Version —", "هر روز ": "Every day ", "هزینه‌ی سرورها با حمایت شما پرداخت می‌شه تا این فیلترشکن رایگان بمونه. هر مبلغی کمک بزرگیه 🙏": "Server costs are paid by your support so this VPN can stay free. Any amount is a big help 🙏", "وصل شدی ✅": "You're connected ✅", "٪": "%", "پاسخ نامعتبر از سرور": "Invalid response from the server", "پرداخت با کارت بانکی (درگاه ترونادو)": "Pay with an Iranian bank card (Tronado gateway)", "پروکسی": "Proxy", "پروکسی تلگرام": "Telegram proxy", "پروکسی‌ها روی همین گوشی تست می‌شن و به ترتیب کمترین پینگ مرتب می‌شن. هر چند وقت یه بار دوباره تست می‌شن و اونایی که از کار افتادن با پروکسی تازه عوض می‌شن. روی «اتصال» بزن تا توی تلگرام اضافه بشه.": "Proxies are tested on this phone and sorted by lowest ping. They are re-tested every so often and dead ones are replaced with fresh proxies. Tap “Connect” to add one to Telegram.", "پشتیبانی": "Support", "پنهان کردن": "Hide", "پیام جدید": "New message", "پیامت رو بنویس…": "Type your message…", "کانال تلگرام ما": "Our Telegram channel", "تازه‌ها و تغییرات": "What's new", "آموزش و سؤالات متداول": "Guides & FAQ", "کمی بعد دوباره امتحان کن": "Try again in a bit", "کهکشانی": "Galaxy", "کپی گزارش (برای پشتیبانی)": "Copy log (for support)", "گزارش اتصال": "Connection log", "گزارش کپی شد؛ برای پشتیبانی بفرست": "Log copied; send it to support", "۰٪": "0%", "ℹ️ درباره‌ی برنامه": "ℹ️ About", "♾ بدون محدودیت حجم روزانه": "♾ No daily data limit", "⚡ پینگ": "⚡ Ping", "⚪️ قطع": "⚪️ Disconnected", "✈️ عضویت در کانال": "✈️ Join the channel", "✈️ کانال: ": "✈️ Channel: ", "❤️ حمایت از برنامه": "❤️ Support the app", "❤️ حمایت از ما": "❤️ Support us", "⬆️ اپدیت کن": "⬆️ Update", "⬆️ دانلود و نصب": "⬆️ Download & install", "⭐ خرید اشتراک ویژه": "⭐ Buy premium", "🇺🇸 آمریکا": "🇺🇸 USA", "🌍 لوکیشن‌های بیشتر": "🌍 More locations", "🌐 دانلود با مرورگر": "🌐 Download in browser", "🎁 رایگان": "🎁 Free", "🎉 سرورهای جدید اضافه شد!": "🎉 New servers added!", "🎨 انتخاب تم": "🎨 Choose a theme", "💎 مزایای اشتراک ویژه": "💎 Premium benefits", "💬 پشتیبانی": "💬 Support", "💬 پشتیبانی اختصاصی": "💬 Dedicated support", "📋 کپی آدرس": "📋 Copy address", "📋 گزارش": "📋 Log", "📋 گزارش اتصال": "📋 Connection log", "📍 لوکیشن": "📍 Location", "📥 دانلود: ": "📥 Download: ", "📦 حجم باقی‌مونده‌ی امروز": "📦 Data left today", "🔄 تلاش دوباره": "🔄 Try again", "🔄 دوباره": "🔄 Retry", "🔋 شارژ روزانه": "🔋 Daily refill", "🔒 اتصال پایدارتر حتی در ساعات شلوغ": "🔒 More stable even at peak hours", "🚀 سرعت بسیار بالاتر": "🚀 Much higher speed", "🚀 فیلترشکن رایگان ": "🚀 Free VPN ", "🛰 پروکسی تلگرام": "🛰 Telegram proxy", "🟡 در حال اتصال": "🟡 Connecting", "🟢 متصل": "🟢 Connected", "آمریکا": "USA", "زبان": "Language", "🌐 زبان": "🌐 Language", "اینترنت آزاد، با یه لمس": "Free internet, one tap away", "اینترنت آزاد، با یه لمس.": "Free internet, one tap away.", "سرورها": "Servers", "پروکسی تلگرام": "Telegram proxy", "تست‌شده روی همین گوشی، مرتب بر اساس پینگ": "Tested on this phone, sorted by ping", "ابزارها": "Tools", "همه‌ی امکانات NF VPN یه جا": "Everything NF VPN can do, in one place", "لینک ساب از هر جا": "A subscription link from anywhere", "همراه‌بانک با VPN روشن": "Bank apps with the VPN on", "اشتراک با کامپیوتر و گوشی": "Share with computer & phone", "اینترنت بدون فیلتر روی بقیه‌ی دستگاه‌ها": "Unfiltered internet on your other devices", "بدون مصرف حجم": "Uses no data", "آموزش و سؤالات": "Guides & FAQ", "قدم‌به‌قدم، با تصویر": "Step by step, with pictures", "تازه‌ها": "What's new", "تغییرات هر نسخه": "Changes in each version", "تیکت و گفت‌وگو": "Tickets & chat", "ریالی · ترون · تتر · تون": "Rial · TRON · USDT · TON", "تنظیمات": "Settings", "آخرین نسخه رو بگیر": "Get the latest version", "اتصال دوباره با سرورهای تازه": "Reconnect with fresh servers", "فارسی · العربية · English": "فارسی · العربية · English", "برای دوستات بفرست": "Send it to your friends", "برای پشتیبانی": "For support", "خانه": "Home", "👑 افزودن اشتراک": "👑 Add subscription", "دانلود این جلسه:": "Downloaded this session:", "آپلود:": "Uploaded:", "قطع اتصال": "Disconnect", "متصل و امن 🔒": "Connected & secure 🔒", "اتصال خودکار به سریع‌ترین": "Auto-connect to the fastest", "هر بار بهترین سرور انتخاب می‌شه": "The best server is picked every time", "پیشنهادی": "Recommended", "رایگان": "Free", "مرتب بر اساس پینگ": "sorted by ping", "خط اطلاعاتی": "info lines", "مثل": "like", "نشون داده نمی‌شن": "are hidden", "از ": "of ", "باقی‌مونده": "left", "به‌روز شده": "updated", "همین الان": "just now", " دقیقه پیش": " min ago", " پروکسی فعال": " active proxies", "کیهانی": "Cosmic", "📍 لوکیشن": "📍 Location", "⬆️ دریافت نسخه‌ی جدید": "⬆️ Get the new version", "برای دریافت آپدیت اول وصل می‌شیم…": "Connecting first to fetch the update…", "دانلود": "Download", "آپلود": "Upload", "مشخصات": "Details", "اتصال": "Connect", "کپی": "Copy", "سرور": "Server", "پورت": "Port", "سکرت": "Secret", "لینک": "Link", "🛰 مشخصات پروکسی": "🛰 Proxy details", "✈️ اتصال در تلگرام": "✈️ Connect in Telegram", "فونت برنامه": "App font", "🔤 فونت برنامه": "🔤 App font", "اینترنت آزاد": "Free internet", "این کانفیگ وصل نشد": "This server didn't connect", "یه کانفیگ دیگه انتخاب کن یا «اتصال خودکار» رو بزن": "Pick another server or tap “Auto connect”", "🌐 Language / زبان / اللغة": "🌐 Language / زبان / اللغة", "فونت گوشی": "Phone font", "همون فونت پیش‌فرض گوشیت": "Your phone's default font", "ترکیبی (پیش‌فرض)": "Mixed (default)", "تیتر بردیا · متن باران": "Bardiya titles · Baran text", "فونت قبلی برنامه": "Previous app font", "بردیا": "Bardiya", "باران": "Baran", "کامران": "Kamran", "حمید": "Hamid", "دعوت": "Davat", "الهام": "Elham", "علم": "Alam", "هلال": "Helal", "آسمان": "Aseman", "اصفهان": "Esfahan", "کج": "Kaj", "آسمان ایتالیک": "Aseman Italic", "باران ایتالیک": "Baran Italic", "علم ایتالیک": "Alam Italic", "باران توخالی": "Baran Outline", "باران توخالی ایتالیک": "Baran Outline Italic", "کامران توخالی": "Kamran Outline", "علم حاشیه‌دار": "Alam Bordered", "پس‌زمینه": "Background", "🏞 پس‌زمینه": "🏞 Background", "کیهانی (پیش‌فرض)": "Cosmic (default)", "عکس خودم": "My photo", "عکس": "Photo", "در حال بارگذاری…": "Loading…", "این عکس خیلی بزرگه؛ یه عکس دیگه انتخاب کن": "This photo is too large; pick another one", "پس‌زمینه عوض شد ✅": "Background changed ✅", "این فایل عکس نیست": "That file isn't a photo", "از گالری خودم": "From my gallery", "🌿 طبیعت": "🌿 Nature", "🚗 ماشین": "🚗 Cars", "🖼 بیشتر": "🖼 More", "عکس‌ها بعد از اتصال به سرور اینجا میان": "Photos appear here once the app reaches the server", "تیتر بردیا · متن پلکس": "Bardiya titles · Plex text", "خواناترین": "Most readable", "دریاچه‌ی کوهستان": "Mountain lake", "طلوع کوهستان": "Mountain sunrise", "دریاچه‌ی ایسلند": "Iceland lake", "دریاچه‌ی آلپ": "Alpine lake", "شفق قطبی": "Northern lights", "شب‌های نروژ": "Norway nights", "شفق و جنگل": "Aurora & forest", "غروب ساحل": "Beach sunset", "غروب دریا": "Sea sunset", "نخل‌ها در غروب": "Palms at sunset", "پورشه‌ی سبز": "Green Porsche", "اسپرت‌های زرد": "Yellow sports cars", "کلاسیک قرمز": "Red classic", "نور آبی شب": "Blue night glow", "شب زوریخ": "Zurich night", "ماشین و ماه": "Car & moon", "چراغ‌های عقب": "Tail lights", "عکس دریافت نشد؛ اینترنتت رو چک کن و دوباره بزن": "Couldn't get the photo; check your internet and tap again", "sub_hint": "Bought a subscription from us or <b>anywhere else</b>? Paste its link here. All its servers show up <b>with their original names and flags</b>, plus your remaining data and days. Info lines (data, days, “update daily”…) are skipped. 🔄 It refreshes automatically.", "🎁 رایگان": "🎁 Free", "👑 اشتراک من": "👑 My subscription", "اشتراک من": "My subscription", "📋 چسباندن": "📋 Paste", "✅ افزودن اشتراک": "✅ Add subscription", "📦 حجم باقی‌مونده‌ی اشتراک": "📦 Subscription data left", "⏳ زمان باقی‌مونده": "⏳ Time left", "نامحدود": "Unlimited", " سرور": " servers", "سرور": "servers", "تموم شده": "Ended", " ساعت": " h", " روز": " days", "منقضی شده": "Expired", "حجم تموم شده": "Data used up", "فعال": "Active", "خط اطلاعاتی نشون داده نمی‌شه": "info lines hidden", "به‌روزرسانی": "Refresh", "حذف اشتراک": "Remove", "یه لینک اشتراک کامل (با https://) بذار": "Paste a full subscription link (with https://)", "در حال دریافت…": "Loading…", "اشتراک اضافه شد ✅ ": "Subscription added ✅ ", "اشتراک حذف شد": "Subscription removed", "اشتراک به‌روز شد ✅": "Subscription updated ✅", "سرور اشتراک خطا داد": "The subscription server returned an error", "لینک باز نشد؛ اینترنتت یا لینک رو چک کن": "Couldn't open the link; check your internet or the link", "اشتراکت منقضی شده؛ تمدیدش کن": "Your subscription has expired; renew it", "حجم اشتراکت تموم شده؛ تمدیدش کن": "Your subscription data is used up; renew it", "اشتراک اینترنت با کامپیوتر و گوشی": "Share internet with computer & phone", "💻 اشتراک اینترنت با کامپیوتر و گوشی": "💻 Share internet with computer & phone", "💻 مک": "💻 Mac", "🍏 آیفون": "🍏 iPhone", "🤖 اندروید": "🤖 Android", "✈️ تلگرام": "✈️ Telegram", "sh_hint": "Use this phone's <b>unfiltered</b> internet on a <b>computer, laptop, iPhone or another Android phone</b>. That device only needs to be on <b>this phone's hotspot</b> (or the same Wi-Fi) — nothing to install on it.", "sh_and": "<b>1.</b> Turn on this phone's hotspot and join it from the second phone (or the same Wi-Fi).\n<b>2.</b> Connect in NF VPN and turn on “Sharing”.\n<b>3.</b> Second phone: <b>Settings → Wi-Fi</b> → long-press this network (or ⚙️) → <b>Modify</b>\n<b>4.</b> <b>Advanced options → Proxy → Manual</b>\n<b>5.</b> Hostname: {ip} — Port: {http} → <b>Save</b> ✅\n\n💡 If it's Android, it's even easier to install NF VPN on it 😉", "sh_ios": "<b>1.</b> Turn on this phone's hotspot and join it from the iPhone (or put both on the same Wi-Fi).\n<b>2.</b> Connect in NF VPN and turn on “Sharing”.\n<b>3.</b> iPhone: <b>Settings → Wi-Fi</b> → <b>ⓘ</b> next to this network\n<b>4.</b> <b>Configure Proxy → Manual</b>\n<b>5.</b> Server: {ip} — Port: {http} → <b>Save</b>\n✅ Safari and most apps now open unfiltered.\n\n✈️ Telegram ignores the Wi-Fi proxy — see the “Telegram” tab.\n⚠️ Set Configure Proxy back to <b>Off</b> afterwards.", "sh_win": "<b>1.</b> Turn on the phone's hotspot and connect the computer to it (or put both on the same Wi-Fi).\n<b>2.</b> Connect in NF VPN and turn on “Sharing”.\n<b>3.</b> Windows: <b>Settings → Network & Internet → Proxy</b>\n<b>4.</b> <b>Manual proxy setup</b> → <b>Set up / Edit</b> → turn on <b>Use a proxy server</b>.\n<b>5.</b> Address: {ip}  —  Port: {http} → <b>Save</b>\n✅ Done! Browsers and most apps now go through the phone's VPN.\n\n⚠️ When you're done, turn <b>Use a proxy server</b> off again, or the computer has no internet without the phone.", "sh_mac": "<b>1.</b> Turn on the phone's hotspot and connect the Mac to it (or the same Wi-Fi).\n<b>2.</b> Connect in NF VPN and turn on “Sharing”.\n<b>3.</b> <b>System Settings → Wi-Fi</b> → <b>Details</b> next to the network → <b>Proxies</b>\n<b>4.</b> Turn on <b>Web proxy (HTTP)</b> and <b>Secure web proxy (HTTPS)</b>, both with Server: {ip} — Port: {http}\n<b>5.</b> Press <b>OK</b> ✅\n\n⚠️ Turn both off after use.", "sh_tg": "Telegram (iPhone, Android or desktop) ignores the Wi-Fi proxy; set it like this:\n<b>1.</b> Join this phone's hotspot and turn on “Sharing” in NF VPN.\n<b>2.</b> Telegram mobile: <b>Settings → Data and Storage → Proxy → Add Proxy</b>\n   Telegram Desktop: <b>Settings → Advanced → Connection type → Use custom proxy</b>\n<b>3.</b> Type <b>SOCKS5</b> — Server: {ip} — Port: {socks} → <b>Save</b> ✅", "sh_warn": "🔒 Only devices on your own hotspot / Wi-Fi can use it. Don't turn it on on public Wi-Fi.\n📦 The computer's usage counts toward this phone's daily data.\n🔋 Keep the phone on and connected to the VPN.", "اشتراک اینترنت با کامپیوتر": "Share internet with a computer", "💻 اشتراک اینترنت با کامپیوتر": "💻 Share internet with a computer", "اشتراک‌گذاری": "Sharing", "🪟 ویندوز": "🪟 Windows", "🍎 مک": "🍎 Mac", "✈️ تلگرام دسکتاپ": "✈️ Telegram Desktop", "هات‌اسپات گوشی": "Phone hotspot", "وای‌فای": "Wi-Fi", "کپی آی‌پی": "Copy IP", "کپی شد ✅": "Copied ✅", "اول اشتراک‌گذاری رو روشن کن، بعد آدرس اینجا نشون داده می‌شه.": "Turn sharing on first; the address will show here.", "اول به VPN وصل شو؛ بعد آدرس اینجا نشون داده می‌شه.": "Connect to the VPN first; the address will show here.", "گوشی به هیچ شبکه‌ای وصل نیست. هات‌اسپات گوشی رو روشن کن (یا به وای‌فای وصل شو) و «🔄» رو بزن.": "The phone isn't on any local network. Turn on the hotspot (or join Wi-Fi) and tap “🔄”.", "دوباره وصل می‌شیم تا اعمال بشه…": "Reconnecting to apply…", "روشن شد؛ حالا به VPN وصل شو": "On — now connect to the VPN", "bp_hint": "Apps you tick <b>skip the VPN</b> and use your normal internet with an Iranian IP — e.g. bank apps, payment gateways, Snapp, Divar. All other apps still go through the VPN.", "برنامه‌های خارج از VPN": "Apps outside the VPN", "🔀 برنامه‌های خارج از VPN": "🔀 Apps outside the VPN", "✨ انتخاب خودکار بانک‌ها و برنامه‌های ایرانی": "✨ Auto-select Iranian bank & local apps", "✅ ذخیره": "✅ Save", "ایرانی": "Iranian", "برنامه‌ای پیدا نشد": "No app found", "در حال خوندن برنامه‌ها…": "Reading installed apps…", "🔎 جستجوی برنامه…": "🔎 Search apps…", " برنامه‌ی ایرانی انتخاب شد؛ «ذخیره» رو بزن": " Iranian apps selected; tap “Save”", "برنامه‌ی ایرانی دیگه‌ای پیدا نشد": "No more Iranian apps found", "ذخیره شد؛ دوباره وصل می‌شیم تا اعمال بشه…": "Saved; reconnecting to apply…", "ذخیره شد ✅ دفعه‌ی بعد که وصل بشی اعمال می‌شه": "Saved ✅ applies the next time you connect"}};
+const LANG = (function(){ let l = ""; try { l = localStorage.getItem("lang") || ""; } catch(e){}
+  if (!l) { const n = (navigator.language || "fa").slice(0, 2); l = n === "ar" ? "ar" : n === "en" ? "en" : "fa"; }
+  return ["fa", "ar", "en"].includes(l) ? l : "fa"; })();
+function T(k){ const d = I18N[LANG]; return d && d[k] !== undefined ? d[k] : k; }
+document.documentElement.lang = LANG; document.documentElement.dir = LANG === "en" ? "ltr" : "rtl";
+function i18nDom(root){
+  if (LANG === "fa") return;  // the page is written in Persian
+  const w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentNode && !/SCRIPT|STYLE/.test(n.parentNode.nodeName) ? 1 : 2});
+  const ns = []; while (w.nextNode()) ns.push(w.currentNode);
+  ns.forEach(n => { const t = n.nodeValue.trim(); if (t && I18N[LANG][t] !== undefined) n.nodeValue = n.nodeValue.replace(t, I18N[LANG][t]); });
+  document.querySelectorAll("[placeholder]").forEach(e => { const t = e.getAttribute("placeholder"); if (I18N[LANG][t]) e.setAttribute("placeholder", I18N[LANG][t]); });
+}
+function langSheet(on){ document.querySelectorAll(".lang").forEach(b => { b.classList.toggle("on", b.dataset.l === LANG); b.querySelector("span").textContent = b.dataset.l === LANG ? "✓" : ""; });
+  document.getElementById("langsheet").classList.toggle("on", on); }
+function setLang(l){ try { localStorage.setItem("lang", l); } catch(e){} location.reload(); }
+const THEMES = {
+  nf:      {name: T("کیهانی"),   bg: "#05071a", bg2: "#25205a", card: "rgba(13,20,48,.66)", card2: "rgba(4,7,20,.78)", raise: "#14204a", sheet: "#0d1433", line: "rgba(150,190,255,.14)", text: "#eef3ff", hint: "#97a3c9", acc: "#7fe3ff", acc2: "#5cc8e8", p1: "#1b2a55", p2: "#0d1433"},
+  night:   {name: T("آبی شب"),   bg: "#0b1020", bg2: "#1b2650", card: "#141b2e", card2: "#0c1222", raise: "#1b2440", sheet: "#121a2e", line: "#232c45", text: "#eef2fb", hint: "#8c97b2", acc: "#4f7cff", acc2: "#7a5cff", p1: "#25325a", p2: "#151d33"},
+  purple:  {name: T("کهکشانی"),  bg: "#120b22", bg2: "#3a1d63", card: "#1b1330", card2: "#120c22", raise: "#2a1f47", sheet: "#1a1230", line: "#33264f", text: "#f3eefe", hint: "#a597c4", acc: "#a855f7", acc2: "#ec4899", p1: "#3b2a63", p2: "#1c1433"},
+  emerald: {name: T("زمردی"),    bg: "#07140f", bg2: "#0f3d2c", card: "#0f2119", card2: "#0a1912", raise: "#163327", sheet: "#0f2119", line: "#1f3d30", text: "#eafbf3", hint: "#8db5a4", acc: "#10b981", acc2: "#06b6d4", p1: "#1b4434", p2: "#0e221a"},
+  sunset:  {name: T("غروب"),     bg: "#170d08", bg2: "#4a1f0c", card: "#24140c", card2: "#190e08", raise: "#3a2214", sheet: "#24140c", line: "#44291a", text: "#fff3ea", hint: "#c2a08a", acc: "#f97316", acc2: "#ef4444", p1: "#4d2a16", p2: "#23130b"},
+  ocean:   {name: T("اقیانوسی"), bg: "#04141a", bg2: "#0b3a4a", card: "#0b222b", card2: "#06171d", raise: "#123441", sheet: "#0b222b", line: "#1b3d4a", text: "#e8fbff", hint: "#86b0bd", acc: "#06b6d4", acc2: "#3b82f6", p1: "#15465a", p2: "#0a2129"},
+  rose:    {name: T("رز"),       bg: "#16080f", bg2: "#4a1230", card: "#22101a", card2: "#170a11", raise: "#371a2a", sheet: "#22101a", line: "#42203a", text: "#fff0f6", hint: "#c497ad", acc: "#f43f5e", acc2: "#d946ef", p1: "#4a1d35", p2: "#220e19"},
+  gold:    {name: T("طلایی"),    bg: "#120e05", bg2: "#3d2e08", card: "#1e180b", card2: "#141007", raise: "#332812", sheet: "#1e180b", line: "#3d3116", text: "#fff8e6", hint: "#bfae86", acc: "#f59e0b", acc2: "#eab308", p1: "#44360f", p2: "#1e170a"},
+  neon:    {name: T("نئونی"),    bg: "#050d0d", bg2: "#0b3333", card: "#0b1a1a", card2: "#071212", raise: "#123030", sheet: "#0b1a1a", line: "#1a3838", text: "#eafffb", hint: "#86b8b0", acc: "#22d3ee", acc2: "#a3e635", p1: "#123f3f", p2: "#0a1d1d"},
+  royal:   {name: T("سلطنتی"),   bg: "#0a0a1f", bg2: "#23205e", card: "#13132e", card2: "#0c0c22", raise: "#212147", sheet: "#13132e", line: "#2b2a55", text: "#f0efff", hint: "#9d9cc8", acc: "#6366f1", acc2: "#06b6d4", p1: "#2e2c6b", p2: "#151433"},
+  blackred: {name: T("مشکی‌قرمز"), bg: "#070707", bg2: "#3b0710", card: "#141010", card2: "#0c0909", raise: "#261416", sheet: "#141010", line: "#33191c", text: "#fff1f1", hint: "#b99a9c", acc: "#ef233c", acc2: "#7f0d1c", p1: "#2a1013", p2: "#0d0707"},
+  cyber:   {name: T("سایبرپانک"), bg: "#0b0614", bg2: "#2b0b45", card: "#160d24", card2: "#0f0819", raise: "#28163d", sheet: "#160d24", line: "#34204d", text: "#fbefff", hint: "#b39cc9", acc: "#ff2bd6", acc2: "#00e5ff", p1: "#341a4f", p2: "#120a1e"},
+  aurora:  {name: T("شفق قطبی"), bg: "#04121a", bg2: "#0c3b46", card: "#0b1e27", card2: "#07151c", raise: "#14323d", sheet: "#0b1e27", line: "#1a3a45", text: "#eafcff", hint: "#8fb7c0", acc: "#2dd4bf", acc2: "#a855f7", p1: "#123d47", p2: "#081a21"},
+  fireice: {name: T("آتش و یخ"), bg: "#0b0d17", bg2: "#1f2147", card: "#141626", card2: "#0e101c", raise: "#23263f", sheet: "#141626", line: "#2a2d4a", text: "#f3f5ff", hint: "#a3a7c7", acc: "#fb923c", acc2: "#38bdf8", p1: "#2b2e52", p2: "#111326"},
+  blackgold: {name: T("مشکی‌طلایی"), bg: "#080706", bg2: "#2e2408", card: "#15130e", card2: "#0d0c08", raise: "#2a2414", sheet: "#15130e", line: "#3a3118", text: "#fff9e8", hint: "#c2b38c", acc: "#fbbf24", acc2: "#b45309", p1: "#3a2f10", p2: "#120f07"},
+  turquoise: {name: T("فیروزه‌ای"), bg: "#071a1f", bg2: "#0d3a44", card: "#0d242b", card2: "#08191e", raise: "#143841", sheet: "#0d242b", line: "#1b434c", text: "#eafeff", hint: "#8dbcc4", acc: "#22d3ee", acc2: "#2dd4bf", p1: "#124049", p2: "#0a1f25"},
+  light:   {name: T("روشن"),     bg: "#eef2f8", bg2: "#dbe5ff", card: "#ffffff", card2: "#eef2f8", raise: "#e3e9f4", sheet: "#ffffff", line: "#d6deeb", text: "#111827", hint: "#5b6478", acc: "#4f7cff", acc2: "#7a5cff", p1: "#ffffff", p2: "#e3e9f4", light: true}
+};
+function _rgba(hex, a){ const n = parseInt(hex.slice(1), 16); return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")"; }
+let THEME = "nf";
+function applyTheme(key){
+  const t = THEMES[key] || THEMES.nf; THEME = THEMES[key] ? key : "nf";
+  const r = document.documentElement.style;
+  for (const k of ["bg", "bg2", "card", "card2", "raise", "sheet", "line", "text", "hint", "acc", "acc2", "p1", "p2"]) r.setProperty("--" + k, t[k]);
+  r.setProperty("--accsoft", _rgba(t.acc, .16)); r.setProperty("--accline", _rgba(t.acc, .32)); r.setProperty("--glow", _rgba(t.acc, .35));
+  r.setProperty("--shade", t.light ? "rgba(20,30,60,.35)" : "rgba(3,6,15,.72)");
+  r.setProperty("--bentext", t.light ? "#b45309" : "#fbbf24");
+  r.setProperty("--toastbg", t.light ? "#111827" : "#ffffff"); r.setProperty("--toastfg", t.light ? "#ffffff" : "#111111");
+  try { localStorage.setItem("theme", THEME); } catch(e){}
+  try { if (window.AppBridge && AppBridge.setBars) AppBridge.setBars(t.bg, !!t.light); } catch(e){}
+  try { if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.setHeaderColor(t.bg); Telegram.WebApp.setBackgroundColor(t.bg); } } catch(e){}
+  if (typeof onTheme === "function") onTheme();
+}
+function themeSheet(on){
+  if (on) document.getElementById("thgrid").innerHTML = Object.keys(THEMES).map(k => `<button class="th ${k === THEME ? "on" : ""}" onclick="applyTheme('${k}');themeSheet(true)">` +
+    `<i style="background:linear-gradient(135deg,${THEMES[k].acc},${THEMES[k].acc2});border:3px solid ${THEMES[k].bg}"></i>${THEMES[k].name}</button>`).join("");
+  document.getElementById("thsheet").classList.toggle("on", on);
+}
+
+function onTheme(){ try { const t = THEMES[THEME]; document.getElementById("pgA").setAttribute("stop-color", t.acc); document.getElementById("pgB").setAttribute("stop-color", t.acc2); } catch(e){} }
+function themeMode(){ try { return localStorage.getItem("theme_mode") || "fixed"; } catch(e){ return "fixed"; } }
+function randomTheme(){ let last = ""; try { last = localStorage.getItem("theme") || ""; } catch(e){}
+  const keys = Object.keys(THEMES).filter(k => !THEMES[k].light && k !== last); applyTheme(keys[Math.floor(Math.random() * keys.length)] || "nf"); }
+function pickTheme(k){ try { localStorage.setItem("theme_mode", k === "random" ? "random" : "fixed"); } catch(e){}
+  if (k === "random") randomTheme(); else applyTheme(k); }
+(function(){ // the chosen theme stays; "random" gives a new one every time the app opens
+  if (themeMode() === "fixed") { let k = "nf"; try { k = localStorage.getItem("ui2") ? (localStorage.getItem("theme") || "nf") : "nf"; localStorage.setItem("ui2", "1"); } catch(e){} applyTheme(k); }
+  else randomTheme();
+})();
+
+const $ = id => document.getElementById(id);
+const DIGITS = {fa: "۰۱۲۳۴۵۶۷۸۹", ar: "٠١٢٣٤٥٦٧٨٩", en: "0123456789"}[LANG];
+const FA = s => String(s).replace(/\d/g, d => DIGITS[d]);
+i18nDom(); document.getElementById("langcode").textContent = LANG.toUpperCase();
+const B = window.AppBridge;
+const DEMO = !B;
+const BEN0 = [T("🚀 سرعت بسیار بالاتر"), T("🌍 لوکیشن‌های بیشتر"), T("♾ بدون محدودیت حجم روزانه"), T("🔒 اتصال پایدارتر حتی در ساعات شلوغ"), T("💬 پشتیبانی اختصاصی")];
+let DATA = {configs: [], channel: "https://t.me/NUFiLTER", vip: "https://t.me/ruyaii", support: "https://t.me/ruyaii", benefits: BEN0};
+let IDX = 0, STATE = "disconnected", TRIED = 0, CFG = {name: "NF VPN", version: DEMO ? "1.3" : "", vc: DEMO ? 3 : 0};
+const JSLOG = [];
+function log(s){ const t = new Date().toTimeString().slice(0, 8); JSLOG.push(t + "  " + s); if (JSLOG.length > 120) JSLOG.shift(); try { if (B && B.log) B.log("ui: " + s); } catch(e){} }
+window.onerror = function(m, src, line){ log("js error: " + m + " @" + line); };
+
+const _p = {}; let _id = 0;
+window.__bridgeResp = function(id, code, text){ const f = _p[id]; if (!f) return; delete _p[id]; let d; try { d = JSON.parse(text); } catch(e){ d = {error: T("پاسخ نامعتبر از سرور")}; } f({code: code, data: d}); };
+function req(method, path, body, ms){
+  if (DEMO) return new Promise(r => setTimeout(() => r({code: 200, data: {configs: [1,2,3,4,5].map(i => ({name: "US-" + i, config: "{}"})), support_last: 3, location: T("🇺🇸 آمریکا"),
+    used: 0.8 * 1073741824, limit: 5 * 1073741824, daily_gb: 5, announce: T("🎉 سرورهای جدید اضافه شد!"), channel: "https://t.me/NUFiLTER", vip: "https://t.me/ruyaii",
+    popup: T("جهت حمایت از برنامه در کانال تلگرام جوین شوید\nT.me/NUFiLTER"), update: {vc: 9, version: "1.9", text: T("جهت ارتقای سرعت و کیفیت ، از منوی کشویی برنامه را اپدیت کنید"), path: "/download"},
+    download: "https://example.com/download", donate: {rial: "https://example.com/pay", trx: "TXyz123abcDEF456ghiJKL789mnoPQR", usdt_trc20: "TXyz123abcDEF456ghiJKL789mnoPQR", ton: "", usdt_bep20: "0x12ab34cd56ef7890abcdef1234567890abcdef12"}}}), 1400));
+  return new Promise(res => {
+    const id = "q" + (++_id); _p[id] = res;
+    setTimeout(() => { if (_p[id]) { delete _p[id]; res({code: 0, data: {error: T("سرور جواب نداد"), detail: "timeout"}}); } }, ms || 40000);
+    try { B.request(id, method, path, body ? JSON.stringify(body) : ""); }
+    catch(e) { delete _p[id]; res({code: 0, data: {error: T("خطای داخلی برنامه"), detail: String(e)}}); }
+  });
+}
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove("on"), 2800); }
+function gb(b){ const v = b / 1073741824; return FA(v >= 10 ? v.toFixed(0) : String(+v.toFixed(2))) + T(" گیگ"); }
+function mb(b){ return b < 1073741824 ? FA(Math.round(b / 1048576)) + T(" مگ") : gb(b); }
+function esc(t){ return String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+/*<subengine>*/
+/* Subscription engine: turns any subscription (base64 / plain links / Xray JSON) into Xray configs, keeping the
+   original names and dropping the "info" entries (remaining data / days / "update daily" ...). Port of xrayconf.py. */
+const SUBX = (() => {
+  const DIRECT_DNS = "8.8.4.4";
+  function b64(s){
+    s = String(s).trim().replace(/-/g, "+").replace(/_/g, "/").replace(/\s+/g, "");
+    s += "=".repeat((4 - s.length % 4) % 4);
+    const bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+  const dq = v => { try { return decodeURIComponent(v); } catch(e){ return v; } };
+  function qparse(query){ // like urllib.parse.parse_qs(keep_blank_values=True), first value wins
+    const o = {};
+    String(query || "").split("&").forEach(kv => {
+      if (!kv) return;
+      const i = kv.indexOf("="), k = dq((i < 0 ? kv : kv.slice(0, i)).replace(/\+/g, " ")), v = i < 0 ? "" : dq(kv.slice(i + 1).replace(/\+/g, " "));
+      if (!(k in o)) o[k] = v;
+    });
+    return o;
+  }
+  const q = (p, k, d = "") => (p[k] !== undefined && p[k] !== "") ? dq(String(p[k])) : d;
+
+  function stream(net, security, p, hostDefault){
+    net = String(net || "tcp").toLowerCase();
+    if (net === "splithttp") net = "xhttp";
+    const ss = {network: net};
+    security = String(security || "none").toLowerCase();
+    const sni = q(p, "sni") || q(p, "host") || hostDefault || "", fp = q(p, "fp");
+    const alpn = q(p, "alpn").split(",").filter(Boolean);
+    if (security === "tls") {
+      const tls = {serverName: sni};
+      const pcs = q(p, "pcs");
+      if (pcs) tls.pinnedPeerCertSha256 = pcs;
+      else if (["1", "true"].includes(q(p, "allowInsecure")) || ["1", "true"].includes(q(p, "insecure"))) tls.allowInsecure = true;
+      if (fp) tls.fingerprint = fp;
+      if (alpn.length) tls.alpn = alpn;
+      ss.security = "tls"; ss.tlsSettings = tls;
+    } else if (security === "reality") {
+      ss.security = "reality";
+      ss.realitySettings = {serverName: sni, fingerprint: fp || "chrome", publicKey: q(p, "pbk"), shortId: q(p, "sid"), spiderX: q(p, "spx")};
+    } else ss.security = "none";
+    const host = q(p, "host"), path = q(p, "path", "/");
+    if (net === "ws") { ss.wsSettings = {path, headers: host ? {Host: host} : {}}; if (host) ss.wsSettings.host = host; }
+    else if (net === "grpc") ss.grpcSettings = {serviceName: q(p, "serviceName") || q(p, "path").replace(/^\/+/, ""), multiMode: q(p, "mode") === "multi"};
+    else if (net === "httpupgrade") ss.httpupgradeSettings = {path, host};
+    else if (net === "xhttp") { const x = {path, host, mode: q(p, "mode", "auto")}; const ex = q(p, "extra"); if (ex) { try { x.extra = JSON.parse(ex); } catch(e){} } ss.xhttpSettings = x; }
+    else if (net === "h2" || net === "http") { ss.network = "http"; ss.httpSettings = {path, host: host.split(",").filter(Boolean)}; }
+    else if (net === "tcp" && q(p, "headerType") === "http") ss.tcpSettings = {header: {type: "http", request: {path: [path], headers: {Host: host.split(",").filter(Boolean)}}}};
+    return ss;
+  }
+
+  function split(link){ // scheme://user@host:port?query#frag
+    const m = /^([a-z0-9+.-]+):\/\/(.*)$/i.exec(link); if (!m) return null;
+    let rest = m[2], frag = "", query = "";
+    const h = rest.indexOf("#"); if (h >= 0) { frag = rest.slice(h + 1); rest = rest.slice(0, h); }
+    const qi = rest.indexOf("?"); if (qi >= 0) { query = rest.slice(qi + 1); rest = rest.slice(0, qi); }
+    rest = rest.replace(/\/+$/, "");
+    const at = rest.lastIndexOf("@"), user = at >= 0 ? rest.slice(0, at) : "", hp = at >= 0 ? rest.slice(at + 1) : rest;
+    let host = hp, port = null;
+    const v6 = /^\[([^\]]+)\](?::(\d+))?$/.exec(hp);
+    if (v6) { host = v6[1]; port = v6[2] ? +v6[2] : null; }
+    else { const c = hp.lastIndexOf(":"); if (c >= 0) { host = hp.slice(0, c); port = +hp.slice(c + 1); } }
+    return {scheme: m[1].toLowerCase(), user, host: host.toLowerCase(), port, query, frag};
+  }
+
+  function parseLink(link){
+    link = String(link).trim();
+    try {
+      if (link.startsWith("vmess://")) {
+        const j = JSON.parse(b64(link.slice(8)));
+        const p = {}; Object.keys(j).forEach(k => { if (j[k] !== null && j[k] !== "") p[k] = String(j[k]); });
+        if (!("sni" in p)) p.sni = String(j.sni || j.host || "");
+        const ob = {protocol: "vmess", settings: {vnext: [{address: j.add, port: parseInt(j.port), users: [{id: j.id, alterId: parseInt(j.aid || 0), security: j.scy || "auto"}]}]},
+                    streamSettings: stream(j.net, j.tls || "none", p, j.add)};
+        if (!j.add || !j.id || !(parseInt(j.port) > 0)) return null;
+        return {ob, name: j.ps || j.add, host: String(j.add), port: parseInt(j.port), id: String(j.id)};
+      }
+      const u = split(link); if (!u || !u.host) return null;
+      const p = qparse(u.query), name = dq(u.frag) || u.host;
+      if (u.scheme === "vless") {
+        const user = {id: dq(u.user), encryption: q(p, "encryption", "none")};
+        if (q(p, "flow")) user.flow = q(p, "flow");
+        return {ob: {protocol: "vless", settings: {vnext: [{address: u.host, port: u.port, users: [user]}]},
+                     streamSettings: stream(q(p, "type", "tcp"), q(p, "security", "none"), p, u.host)}, name, host: u.host, port: u.port, id: user.id};
+      }
+      if (u.scheme === "trojan") {
+        return {ob: {protocol: "trojan", settings: {servers: [{address: u.host, port: u.port, password: dq(u.user)}]},
+                     streamSettings: stream(q(p, "type", "tcp"), q(p, "security", "tls"), p, u.host)}, name, host: u.host, port: u.port, id: dq(u.user)};
+      }
+      if (u.scheme === "ss") {
+        let ui = dq(u.user || "");
+        if (ui.indexOf(":") < 0) ui = b64(ui);
+        const c = ui.indexOf(":"); if (c < 0) return null;
+        return {ob: {protocol: "shadowsocks", settings: {servers: [{address: u.host, port: u.port, method: ui.slice(0, c), password: ui.slice(c + 1)}]},
+                     streamSettings: {network: "tcp", security: "none"}}, name, host: u.host, port: u.port, id: ui};
+      }
+    } catch(e) {}
+    return null;
+  }
+
+  function serverDomains(ob){
+    const st = ob.settings || {}, out = [];
+    (st.vnext || []).concat(st.servers || []).forEach(it => { const h = String(it.address || ""); if (h && !/^[\d.]+$/.test(h) && h.indexOf(":") < 0) out.push(h); });
+    return out;
+  }
+  function fullConfig(outbound, mtu){
+    const ob = JSON.parse(JSON.stringify(outbound));
+    ob.tag = "proxy";
+    if (!ob.mux) ob.mux = {enabled: false};
+    ob.streamSettings = ob.streamSettings || {}; ob.streamSettings.sockopt = ob.streamSettings.sockopt || {};
+    ob.streamSettings.sockopt.domainStrategy = "UseIPv4";
+    const domains = serverDomains(ob);
+    let servers = ["1.1.1.1", "8.8.8.8"];
+    if (domains.length) servers = [{address: DIRECT_DNS, domains: domains.map(d => "full:" + d), skipFallback: true}].concat(servers);
+    return {
+      log: {loglevel: "warning"},
+      dns: {servers, queryStrategy: "UseIPv4"},
+      inbounds: [{tag: "tun-in", protocol: "tun", settings: {name: "xray0", mtu: mtu || 1500, userLevel: 0},
+                  sniffing: {enabled: true, destOverride: ["http", "tls", "quic"], routeOnly: true}},
+                 {tag: "http-in", listen: "127.0.0.1", port: 10809, protocol: "http", settings: {}}],
+      outbounds: [ob, {tag: "direct", protocol: "freedom", settings: {domainStrategy: "UseIP"}},
+                  {tag: "block", protocol: "blackhole"}, {tag: "dns-out", protocol: "dns"}],
+      routing: {domainStrategy: "AsIs", rules: [
+        {type: "field", inboundTag: ["tun-in"], port: 53, outboundTag: "dns-out"},
+        {type: "field", ip: [DIRECT_DNS], port: 53, outboundTag: "direct"},
+        {type: "field", ip: ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "169.254.0.0/16", "fc00::/7", "fe80::/10"], outboundTag: "direct"}]},
+      policy: {levels: {"0": {handshake: 8, connIdle: 300}}},
+    };
+  }
+
+  /* ---- "info" entries: remaining data / days / update notices / channel ads, not real servers ---- */
+  const FLAG = /[\u{1F1E6}-\u{1F1FF}]{2}/u;
+  const STRONG = /(remain|left|expire|expiry|days?\s*(left|remaining)|traffic|usage|reset|renew|update|upgrade|refresh|باقی|باقیمانده|مانده|انقضا|منقضی|تمدید|حجم|مصرف|اعتبار|آپدیت|اپدیت|بروز\s?رسانی|به[‌ ]?روز|روز\s*دیگ|روز\s*مانده|زمان\s*(باقی|مانده)|وضعیت|status|unlimited|نامحدود)/i;
+  const WEAK = /(\d+(\.\d+)?\s*(gb|mb|tb|gib|mib|گیگ|مگ)\b|\d+\s*(d|day|days|h|hour|hours|روز|ساعت)\b|channel|کانال|support|پشتیبانی|telegram|تلگرام|@|ℹ️|⏳|📅|🔋|📊|⌛|⏰|🕐|🔄|❗|⚠️|‼️|📢|📣|🆔|👤)/i;
+  const DUMMY_HOST = /^(127\.\d+\.\d+\.\d+|0\.0\.0\.0|localhost|1\.1\.1\.1|1\.0\.0\.1|8\.8\.8\.8|8\.8\.4\.4|example\.(com|org|net)|google\.com|www\.google\.com|0\.0\.0\.1)$/i;
+  function isInfo(e){
+    const n = String(e.name || "");
+    if (DUMMY_HOST.test(e.host || "") || !(e.port > 1 && e.port < 65536) || /^0{8}-0{4}-0{4}-0{4}-0{12}$/.test(e.id || "")) return true;
+    if (STRONG.test(n)) return true;
+    if (!FLAG.test(n) && WEAK.test(n)) return true;
+    return false;
+  }
+
+  function fromJson(text){ // Xray JSON subscriptions (array of full configs, e.g. Marzban "v2ray-json")
+    let arr; try { arr = JSON.parse(text); } catch(e){ return null; }
+    if (!Array.isArray(arr)) arr = [arr];
+    const out = [];
+    arr.forEach(c => {
+      if (!c || !Array.isArray(c.outbounds)) return;
+      const ob = c.outbounds.find(o => o && o.tag === "proxy") || c.outbounds.find(o => o && /vless|vmess|trojan|shadowsocks|hysteria/.test(o.protocol || ""));
+      if (!ob) return;
+      const st = ob.settings || {}, v = (st.vnext || st.servers || [])[0] || {};
+      const clean = {protocol: ob.protocol, settings: ob.settings, streamSettings: ob.streamSettings || {}};
+      if (ob.mux) clean.mux = ob.mux;
+      out.push({ob: clean, name: c.remarks || v.address || ob.protocol, host: String(v.address || ""), port: +v.port, id: String(((v.users || [])[0] || {}).id || v.password || "")});
+    });
+    return out;
+  }
+
+  function parse(text){
+    let t = String(text || "").trim(), entries;
+    if (t[0] === "[" || t[0] === "{") entries = fromJson(t);
+    if (!entries) {
+      if (t.indexOf("://") < 0) { try { t = b64(t); } catch(e){ return {items: [], hidden: [], bad: 0, error: "format"}; } }
+      if (/^\s*(proxies:|port:|mixed-port:)/m.test(t) && t.indexOf("://") < 0) return {items: [], hidden: [], bad: 0, error: "clash"};
+      const links = t.split(/\r?\n/).map(s => s.trim()).filter(s => /^[a-z0-9]+:\/\//i.test(s));
+      entries = []; let bad = 0;
+      links.forEach(l => { const e = parseLink(l); if (e) entries.push(e); else bad++; });
+      entries.bad = bad;
+    }
+    const items = [], hidden = [], seen = new Set();
+    entries.forEach(e => {
+      if (isInfo(e)) { hidden.push(String(e.name || "")); return; }
+      const key = JSON.stringify(e.ob);
+      if (seen.has(key)) return; seen.add(key);
+      items.push({name: String(e.name || e.host), config: JSON.stringify(fullConfig(e.ob)), host: e.host, port: e.port});
+    });
+    return {items, hidden, bad: entries.bad || 0, error: items.length ? "" : (hidden.length ? "only_info" : "empty")};
+  }
+
+  function info(h){ // subscription-userinfo: upload=1; download=2; total=3; expire=4
+    const o = {};
+    String(h || "").split(";").forEach(p => { const kv = p.split("="); if (kv.length === 2) o[kv[0].trim().toLowerCase()] = parseInt(kv[1].trim()) || 0; });
+    return o;
+  }
+  function title(h){
+    h = String(h || "").trim(); if (!h) return "";
+    if (h.startsWith("base64:")) { try { return b64(h.slice(7)).trim(); } catch(e){ return ""; } }
+    return h;
+  }
+  return {parse, parseLink, fullConfig, isInfo, info, title, b64};
+})();
+/*</subengine>*/
+
+/* ---------- "my subscription": a bought subscription from any panel ---------- */
+let MODE = "free", SUBD = null, FREE_CFGS = [];
+try { MODE = localStorage.getItem("mode") === "sub" ? "sub" : "free"; SUBD = JSON.parse(localStorage.getItem("nf_sub") || "null"); } catch(e){}
+function subSave(){ try { localStorage.setItem("nf_sub", JSON.stringify(SUBD)); } catch(e){} }
+function subState(){
+  if (!SUBD) return "none";
+  const i = SUBD.info || {}, used = (i.upload || 0) + (i.download || 0), now = Date.now() / 1000;
+  if (i.expire && i.expire < now) return "expired";
+  if (i.total && used >= i.total) return "limited";
+  return "ok";
+}
+function daysLeft(e){ const d = (e - Date.now() / 1000) / 86400; return d <= 0 ? T("تموم شده") : d < 1 ? FA(Math.ceil(d * 24)) + T(" ساعت") : FA(Math.floor(d)) + T(" روز"); }
+function renderMode(){
+  document.querySelectorAll(".modeseg button").forEach(b => b.classList.toggle("on", b.dataset.m === MODE));
+  if (MODE === "sub") {
+    const i = (SUBD && SUBD.info) || {}, used = (i.upload || 0) + (i.download || 0);
+    $("qlabel").textContent = T("📦 حجم باقی‌مونده‌ی اشتراک");
+    $("quota").textContent = !SUBD ? "—" : i.total ? mb(Math.max(0, i.total - used)) + T(" از ") + gb(i.total) : T("نامحدود");
+    $("qbar").style.width = i.total ? Math.max(2, Math.min(100, (i.total - used) / i.total * 100)) + "%" : "100%";
+    $("dlabel").textContent = T("⏳ زمان باقی‌مونده");
+    $("daily").textContent = !SUBD ? "—" : i.expire ? daysLeft(i.expire) : T("نامحدود");
+    $("loc").textContent = SUBD ? FA((SUBD.items || []).length) + T(" سرور") : "—";
+  } else {
+    $("qlabel").textContent = T("📦 حجم باقی‌مونده‌ی امروز"); $("dlabel").textContent = T("🔋 شارژ روزانه");
+    $("daily").textContent = DATA.daily_gb ? FA(DATA.daily_gb) + T(" گیگ") : "—";
+    const used = DATA.used || 0, lim = DATA.limit || 0;
+    $("quota").textContent = lim ? mb(Math.max(0, lim - used)) + T(" از ") + gb(lim) : "—";
+    $("qbar").style.width = lim ? Math.max(2, Math.min(100, (lim - used) / lim * 100)) + "%" : "0%";
+    $("loc").textContent = locBase();
+  }
+}
+function locLabel(){ return MODE === "sub" ? "👑 " + ((SUBD && SUBD.title) || T("اشتراک من")) : locBase(); }
+function useModeConfigs(){ DATA.configs = MODE === "sub" ? ((SUBD && SUBD.items) || []) : FREE_CFGS; }
+async function setMode(m){
+  if (m === MODE) { if (m === "sub" && !(SUBD && (SUBD.items || []).length)) subSheet(true); return; }
+  const live = STATE.startsWith("connected") || STATE === "connecting" || STATE === "checking";
+  MODE = m; try { localStorage.setItem("mode", m); } catch(e){}
+  if (live && LIVE && LIVE.mode === m) { SEL = LIVE.sel; IDX = LIVE.idx; } else { SEL = "best"; IDX = live ? -1 : 0; }
+  PINGS = []; useModeConfigs(); renderMode(); renderLoc(); log("mode: " + m);
+  if (m === "sub" && !(SUBD && (SUBD.items || []).length)) { subSheet(true); return; }
+  if (m === "sub" && Date.now() - (SUBD.at || 0) > 10 * 60000) subRefresh(false);
+  if ((DATA.configs || []).length) pingAll();
+}
+function subFetch(url){
+  return new Promise(res => {
+    const id = "s" + Date.now();
+    const t = setTimeout(() => res({code: 0, err: "timeout"}), 45000);
+    window.__subres = (rid, j) => { if (rid !== id) return; clearTimeout(t); try { res(JSON.parse(j)); } catch(e){ res({code: 0, err: "bad"}); } };
+    if (B && B.fetchSub) B.fetchSub(id, url);
+    else fetch(url, {cache: "no-store"}).then(r => r.text().then(b => res({code: r.status, body: b, info: r.headers.get("subscription-userinfo") || "", title: r.headers.get("profile-title") || ""}))).catch(e => res({code: 0, err: String(e)}));
+  });
+}
+const SUB_ERR = {format: "این لینک، لینک اشتراک نیست یا قالبش پشتیبانی نمی‌شه.", clash: "این لینک برای Clash ساخته شده؛ لینک اشتراک معمولی (v2ray) رو بذار.",
+  only_info: "توی این اشتراک فقط خط‌های اطلاعاتی بود و سرور قابل‌استفاده‌ای پیدا نشد.", empty: "سروری توی این اشتراک پیدا نشد."};
+async function subLoad(url){
+  const r = await subFetch(url);
+  if (!r.code || r.code >= 400) return {ok: false, msg: r.code ? T("سرور اشتراک خطا داد") + " (" + r.code + ")" : T("لینک باز نشد؛ اینترنتت یا لینک رو چک کن")};
+  const p = SUBX.parse(r.body || "");
+  if (!p.items.length) return {ok: false, msg: T(SUB_ERR[p.error] || SUB_ERR.empty)};
+  const d = {url, items: p.items, hidden: p.hidden, bad: p.bad, info: SUBX.info(r.info), title: SUBX.title(r.title), at: Date.now()};
+  if (!d.title) { // Marzban tokens start with base64("username,timestamp")
+    try { const tok = url.split("?")[0].replace(/\/+$/, "").split("/").pop(); const s = SUBX.b64(tok.slice(0, Math.floor(tok.length / 4) * 4)); const n = s.split(",")[0]; if (/^[\w.@-]{2,40}$/.test(n)) d.title = n; } catch(e){}
+  }
+  return {ok: true, d};
+}
+async function subRefresh(loud){
+  if (!SUBD || !SUBD.url) return false;
+  const r = await subLoad(SUBD.url);
+  if (!r.ok) { log("sub refresh: " + r.msg); if (loud) toast(r.msg); return false; }
+  SUBD = r.d; subSave(); if (MODE === "sub") { useModeConfigs(); renderMode(); renderLoc(); }
+  if (loud) toast(T("اشتراک به‌روز شد ✅")); return true;
+}
+function subSheet(on){
+  sheet("subsheet", on); if (!on) return;
+  $("subhint").innerHTML = T("sub_hint"); $("suburl").value = (SUBD && SUBD.url) || ""; subRender();
+}
+function subRender(){
+  if (!SUBD) { $("subsum").innerHTML = ""; return; }
+  const i = SUBD.info || {}, used = (i.upload || 0) + (i.download || 0), st = subState();
+  const stTxt = st === "expired" ? "🔴 " + T("منقضی شده") : st === "limited" ? "🔴 " + T("حجم تموم شده") : "🟢 " + T("فعال");
+  $("subsum").innerHTML = `<div class="subsum"><b>${esc(SUBD.title || T("اشتراک من"))}</b> — ${stTxt}<br>` +
+    `📦 ${i.total ? mb(Math.max(0, i.total - used)) + T(" از ") + gb(i.total) : T("نامحدود")} · ⏳ ${i.expire ? daysLeft(i.expire) : T("نامحدود")}<br>` +
+    `🌍 ${FA(SUBD.items.length)} ${T("سرور")}: ${SUBD.items.slice(0, 6).map(x => esc(x.name)).join("، ")}${SUBD.items.length > 6 ? " …" : ""}` +
+    (SUBD.hidden && SUBD.hidden.length ? `<br><small>🚫 ${FA(SUBD.hidden.length)} ${T("خط اطلاعاتی نشون داده نمی‌شه")}</small><div class="hid">${SUBD.hidden.slice(0, 4).map(esc).join(" · ")}</div>` : "") +
+    `</div><div style="display:flex;gap:8px"><button class="btn" style="flex:1;background:var(--raise)" onclick="subRefresh(true).then(subRender)">🔄 ${T("به‌روزرسانی")}</button>` +
+    `<button class="btn" style="flex:1;background:var(--raise)" onclick="subRemove()">🗑 ${T("حذف اشتراک")}</button></div>`;
+}
+function subPaste(){ let t = ""; try { t = B && B.getClip ? B.getClip() : ""; } catch(e){} if (t) $("suburl").value = t.trim(); else if (navigator.clipboard) navigator.clipboard.readText().then(x => $("suburl").value = x.trim()).catch(() => {}); }
+async function subAdd(){
+  const url = $("suburl").value.trim();
+  if (!/^https?:\/\/\S+$/i.test(url)) { toast(T("یه لینک اشتراک کامل (با https://) بذار")); return; }
+  const b = $("subaddb"), old = b.textContent; b.disabled = true; b.textContent = T("در حال دریافت…");
+  const r = await subLoad(url); b.disabled = false; b.textContent = old;
+  if (!r.ok) { toast(r.msg); return; }
+  SUBD = r.d; subSave(); subRender(); toast(T("اشتراک اضافه شد ✅ ") + FA(SUBD.items.length) + T(" سرور"));
+  if (MODE !== "sub") await setMode("sub"); else { useModeConfigs(); PINGS = []; renderMode(); renderLoc(); pingAll(); }
+}
+function subRemove(){
+  SUBD = null; try { localStorage.removeItem("nf_sub"); } catch(e){} $("suburl").value = ""; subRender();
+  if (MODE === "sub") setMode("free"); toast(T("اشتراک حذف شد"));
+}
+
+/* ---------- share the VPN with a computer (LAN / hotspot proxy) ---------- */
+const SH_HTTP = 8080, SH_SOCKS = 1080, PRIV = ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10"];
+let SHARE = false; try { SHARE = localStorage.getItem("share") === "1"; } catch(e){}
+let SH_G = "win";
+function withShare(cfg){
+  if (!SHARE) return cfg;
+  try {
+    const c = JSON.parse(cfg);
+    c.inbounds = (c.inbounds || []).concat([
+      {tag: "share-http", listen: "0.0.0.0", port: SH_HTTP, protocol: "http", settings: {}},
+      {tag: "share-socks", listen: "0.0.0.0", port: SH_SOCKS, protocol: "socks", settings: {auth: "noauth", udp: true},
+       sniffing: {enabled: true, destOverride: ["http", "tls"], routeOnly: true}}]);
+    c.routing = c.routing || {}; c.routing.rules = c.routing.rules || [];
+    // only devices on the local network (your hotspot / Wi-Fi) may use it; everything else is dropped
+    c.routing.rules.unshift({type: "field", inboundTag: ["share-http", "share-socks"], source: PRIV, outboundTag: "proxy"},
+                            {type: "field", inboundTag: ["share-http", "share-socks"], outboundTag: "block"});
+    return JSON.stringify(c);
+  } catch(e) { log("share cfg: " + e); return cfg; }
+}
+function shIps(){ try { return JSON.parse(B && B.getIps ? B.getIps() : '[{"if":"ap0","ip":"192.168.43.1"},{"if":"wlan0","ip":"192.168.1.34"}]'); } catch(e){ return []; } }
+function ifName(n){ return /^(ap|swlan|softap)/.test(n) || n === "wlan1" ? T("هات‌اسپات گوشی") : /^(rndis|usb)/.test(n) ? T("USB") : /^wlan/.test(n) ? T("وای‌فای") : n; }
+function shareSheet(on){
+  sheet("share", on); if (!on) return;
+  $("shhint").innerHTML = T("sh_hint"); $("shwarn").innerHTML = T("sh_warn"); shareRender();
+}
+function shareRender(){
+  $("shsw").classList.toggle("on", SHARE); $("shon").style.display = SHARE ? "inline-block" : "none";
+  const conn = STATE.startsWith("connected"), ips = shIps();
+  let h;
+  if (!SHARE) h = `<div style="opacity:.75">${T("اول اشتراک‌گذاری رو روشن کن، بعد آدرس اینجا نشون داده می‌شه.")}</div>`;
+  else if (!conn) h = `<div style="opacity:.85">⚠️ ${T("اول به VPN وصل شو؛ بعد آدرس اینجا نشون داده می‌شه.")}</div>`;
+  else if (!ips.length) h = `<div style="opacity:.85">📶 ${T("گوشی به هیچ شبکه‌ای وصل نیست. هات‌اسپات گوشی رو روشن کن (یا به وای‌فای وصل شو) و «🔄» رو بزن.")}</div>`;
+  else h = ips.map(a => `<div style="opacity:.7;font-size:12.5px;margin-top:4px">${esc(ifName(a.if))}</div>` +
+      `<div class="ad"><span>HTTP</span><code>${a.ip}:${SH_HTTP}</code><button onclick="copyTxt('${a.ip}')">${T("کپی آی‌پی")}</button></div>` +
+      `<div class="ad"><span>SOCKS5</span><code>${a.ip}:${SH_SOCKS}</code></div>`).join("");
+  $("shaddr").innerHTML = h + (SHARE && conn ? `<div style="text-align:end"><button onclick="shareRender()">🔄</button></div>` : "");
+  shareGuide(SH_G);
+}
+function copyTxt(t){ try { if (B && B.copy) B.copy(t); else navigator.clipboard.writeText(t); toast(T("کپی شد ✅")); } catch(e){} }
+function shareGuide(g){
+  SH_G = g; document.querySelectorAll(".shtabs button").forEach(b => b.classList.toggle("on", b.dataset.g === g));
+  const ip = (shIps()[0] || {}).ip || "192.168.43.1";
+  $("shguide").innerHTML = T("sh_" + g).replace(/\{ip\}/g, `<b dir="ltr">${ip}</b>`).replace(/\{http\}/g, `<b>${SH_HTTP}</b>`).replace(/\{socks\}/g, `<b>${SH_SOCKS}</b>`);
+}
+function shareToggle(){
+  SHARE = !SHARE; try { localStorage.setItem("share", SHARE ? "1" : "0"); } catch(e){}
+  log("share: " + SHARE); shareRender();
+  if (STATE.startsWith("connected")) { toast(T("دوباره وصل می‌شیم تا اعمال بشه…")); setTimeout(connectIdx, 300); }
+  else if (SHARE) toast(T("روشن شد؛ حالا به VPN وصل شو"));
+}
+
+/* ---------- split tunnelling: apps that skip the VPN ---------- */
+let APPS = null, BP = new Set();
+const IR_RX = /bank|بانک|mellat|melli|bmi|saderat|tejarat|sepah|pasargad|parsian|saman|sb24|ayandeh|refah|keshavarzi|bki|maskan|sina|shahr|eghtesad|enbank|resalat|qmb|mehriran|tosee|postbank|karafarin|sarmayeh|khavarmianeh|middleeast|iranzamin|gardeshgari|asanpardakht|asan ?pardakht|sekeh|sadad|shaparak|top\.|com\.top|hamrahcard|7pay|snapp|tap30|divar|digikala|torob|basalam|bale|rubika|eitaa|soroush|shad|igap|myirancell|mci|hamrah ?aval|rightel|ایرانسل|همراه|^ir\./i;
+function bpLoad(){ BP = new Set(); try { const s = B && B.getBypass ? B.getBypass() : (localStorage.getItem("bp") || ""); s.split(",").filter(Boolean).forEach(p => BP.add(p)); } catch(e){} bpCount(); }
+function bpCount(){ const e = $("bpcnt"); if (!e) return; e.textContent = FA(BP.size); e.style.display = BP.size ? "inline-block" : "none"; }
+function isIr(a){ return IR_RX.test(a.pkg) || IR_RX.test(a.name); }
+function bypassSheet(on){
+  sheet("bypass", on); if (!on) return;
+  $("bphint").innerHTML = T("bp_hint");
+  bpLoad();
+  if (APPS) { bypassRender(); return; }
+  if (B && B.listApps) B.listApps();
+  else window.__apps(JSON.stringify([{pkg: "com.mellatbank.hamrahbank", name: "همراه بانک ملت"}, {pkg: "ir.bmi.bam", name: "بام"}, {pkg: "org.telegram.messenger", name: "Telegram"}, {pkg: "com.instagram.android", name: "Instagram"}, {pkg: "cab.snapp.passenger", name: "Snapp"}]));
+}
+window.__apps = j => { try { APPS = JSON.parse(j); } catch(e){ APPS = []; }
+  APPS.sort((a, b) => (BP.has(b.pkg) - BP.has(a.pkg)) || (isIr(b) - isIr(a)) || a.name.localeCompare(b.name)); bypassRender(); };
+function bypassRender(){
+  if (!APPS) return;
+  const q = ($("bpq").value || "").trim().toLowerCase();
+  const list = APPS.filter(a => !q || a.name.toLowerCase().includes(q) || a.pkg.includes(q));
+  $("bplist").innerHTML = list.length ? list.map(a => `<div class="bprow ${BP.has(a.pkg) ? "on" : ""}" onclick="bpToggle('${a.pkg.replace(/[^\w.]/g, "")}', this)">` +
+    (a.icon ? `<img src="data:image/png;base64,${a.icon}" alt="">` : `<span class="noi"></span>`) +
+    `<div class="nm"><b>${esc(a.name)}</b><small>${isIr(a) ? `<span class="sg">${T("ایرانی")}</span> ` : ""}${esc(a.pkg)}</small></div><span class="ck">${BP.has(a.pkg) ? "✓" : ""}</span></div>`).join("")
+    : `<div style="text-align:center;opacity:.6;padding:20px">${T("برنامه‌ای پیدا نشد")}</div>`;
+}
+function bpToggle(p, el){ if (BP.has(p)) BP.delete(p); else BP.add(p); el.classList.toggle("on", BP.has(p)); el.querySelector(".ck").textContent = BP.has(p) ? "✓" : ""; }
+function bypassSuggest(){ if (!APPS) return; let n = 0; APPS.forEach(a => { if (isIr(a) && !BP.has(a.pkg)) { BP.add(a.pkg); n++; } }); bypassRender();
+  toast(n ? FA(n) + T(" برنامه‌ی ایرانی انتخاب شد؛ «ذخیره» رو بزن") : T("برنامه‌ی ایرانی دیگه‌ای پیدا نشد")); }
+function bypassSave(){
+  const csv = [...BP].join(",");
+  try { if (B && B.setBypass) B.setBypass(csv); else localStorage.setItem("bp", csv); } catch(e){}
+  bpCount(); sheet("bypass", false); log("bypass: " + BP.size + " apps");
+  if (STATE.startsWith("connected")) { toast(T("ذخیره شد؛ دوباره وصل می‌شیم تا اعمال بشه…")); setTimeout(connectIdx, 300); }
+  else toast(T("ذخیره شد ✅ دفعه‌ی بعد که وصل بشی اعمال می‌شه"));
+}
+
+async function openHelp(){ if (!DATA.help) { const r = await req("GET", "/free/api/version", null, 15000); if (r.code === 200) Object.assign(DATA, r.data); } openLink(DATA.help || "https://t.me/NUFiLTER"); }
+async function openNews(){ if (!DATA.news) { const r = await req("GET", "/free/api/version", null, 15000); if (r.code === 200) Object.assign(DATA, r.data); } openLink(DATA.news || "https://t.me/NUFiLTER"); }
+function openLink(u){ if (!u) return; try { if (B) B.openUrl(u); else window.open(u); } catch(e){} }
+function sheet(id, on){ $(id).classList.toggle("on", on); }
+function showBen(on){ if (on) $("benlist").innerHTML = (DATA.benefits && DATA.benefits.length ? DATA.benefits : BEN0).map(b => "<li>" + esc(b) + "</li>").join(""); sheet("ben", on); }
+function themeSheet(on){
+  const rnd = themeMode() === "random";
+  if (on) $("thgrid").innerHTML = `<button class="th ${rnd ? "on" : ""}" onclick="pickTheme('random');themeSheet(true)"><i style="display:grid;place-items:center;font-size:18px;background:conic-gradient(#ef233c,#fbbf24,#2dd4bf,#38bdf8,#a855f7,#ff2bd6,#ef233c)">🎲</i>${T("رندوم")}</button>` +
+    Object.keys(THEMES).map(k => `<button class="th ${!rnd && k === THEME ? "on" : ""}" onclick="pickTheme('${k}');themeSheet(true)">` +
+    `<i style="background:linear-gradient(135deg,${THEMES[k].acc},${THEMES[k].acc2})"></i>${THEMES[k].name}</button>`).join("");
+  sheet("thsheet", on);
+}
+function drawer(on){ $("drawer").classList.toggle("on", on); $("shade").classList.toggle("on", on); }
+function fullLog(){ let n = ""; try { if (B && B.getLog) n = B.getLog(); } catch(e){} return (n || JSLOG.join("\n")) + "\n--- state: " + STATE + " | v" + (CFG.version || "?"); }
+function logSheet(on){ if (on) { $("logtext").textContent = fullLog(); } sheet("logsheet", on); }
+function copyLog(){ try { if (B) B.copy(fullLog()); toast(T("گزارش کپی شد؛ برای پشتیبانی بفرست")); } catch(e){} }
+function aboutSheet(on){ if (on) $("abouttext").innerHTML = esc(CFG.name) + T("<br>نسخه‌ی ") + FA(CFG.version || "—") + T("<br>فیلترشکن رایگان با یه دکمه؛ هر روز حجم رایگان خودکار شارژ می‌شه."); sheet("about", on); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") drawer(false); });
+
+/* ---------- popups ---------- */
+const MQ = []; let MOPEN = false;
+function linkify(t){ return esc(t).replace(/((?:https?:\/\/)?(?:t\.me|telegram\.me)\/[A-Za-z0-9_+\/]+|https?:\/\/[^\s<]+)/gi,
+  m => `<a href="#" onclick="openLink('${(/^https?:/i.test(m) ? m : "https://" + m).replace(/'/g, "")}');return false">${m}</a>`); }
+function modal(o){ MQ.push(o); if (!MOPEN) nextModal(); }
+function nextModal(){
+  const o = MQ.shift(); if (!o) { MOPEN = false; $("modal").classList.remove("on"); return; }
+  MOPEN = true; $("micon").textContent = o.icon || "📢"; $("mtitle").textContent = o.title || ""; $("mtext").innerHTML = o.html || linkify(o.text || "");
+  $("mbar").style.display = o.bar ? "block" : "none"; $("mbari").style.width = "0";
+  $("mbtns").innerHTML = ""; (o.buttons || [{t: T("باشه"), cls: "primary"}]).forEach(b => {
+    const e = document.createElement("button"); e.className = "btn " + (b.cls || "ghost"); e.textContent = b.t;
+    e.onclick = () => { if (b.keep) { b.fn && b.fn(); return; } nextModal(); b.fn && b.fn(); }; $("mbtns").appendChild(e); });
+  $("modal").classList.add("on");
+}
+function firstLink(t){ const m = String(t || "").match(/(?:https?:\/\/)?(?:t\.me|telegram\.me)\/[A-Za-z0-9_+\/]+/i); return m ? (/^https?:/i.test(m[0]) ? m[0] : "https://" + m[0]) : ""; }
+let STARTUP_SHOWN = false;
+async function startupPopups(){
+  if (STARTUP_SHOWN) return; STARTUP_SHOWN = true;
+  if (DATA.popup === undefined) { const r = await req("GET", "/free/api/version", null, 15000); if (r.code === 200) Object.assign(DATA, r.data); }
+  if (DATA.popup) { const l = firstLink(DATA.popup) || DATA.channel;
+    modal({icon: "✈️", title: T("حمایت از ما"), text: DATA.popup, buttons: [{t: T("✈️ عضویت در کانال"), cls: "tg", fn: () => openLink(l)}, {t: T("بستن")}]}); }
+  if (hasUpdate()) { markUpdate();
+    modal({icon: "⬆️", title: T("نسخه‌ی جدید ") + FA((DATA.update || {}).version || ""), text: (DATA.update || {}).text || T("جهت ارتقای سرعت و کیفیت ، از منوی کشویی برنامه را اپدیت کنید"),
+      buttons: [{t: T("⬆️ اپدیت کن"), cls: "primary", fn: startUpdate}, {t: T("بعداً")}]}); }
+}
+function hasUpdate(){ const u = DATA.update || {}; return u.vc && CFG.vc && +u.vc > +CFG.vc; }
+function markUpdate(){ $("mdot").style.display = "block"; $("upbadge").style.display = "inline-block"; }
+
+/* ---------- servers: names, ping, best ---------- */
+let PINGS = {}, SEL = "best", DATA_AT = 0;
+try { SEL = localStorage.getItem("sel") || "best"; } catch(e){}
+function locBase(){ const l = (DATA.location || "🇺🇸 آمریکا").trim(); return T(l) !== l ? T(l) : l.replace("آمریکا", T("آمریکا")); }
+function srvName(i){ if (MODE === "sub") { const it = ((SUBD && SUBD.items) || [])[i]; return it ? it.name : "—"; } return locBase() + " " + FA(i + 1); }
+function pingCls(ms){ return ms == null ? "" : ms < 0 ? "bad" : ms < 700 ? "good" : ms < 1500 ? "mid" : "bad"; }
+function pingTxt(ms){ return ms == null ? "…" : ms < 0 ? "✕" : FA(ms) + " ms"; }
+function ddToggle(force){ const d = $("srvdd"); const on = force === undefined ? !d.classList.contains("open") : force; d.classList.toggle("open", on); if (on) pingAll(); }
+document.addEventListener("click", e => { const d = $("srvdd"); if (d && d.classList.contains("open") && !d.contains(e.target)) d.classList.remove("open"); });
+function renderLoc(){
+  const n = (DATA.configs || []).length, el = $("srvlist"); if (!el) return;
+  const cur = SEL === "best" ? (STATE.startsWith("connected") ? IDX : -1) : +SEL;
+  $("ddname").textContent = cur >= 0 && cur < n ? srvName(cur) + (SEL === "best" ? " ⚡" : "") : (SEL === "best" ? "⚡ " + locLabel() : locLabel());
+  $("ddping").className = "pg " + (cur >= 0 ? pingCls(PINGS[cur]) : ""); $("ddping").textContent = cur >= 0 && PINGS[cur] != null ? pingTxt(PINGS[cur]) : "";
+  if (!n) { el.innerHTML = ""; return; }
+  const live = STATE.startsWith("connected") || STATE === "connecting" || STATE === "checking";
+  let h = `<button class="sv best ${SEL === "best" ? "sel" : ""}" onclick="pickSrv('best')"><span class="dot2"></span>⚡ ${T("best")}</button>`;
+  for (let i = 0; i < n; i++) h += `<button class="sv ${SEL === String(i) ? "sel" : ""} ${live && IDX === i ? "on" : ""}" onclick="pickSrv('${i}')">` +
+    `<span class="dot2"></span><span class="nm">${esc(srvName(i))}</span><span class="pg ${pingCls(PINGS[i])}">${pingTxt(PINGS[i])}</span></button>`;
+  el.innerHTML = h;
+}
+function testConfig(c){ // the config without the tunnel, for a real delay test
+  try { const j = JSON.parse(c.config); j.inbounds = []; delete j.routing; return JSON.stringify(j); } catch(e){ return c.config; }
+}
+function srvHostPort(c){ try { const o = JSON.parse(c.config).outbounds[0], st = o.settings || {}; const v = (st.vnext || st.servers || [])[0] || {}; return [v.address || "", +v.port || 443]; } catch(e){ return ["", 443]; } }
+let PINGING = null;
+function pingAll(){
+  if (PINGING) return PINGING;
+  const cs = DATA.configs || []; if (!cs.length) return Promise.resolve();
+  cs.forEach((c, i) => { PINGS[i] = undefined; }); renderLoc();
+  PINGING = new Promise(done => {
+    let left = cs.length; const t = setTimeout(() => { PINGING = null; done(); }, 9000);
+    window.__ping = (id, ms) => { const i = +String(id).slice(1); PINGS[i] = ms; renderLoc(); if (--left <= 0) { clearTimeout(t); PINGING = null; done(); } };
+    cs.forEach((c, i) => { const [h, p] = srvHostPort(c);
+      if (B && B.pingConfig) B.pingConfig("c" + i, testConfig(c), h, p); else setTimeout(() => window.__ping("c" + i, 150 + Math.round(Math.random() * 600)), 400 + i * 200); });
+  });
+  return PINGING;
+}
+function bestIdx(){ let b = -1, bm = 1e9; (DATA.configs || []).forEach((c, i) => { const m = PINGS[i]; if (m > 0 && m < bm) { bm = m; b = i; } }); return b; }
+async function pickSrv(v){
+  SEL = v; try { localStorage.setItem("sel", v); } catch(e){} ddToggle(false); renderLoc();
+  const was = STATE.startsWith("connected") || STATE === "connecting" || STATE === "checking";
+  if (was) { try { B && B.disconnect(); } catch(e){} await new Promise(r => setTimeout(r, 700)); }
+  toast(v === "best" ? T("اتصال به بهترین کانفیگ…") : T("اتصال به ") + srvName(+v) + "…");
+  await connectFlow();
+}
+
+/* ---------- traffic ---------- */
+let TRT = null;
+function startTraffic(){ clearInterval(TRT); $("traffic").classList.add("show"); let demo = 0;
+  const tick = () => { let rx = 0, tx = 0; try { if (B && B.getTraffic) { const p = B.getTraffic().split(","); rx = +p[0]; tx = +p[1]; } else { demo += 1; rx = demo * 380000; tx = demo * 42000; } } catch(e){}
+    $("rx").textContent = mbx(rx); $("tx").textContent = mbx(tx); };
+  tick(); TRT = setInterval(tick, 1000); }
+function stopTraffic(){ clearInterval(TRT); $("traffic").classList.remove("show"); }
+function mbx(b){ return b < 1048576 ? FA(Math.max(0, Math.round(b / 1024))) + " KB" : b < 1073741824 ? FA((b / 1048576).toFixed(1)) + " MB" : FA((b / 1073741824).toFixed(2)) + " GB"; }
+
+/* ---------- telegram proxies ---------- */
+let PXPOOL = [], PXALIVE = [], PXTIMER = null, PXSEQ = 0, PXBUSY = false;
+const PXWANT = 10;
+function pxKey(p){ return String(p.ip || p.server).toLowerCase(); }  // one proxy per server address
+function pxLink(p){ return "tg://proxy?server=" + encodeURIComponent(p.server) + "&port=" + p.port + "&secret=" + encodeURIComponent(p.secret); }
+function pxMask(h){ return h.length > 22 ? h.slice(0, 10) + "…" + h.slice(-8) : h; }
+function tping(p){ return new Promise(res => { const id = "p" + (++PXSEQ); const t = setTimeout(() => { delete PXW[id]; res(-1); }, 4500);
+  PXW[id] = ms => { clearTimeout(t); delete PXW[id]; res(ms); };
+  if (B && B.tcpPing) B.tcpPing(id, p.server, p.port); else setTimeout(() => window.__tping(id, Math.random() < .3 ? -1 : 80 + Math.round(Math.random() * 900)), 300 + Math.random() * 1500); }); }
+const PXW = {}; window.__tping = (id, ms) => { const f = PXW[id]; if (f) f(ms); };
+function renderPx(){
+  PXALIVE.sort((a, b) => a.ms - b.ms);
+  $("pxlist").innerHTML = PXALIVE.slice(0, PXWANT).map((p, i) => `<div class="pxrow"><span class="num">${FA(i + 1)}</span>` +
+    `<div class="inf"><b>${T("پروکسی")} ${FA(i + 1)}</b><small>${esc(pxMask(p.server))}:${p.port}</small></div>` +
+    `<span class="ms ${pingCls(p.ms)}" style="color:${p.ms < 700 ? "#22c55e" : p.ms < 1500 ? "#f5a524" : "#ef4444"}">${FA(p.ms)} ms</span>` +
+    `<button class="go" onclick="openLink('${pxLink(p).replace(/'/g, "")}')">${T("اتصال")}</button></div>`).join("");
+}
+function pxInfo(t, busy){ $("pxinfo").innerHTML = (busy ? '<span class="spin"></span> ' : "") + t; }
+async function pxFill(){
+  if (PXBUSY) return; PXBUSY = true;
+  try {
+    const have = new Set(PXALIVE.map(pxKey));
+    while (PXALIVE.length < PXWANT && PXPOOL.length) {
+      const batch = PXPOOL.splice(0, 12).filter(p => !have.has(pxKey(p)));
+      const res = await Promise.all(batch.map(p => tping(p).then(ms => ({p, ms}))));
+      res.forEach(r => { if (r.ms > 0 && !have.has(pxKey(r.p))) { have.add(pxKey(r.p)); PXALIVE.push(Object.assign({}, r.p, {ms: r.ms})); } });
+      renderPx(); pxInfo("✅ " + FA(Math.min(PXALIVE.length, PXWANT)) + T(" پروکسی فعال — در حال تست بقیه…"), true);
+    }
+    if (PXALIVE.length < PXWANT && !PXPOOL.length) { await pxLoad(); }
+    pxInfo(PXALIVE.length ? "✅ " + FA(Math.min(PXALIVE.length, PXWANT)) + T(" پروکسی فعال، مرتب‌شده بر اساس پینگ") : T("فعلاً پروکسی فعالی پیدا نشد؛ کمی بعد دوباره امتحان کن"), false);
+  } finally { PXBUSY = false; }
+}
+let PXLOADED = 0;
+async function pxLoad(){
+  if (Date.now() - PXLOADED < 60000 && PXLOADED) return;
+  PXLOADED = Date.now();
+  const r = await req("GET", "/free/api/proxies", null, 20000);
+  const list = (r.code === 200 && r.data.proxies) || (DEMO ? Array.from({length: 30}, (_, i) => ({server: "proxy" + i + ".example.com", port: 443, secret: "ee" + "0".repeat(30)})) : []);
+  const used = new Set(PXALIVE.map(pxKey));
+  PXPOOL = list.filter(p => !used.has(pxKey(p))).sort(() => Math.random() - .5);
+}
+async function pxRecheck(){ // drop the ones that died, keep 8–9 alive
+  if (PXBUSY || TAB !== "proxy") return;
+  pxInfo(T("در حال بررسی دوباره‌ی پروکسی‌ها…"), true);
+  const cur = PXALIVE.slice(0, PXWANT);
+  const res = await Promise.all(cur.map(p => tping(p).then(ms => ({p, ms}))));
+  PXALIVE = res.filter(r => r.ms > 0).map(r => Object.assign(r.p, {ms: r.ms}));
+  renderPx(); await pxFill();
+}
+async function pxRefresh(manual){ if (manual) { PXALIVE = []; PXLOADED = 0; renderPx(); } pxInfo(T("در حال پیدا کردن سریع‌ترین پروکسی‌ها…"), true); await pxLoad(); await pxFill(); }
+function proxyPage(on){
+  $("pxpage").classList.toggle("on", on); clearInterval(PXTIMER);
+  if (on) { if (!PXALIVE.length) pxRefresh(false); else pxRecheck(); PXTIMER = setInterval(pxRecheck, 45000); }
+}
+
+/* ---------- in-app support chat ---------- */
+let SUPLAST = 0, SUPT = null, SUPMSGS = [];
+function supRender(){
+  const c = $("chat");
+  let h = `<div class="msg sys">${T("سؤال یا مشکلت رو بنویس؛ جواب پشتیبانی همین‌جا نشون داده می‌شه 🙂")}</div>`;
+  h += SUPMSGS.map(m => `<div class="msg ${m.sender === "admin" ? "a" : "u"}">${esc(m.text)}<small>${new Date(m.ts * 1000).toTimeString().slice(0, 5)}</small></div>`).join("");
+  c.innerHTML = h; c.scrollTop = c.scrollHeight;
+}
+async function supPoll(){
+  const dev = B ? B.getDevice() : "demo-device-0000000000";
+  const r = await req("POST", "/free/api/support", {device: dev, after: SUPLAST}, 20000);
+  if (r.code === 200 && r.data.messages && r.data.messages.length) {
+    r.data.messages.forEach(m => { if (!SUPMSGS.find(x => x.id === m.id)) SUPMSGS.push(m); SUPLAST = Math.max(SUPLAST, m.id); });
+    supRender(); supSeen();
+  }
+}
+function supSeen(){ const a = SUPMSGS.filter(m => m.sender === "admin").reduce((x, m) => Math.max(x, m.id), 0);
+  try { if (a) localStorage.setItem("supseen", a); } catch(e){} $("supbadge").style.display = "none"; }
+async function supSend(){
+  const t = $("supin").value.trim(); if (!t) return;
+  $("supin").value = ""; const dev = B ? B.getDevice() : "demo-device-0000000000";
+  SUPMSGS.push({id: 1e12, sender: "user", text: t, ts: Date.now() / 1000}); supRender();
+  const r = await req("POST", "/free/api/support", {device: dev, text: t, after: SUPLAST}, 20000);
+  SUPMSGS = SUPMSGS.filter(m => m.id !== 1e12);
+  if (r.code === 200) { (r.data.messages || []).forEach(m => { if (!SUPMSGS.find(x => x.id === m.id)) SUPMSGS.push(m); SUPLAST = Math.max(SUPLAST, m.id); }); supRender(); }
+  else { $("supin").value = t; supRender(); toast((r.data && r.data.error) || T("ارسال نشد؛ دوباره امتحان کن")); }
+}
+function supportPage(on){
+  $("suppage").classList.toggle("on", on); clearInterval(SUPT);
+  if (on) { supRender(); supPoll(); SUPT = setInterval(supPoll, 5000); }
+}
+function supCheckBadge(){ let seen = 0; try { seen = +localStorage.getItem("supseen") || 0; } catch(e){}
+  if ((DATA.support_last || 0) > seen) { $("supbadge").style.display = "inline-block"; markUpdateDot(); } }
+function markUpdateDot(){ $("mdot").style.display = "block"; }
+
+/* ---------- support / donate ---------- */
+const DON = [
+  {k: "rial", t: T("حمایت ریالی"), s: T("پرداخت با کارت بانکی (درگاه ترونادو)"), ic: "﷼", bg: "linear-gradient(135deg,#10b981,#059669)"},
+  {k: "trx", t: T("ترون (TRX)"), s: T("شبکه‌ی TRON — TRC20"), ic: "T", bg: "linear-gradient(135deg,#ef4444,#b91c1c)", net: "TRON (TRC20)"},
+  {k: "usdt_trc20", t: T("تتر (USDT)"), s: T("شبکه‌ی TRON — TRC20"), ic: "₮", bg: "linear-gradient(135deg,#26a17b,#1a7f5f)", net: "TRON (TRC20)"},
+  {k: "ton", t: T("تون‌کوین (TON)"), s: T("شبکه‌ی TON"), ic: "◆", bg: "linear-gradient(135deg,#0098ea,#0060a8)", net: "TON"},
+  {k: "usdt_bep20", t: T("تتر BEP20"), s: T("شبکه‌ی BNB Smart Chain — BEP20"), ic: "₮", bg: "linear-gradient(135deg,#f3ba2f,#c99412)", net: "BNB Smart Chain (BEP20)"},
+];
+function donate(on){
+  if (on) { const d = DATA.donate || {};
+    $("donlist").innerHTML = DON.map(o => { const has = !!d[o.k];
+      return `<button class="don" onclick="donPick('${o.k}')" style="${has ? "" : "opacity:.5"}"><i style="background:${o.bg}">${o.ic}</i>` +
+        `<div><b>${o.t}</b><small>${has ? o.s : T("به‌زودی")}</small></div><span class="go">‹</span></button>`; }).join("");
+    if (!DATA.donate) req("GET", "/free/api/version", null, 15000).then(r => { if (r.code === 200 && r.data.donate) { Object.assign(DATA, r.data); if ($("donsheet").classList.contains("on")) donate(true); } }); }
+  sheet("donsheet", on);
+}
+function donPick(k){
+  const o = DON.find(x => x.k === k), v = (DATA.donate || {})[k];
+  if (!v) { toast(T("این روش به‌زودی فعال می‌شه")); return; }
+  if (k === "rial") { openLink(v); return; }
+  donate(false);
+  modal({icon: o.ic, title: T("حمایت با ") + o.t, html: `<div class="warnnet">⚠️ ${T("فقط روی این شبکه واریز کن؛ واریز روی شبکه‌ی دیگه از بین می‌ره:")} <b>${esc(o.net)}</b></div><div class="addr">${esc(v)}</div>`,
+    buttons: [{t: T("📋 کپی آدرس"), cls: "primary", keep: true, fn: () => { try { B ? B.copy(v) : navigator.clipboard.writeText(v); } catch(e){} toast(T("آدرس کپی شد ✅")); }}, {t: T("بستن")}]});
+}
+
+/* ---------- update / share ---------- */
+async function checkUpdate(manual){
+  if (manual) toast(T("در حال بررسی…"));
+  const r = await req("GET", "/free/api/version", null, 20000);
+  if (r.code !== 200) { if (manual) toast(T("بررسی ممکن نشد؛ اینترنتت رو چک کن")); return; }
+  Object.assign(DATA, r.data);
+  if (hasUpdate()) { markUpdate(); if (manual) modal({icon: "⬆️", title: T("نسخه‌ی جدید ") + FA(DATA.update.version || ""), text: T("نسخه‌ی فعلی تو: ") + FA(CFG.version || "—") + "\n" + (DATA.update.text || ""),
+      buttons: [{t: T("⬆️ دریافت نسخه‌ی جدید"), cls: "primary", fn: startUpdate}, {t: T("بعداً")}]}); }
+  else if (manual) modal({icon: "✅", title: T("به‌روز هستی"), text: T("آخرین نسخه (") + FA(CFG.version || "—") + T(") رو داری.")});
+}
+async function startUpdate(){
+  // open the download page in the browser; the phone's own installer handles it (no in-app install)
+  if (STATE.startsWith("connected")) { openLink(DATA.download); return; }
+  // not connected: connect first so the download is tunneled (the direct route is often filtered), then open it
+  toast(T("برای دریافت آپدیت اول وصل می‌شیم…"));
+  if (STATE !== "connecting" && STATE !== "checking") connectFlow().catch(() => {});
+  const t0 = Date.now();
+  while (!STATE.startsWith("connected") && Date.now() - t0 < 30000) await new Promise(r => setTimeout(r, 500));
+  openLink(DATA.download);
+}
+let DLGOT = 0, DLSTART = 0, DLWATCH = null;
+window.__dl = (p, got) => { DLGOT = got || DLGOT || (p > 0 ? 1 : 0); const m = got ? " — " + mb(got) : "";
+  if (p >= 100) { clearInterval(DLWATCH); $("mbari").style.width = "100%"; $("mtext").textContent = T("دانلود شد؛ در صفحه‌ی بعد «نصب» رو بزن"); return; }
+  if (p < 0) { $("mtext").textContent = T("در حال دانلود…") + m; return; }
+  $("mbari").style.width = p + "%"; $("mtext").textContent = FA(p) + T("٪") + m; };
+window.__dlerr = e => { clearInterval(DLWATCH); log("update error: " + e); nextModal(); modal({icon: "⚠️", title: T("دانلود نشد"), text: T("اینترنتت رو چک کن و دوباره امتحان کن.\nمی‌تونی از لینک دانلود هم نسخه‌ی جدید رو بگیری."),
+  buttons: [{t: T("🔄 دوباره"), cls: "primary", fn: startUpdate}, {t: T("🌐 دانلود با مرورگر"), fn: () => openLink(DATA.download)}, {t: T("بستن")}]}); };
+function shareApp(){
+  const url = DATA.download || "";
+  const text = T("🚀 فیلترشکن رایگان ") + (CFG.name || "NF VPN") + "\n" + T("هر روز ") + FA(DATA.daily_gb || 5) + T(" گیگ رایگان، فقط با یه دکمه وصل شو!\n\n") +
+    (url ? T("📥 دانلود: ") + url + "\n" : "") + T("✈️ کانال: ") + (DATA.channel || "https://t.me/NUFiLTER");
+  try { if (B && B.share) B.share(text); else if (navigator.share) navigator.share({text: text}); else toast(text); } catch(e){ log("share: " + e); }
+}
+
+/* ---------- splash / progress ---------- */
+let P = 0, PT = 0, PTIMER = null, SPLASH = true;
+function setP(v){ P = Math.max(P, Math.min(100, v)); $("pnum").textContent = FA(Math.round(P)) + T("٪"); $("pval").style.strokeDashoffset = 326.7 * (1 - P / 100); }
+function creepTo(target, text){ PT = target; if (text) $("sstep").textContent = text;
+  clearInterval(PTIMER); PTIMER = setInterval(() => { if (P < PT) setP(P + Math.max(0.4, (PT - P) * 0.08)); }, 90); }
+function hideSplash(){ SPLASH = false; clearInterval(PTIMER); $("splash").classList.add("hide"); setTimeout(() => startupPopups().catch(e => log("popups: " + e)), 450); }
+function splashError(msg, detail){
+  if (!SPLASH) { $("status").textContent = T("اتصال برقرار نشد"); $("sub").textContent = msg; return; }
+  clearInterval(PTIMER); $("sstep").textContent = ""; $("serr").style.display = "block"; $("serrmsg").textContent = msg; $("serrdet").textContent = detail || "";
+}
+
+/* ---------- data ---------- */
+async function load(){
+  try { CFG = Object.assign(CFG, B ? JSON.parse(B.getConfig()) : {}); } catch(e){}
+  $("appname").textContent = CFG.name || "VPN"; $("sname").textContent = CFG.name || "VPN"; $("dname").textContent = CFG.name || "VPN";
+  $("dfoot").textContent = T("نسخه‌ی ") + FA(CFG.version || "—");
+  const device = B ? B.getDevice() : "demo-device-0000000000";
+  log("requesting config");
+  let prev = ""; try { prev = (B && B.getLegacyDevice) ? (B.getLegacyDevice() || "") : ""; } catch(e){}
+  const r = await req("POST", "/free/api/config", {device: device, prev: prev, platform: "android"});
+  if (r.code !== 200) { log("config failed: " + r.code + " " + (r.data.error || "") + " " + (r.data.detail || "")); DATA = Object.assign(DATA, r.data, {configs: []}); FREE_CFGS = []; useModeConfigs(); showAnn(DATA.announce); return r; }
+  DATA = Object.assign(DATA, r.data); DATA_AT = Date.now(); showAnn(DATA.announce);
+  log("got " + (DATA.configs || []).length + " servers, status " + DATA.status);
+  const used = DATA.used || 0, lim = DATA.limit || 1;
+  $("quota").textContent = mb(Math.max(0, lim - used)) + T(" از ") + gb(lim);
+  $("qbar").style.width = Math.max(2, Math.min(100, (lim - used) / lim * 100)) + "%";
+  $("loc").textContent = DATA.location || T("🇺🇸 آمریکا");
+  $("daily").textContent = DATA.daily_gb ? FA(DATA.daily_gb) + T(" گیگ") : "—";
+  DATA.configs = (DATA.configs || []).slice(0, 5);
+  FREE_CFGS = DATA.configs; useModeConfigs();
+  if (IDX >= DATA.configs.length) IDX = 0;
+  $("loc").textContent = locBase(); renderMode(); renderLoc(); supCheckBadge();
+  return r;
+}
+function showAnn(t){ const a = $("ann"); if (t) { a.textContent = t; a.style.display = "block"; } else a.style.display = "none"; }
+
+/* ---------- connection state ---------- */
+let T0 = 0, TT = null, CONN_TIMEOUT = null;
+function startTimer(){ try { T0 = +localStorage.getItem("since") || Date.now(); } catch(e){ T0 = Date.now(); }
+  clearInterval(TT); $("timer").classList.add("show");
+  const tick = () => { const s = Math.floor((Date.now() - T0) / 1000); $("timer").textContent = FA([s / 3600 | 0, (s / 60 | 0) % 60, s % 60].map(x => String(x).padStart(2, "0")).join(":")); };
+  tick(); TT = setInterval(tick, 1000); startTraffic(); }
+function stopTimer(){ clearInterval(TT); $("timer").classList.remove("show"); stopTraffic(); try { localStorage.removeItem("since"); } catch(e){} }
+
+function setUI(s){
+  const prev = STATE; STATE = s; log("state " + s); try { onState(s); } catch(e){}
+  const c = $("center"), st = $("status"), sub = $("sub");
+  c.classList.remove("on", "busy");
+  c.style.setProperty("--c", "var(--glow)");
+  $("dstate").textContent = s.startsWith("connected") ? T("🟢 متصل") : (s === "connecting" || s === "checking") ? T("🟡 در حال اتصال") : T("⚪️ قطع");
+  if (s === "connecting" || s === "checking") {
+    c.classList.add("busy"); st.textContent = s === "checking" ? T("در حال بررسی سرعت…") : T("در حال اتصال…"); sub.textContent = DATA.location || "";
+    if (SPLASH) creepTo(s === "checking" ? 96 : 90, s === "checking" ? T("در حال بررسی سرعت اتصال…") : T("در حال وصل شدن به سرور…"));
+  } else if (s.startsWith("connected")) {
+    clearTimeout(CONN_TIMEOUT);
+    c.classList.add("on"); c.style.setProperty("--c", "var(--glow)");
+    st.textContent = T("متصل ✅"); const ms = s.split(":")[1]; sub.textContent = (LIVE && LIVE.name) || srvName(IDX); if (ms && IDX >= 0 && (!LIVE || LIVE.mode === MODE)) { PINGS[IDX] = +ms; renderLoc(); }
+    $("ping").textContent = ms ? FA(ms) + " ms" : "—";
+    if (!prev.startsWith("connected")) { try { if (!localStorage.getItem("since")) localStorage.setItem("since", Date.now()); } catch(e){} }
+    startTimer();
+    if (!Object.keys(PINGS).some(k => PINGS[k] > 0 && +k !== IDX)) setTimeout(() => pingAll(), 2500);
+    if (SPLASH) { creepTo(100, T("وصل شدی ✅")); setP(100); setTimeout(hideSplash, 700); }
+  } else if (s === "noping") { tryNext(T("این سرور جواب نداد")); }
+  else if (s.startsWith("error")) { log("error: " + s.slice(6)); tryNext(T("اتصال برقرار نشد")); }
+  else if (s === "denied") { clearTimeout(CONN_TIMEOUT); stopTimer(); st.textContent = T("اجازه داده نشد"); sub.textContent = T("برای اتصال، اجازه‌ی VPN رو تأیید کن و دوباره دکمه رو بزن"); if (SPLASH) hideSplash(); }
+  else { stopTimer(); $("ping").textContent = "—"; st.textContent = T("آماده‌ی اتصال"); sub.textContent = T("برای وصل شدن دکمه رو بزن"); }
+}
+window.__vpn = s => { try { setUI(String(s)); } catch(e){ log("setUI: " + e); } try { if ($("share").classList.contains("on")) shareRender(); } catch(e){} };
+
+function tryNext(msg){
+  const n = (DATA.configs || []).length;
+  if (TRIED + 1 < n) { TRIED++; IDX = (IDX + 1) % n; toast(msg + T("؛ سرور بعدی…")); log(msg + " -> server " + (IDX + 1)); connectIdx(); return; }
+  clearTimeout(CONN_TIMEOUT); STATE = "disconnected"; try { if (B) B.disconnect(); } catch(e){}
+  $("center").classList.remove("busy", "on"); stopTimer(); try { onState("disconnected"); } catch(e){}
+  $("status").textContent = T("اتصال برقرار نشد"); $("sub").textContent = T("اینترنتت رو چک کن و دوباره بزن");
+  splashError(T("به هیچ سروری وصل نشد"), T("اینترنتت رو چک کن؛ اگه درست نشد از «گزارش» برای پشتیبانی بفرست"));
+}
+function connectIdx(){
+  const c = (DATA.configs || [])[IDX]; if (!c) return;
+  LIVE = {mode: MODE, idx: IDX, sel: SEL, name: srvName(IDX)};
+  setUI("connecting");
+  clearTimeout(CONN_TIMEOUT);
+  CONN_TIMEOUT = setTimeout(() => { if (STATE === "connecting" || STATE === "checking") { log("connect timeout"); tryNext(T("سرور جواب نداد")); } }, 45000);
+  log("connecting to " + srvName(IDX)); $("sub").textContent = srvName(IDX); renderLoc();
+  try { if (B) B.connect(withShare(c.config), srvName(IDX)); else setTimeout(() => window.__vpn("connected:" + (120 + IDX * 40)), 1500); }
+  catch(e) { log("bridge connect: " + e); setUI("error:" + e); }
+}
+
+async function connectFlow(){
+  if (MODE === "sub") {
+    if (!(SUBD && (SUBD.items || []).length)) { subSheet(true); return; }
+    setUI("connecting"); $("sub").textContent = T("در حال دریافت سرور…");
+    if (Date.now() - (SUBD.at || 0) > 30 * 60000) await subRefresh(false);  // keeps the saved servers if it fails
+    useModeConfigs();
+    const st = subState();
+    if (st !== "ok") { setUI("disconnected"); $("sub").textContent = st === "expired" ? T("اشتراکت منقضی شده؛ تمدیدش کن") : T("حجم اشتراکت تموم شده؛ تمدیدش کن"); return; }
+    TRIED = 0; IDX = 0;
+    if (SEL !== "best" && +SEL < DATA.configs.length) IDX = +SEL;
+    else { $("sub").textContent = T("در حال پیدا کردن بهترین سرور…"); await pingAll(); const b = bestIdx(); if (b >= 0) IDX = b; }
+    connectIdx(); return;
+  }
+  if (SPLASH) creepTo(55, T("در حال ساخت کانفیگ اختصاصی روی سرور…"));
+  else { setUI("connecting"); $("sub").textContent = T("در حال دریافت سرور…"); }
+  const fresh = DATA_AT && Date.now() - DATA_AT < 60000 && (DATA.configs || []).length;
+  const r = fresh ? {code: 200, data: DATA} : await load();
+  if (r.code !== 200) { setUI("disconnected"); splashError((r.data && r.data.error) || T("دریافت سرور ممکن نشد"), r.data && r.data.detail); if (!SPLASH) $("sub").textContent = (r.data && r.data.error) || T("دریافت سرور ممکن نشد"); return; }
+  if (!DATA.configs || !DATA.configs.length) { setUI("disconnected"); splashError(T("الان سروری در دسترس نیست"), T("کمی بعد دوباره امتحان کن")); return; }
+  if (DATA.status === "limited") { setUI("disconnected"); $("sub").textContent = T("حجم امروزت تموم شده؛ فردا دوباره شارژ می‌شه"); splashError(T("حجم امروزت تموم شده"), T("فردا خودکار شارژ می‌شه")); return; }
+  TRIED = 0; IDX = 0;
+  if (SEL !== "best" && +SEL < DATA.configs.length) IDX = +SEL;
+  else {
+    if (SPLASH) { setP(62); creepTo(76, T("در حال پیدا کردن بهترین سرور…")); } else $("sub").textContent = T("در حال پیدا کردن بهترین سرور…");
+    await pingAll(); const b = bestIdx(); if (b >= 0) IDX = b; log("best server: " + (b + 1));
+  }
+  if (SPLASH) { setP(78); creepTo(82, T("اتصال به ") + srvName(IDX) + "…"); }
+  connectIdx();
+}
+
+async function toggle(){
+  try { if (navigator.vibrate) navigator.vibrate(15); } catch(e){}
+  try {
+    if (STATE.startsWith("connected") || STATE === "connecting" || STATE === "checking") { clearTimeout(CONN_TIMEOUT); if (B) B.disconnect(); else setUI("disconnected"); return; }
+    await connectFlow();
+  } catch(e) { log("toggle: " + e); setUI("disconnected"); $("sub").textContent = T("خطا: ") + (e && e.message || e); }
+}
+async function refresh(){
+  try { if (STATE.startsWith("connected") && B) B.disconnect(); } catch(e){}
+  setTimeout(() => toggle(), 600);
+}
+
+async function boot(){
+  // splash for 5 seconds: fetch the servers, check for updates and ping them — but don't connect; the user taps connect
+  SPLASH = true; $("splash").classList.remove("hide");
+  const t0 = Date.now(), DUR = 5000, bar = $("sbar");
+  const anim = setInterval(() => { bar.style.width = Math.min(100, (Date.now() - t0) / DUR * 100) + "%"; }, 50);
+  let st = "disconnected"; try { if (B) st = B.getState() || "disconnected"; } catch(e){}
+  const work = (async () => {
+    try {
+      const r = await load();
+      if (r && r.code === 200) { $("supd").textContent = T("در حال بررسی سرعت سرورها…"); await pingAll(); }
+      else $("supd").textContent = T("در حال بروزرسانی…");
+      checkUpdate(false).catch(() => {});
+    } catch(e) { log("boot: " + e); }
+  })();
+  await Promise.race([new Promise(r => setTimeout(r, DUR)), work.then(() => new Promise(r => setTimeout(r, Math.max(0, DUR - (Date.now() - t0)))))]);
+  clearInterval(anim); bar.style.width = "100%";
+  SPLASH = false;
+  setUI(st.startsWith("connected") ? st : "disconnected");
+  setTimeout(() => { $("splash").classList.add("hide"); startupPopups().catch(e => log("popups: " + e)); }, 250);
+}
+/* ================= new layout (tabs, servers page, live speed, subscription card) ================= */
+let TAB = "home";
+function tab(name){
+  if (!$("t-" + name)) return;
+  const was = TAB; TAB = name;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.id === "t-" + name));
+  document.querySelectorAll(".navi").forEach(b => b.classList.toggle("on", b.dataset.t === name));
+  try { $("t-" + name).scrollTop = 0; } catch(e){}
+  if (was === "proxy" && name !== "proxy") clearInterval(PXTIMER);
+  if (name === "proxy") { clearInterval(PXTIMER); if (!PXALIVE.length) pxRefresh(false); else pxRecheck(); PXTIMER = setInterval(pxRecheck, 45000); }
+  if (name === "servers") { renderLoc(); const cs = DATA.configs || []; if (cs.length && !Object.keys(PINGS).some(k => PINGS[k] != null)) pingAll(); }
+  if (name === "tools") { $("tdot").style.display = "none"; toolsRender(); }
+  if (name === "settings") $("mdot").style.display = "none";
+  try { if (navigator.vibrate) navigator.vibrate(8); } catch(e){}
+}
+function ddToggle(on){ if (on === false) return; tab("servers"); }
+function proxyPage(on){ tab(on ? "proxy" : "home"); }
+function drawer(){}
+function markUpdateDot(){ $("tdot").style.display = "block"; }
+window.addEventListener("popstate", () => {});
+
+/* ---- server list ---- */
+const FLAG_RX = /[\u{1F1E6}-\u{1F1FF}]{2}/u, FLAG_RXG = /[\u{1F1E6}-\u{1F1FF}]{2}/gu;
+function flagOf(n){ const m = String(n || "").match(FLAG_RX); return m ? m[0] : ""; }
+function noFlag(n){ return String(n || "").replace(FLAG_RXG, "").replace(/\s+/g, " ").trim(); }
+const PROTO_CACHE = {};
+function protoOf(i){
+  const c = (DATA.configs || [])[i]; if (!c) return "";
+  if (PROTO_CACHE[c.config] !== undefined) return PROTO_CACHE[c.config];
+  let t = "";
+  try { const o = JSON.parse(c.config).outbounds[0], s = o.streamSettings || {};
+    const p = {vless: "VLESS", vmess: "VMess", trojan: "Trojan", shadowsocks: "SS"}[o.protocol] || String(o.protocol || "").toUpperCase();
+    const net = {tcp: "", ws: "WS", grpc: "gRPC", xhttp: "XHTTP", httpupgrade: "HU", http: "H2"}[s.network || "tcp"];
+    const sec = s.security === "reality" ? "Reality" : s.security === "tls" ? "TLS" : "";
+    t = [p, net, sec].filter(Boolean).join(" · ");
+  } catch(e){}
+  return PROTO_CACHE[c.config] = t;
+}
+function sig(ms){ return `<span class="sig ${pingCls(ms)}"><i></i><i></i><i></i><i></i></span>`; }
+function renderLoc(){
+  const n = (DATA.configs || []).length, el = $("srvlist"); if (!el) return;
+  const cur = SEL === "best" ? (STATE.startsWith("connected") ? IDX : -1) : +SEL;
+  const live = STATE.startsWith("connected") || STATE === "connecting" || STATE === "checking";
+  if (cur >= 0 && cur < n) {
+    const nm = srvName(cur);
+    $("ddflag").textContent = flagOf(nm) || (MODE === "sub" ? "👑" : "🌐");
+    $("ddname").textContent = noFlag(nm) || nm;
+    $("ddproto").textContent = (SEL === "best" ? "⚡ " + T("اتصال خودکار") + " · " : "") + protoOf(cur);
+  } else {
+    $("ddflag").textContent = MODE === "sub" ? "👑" : (flagOf(locBase()) || "🌐");
+    $("ddname").textContent = SEL === "best" ? T("اتصال خودکار به سریع‌ترین") : noFlag(locLabel());
+    $("ddproto").textContent = (MODE === "sub" ? ((SUBD && SUBD.title) || T("اشتراک من")) : noFlag(locBase())) + " · " + FA(n) + T(" سرور");
+  }
+  $("ddping").className = "pg " + (cur >= 0 ? pingCls(PINGS[cur]) : ""); $("ddping").textContent = cur >= 0 && PINGS[cur] != null ? pingTxt(PINGS[cur]) : "";
+  // servers tab
+  const sorted = [...Array(n).keys()].sort((a, b) => { const x = PINGS[a] > 0 ? PINGS[a] : 1e9, y = PINGS[b] > 0 ? PINGS[b] : 1e9; return x - y || a - b; });
+  let h = `<button class="sv best ${SEL === "best" ? "sel" : ""}" onclick="pickSrv('best')"><span class="flag"><svg class="i"><use href="#i-zap"/></svg></span>` +
+    `<span class="nm"><b>${T("اتصال خودکار به سریع‌ترین")}</b><small class="mut" style="font-size:11.5px">${T("هر بار بهترین سرور انتخاب می‌شه")}</small></span><span class="chip c-acc">${T("پیشنهادی")}</span></button>`;
+  for (const i of sorted) {
+    const nm = srvName(i), p = protoOf(i);
+    h += `<button class="sv ${SEL === String(i) ? "sel" : ""} ${live && IDX === i ? "on" : ""}" onclick="pickSrv('${i}')"><span class="flag">${flagOf(nm) || (MODE === "sub" ? "👑" : "🌐")}</span>` +
+      `<span class="nm"><b dir="auto">${esc(noFlag(nm) || nm)}</b><small>${p ? `<span class="chip">${esc(p)}</span>` : ""}</small></span>${sig(PINGS[i])}<span class="pg ${pingCls(PINGS[i])}">${pingTxt(PINGS[i])}</span></button>`;
+  }
+  el.innerHTML = n ? h : "";
+  const sub = MODE === "sub";
+  $("srvsub").textContent = (sub ? ((SUBD && SUBD.title) || T("اشتراک من")) : T("رایگان")) + " · " + FA(n) + T(" سرور") + (n ? " · " + T("مرتب بر اساس پینگ") : "");
+  const hid = sub && SUBD && SUBD.hidden ? SUBD.hidden.length : 0;
+  $("srvnote").classList.toggle("hidden", !hid);
+  if (hid) $("srvnote").innerHTML = `<span class="chip c-pl">🚫 ${FA(hid)} ${T("خط اطلاعاتی")}</span> <span class="mut">${T("مثل")} «${esc(SUBD.hidden[0])}» ${T("نشون داده نمی‌شن")}</span>`;
+  $("srvadd").classList.toggle("hidden", !(sub && !(SUBD && (SUBD.items || []).length)));
+  if (!n && !sub) el.innerHTML = `<div class="card mut" style="text-align:center">${T("در حال دریافت سرور…")}</div>`;
+}
+async function srvReload(){
+  if (MODE === "sub") { await subRefresh(true); PINGS = {}; renderLoc(); pingAll(); return; }
+  toast(T("در حال دریافت سرور…")); const r = await load(); if (r && r.code === 200) { PINGS = {}; renderLoc(); pingAll(); }
+}
+const _pickSrv = pickSrv;
+pickSrv = async v => { tab("home"); return _pickSrv(v); };
+
+/* ---- subscription card + tools subtitles ---- */
+const _renderMode = renderMode;
+renderMode = function(){
+  _renderMode();
+  const show = MODE === "sub" && SUBD && (SUBD.items || []).length;
+  $("subcard").classList.toggle("show", !!show);
+  if (show) {
+    const i = SUBD.info || {}, used = (i.upload || 0) + (i.download || 0), st = subState();
+    const left = i.total ? Math.max(0, i.total - used) : 0, pct = i.total ? Math.max(0, Math.min(100, left / i.total * 100)) : 100;
+    $("subring").setAttribute("stroke-dasharray", (pct * .974).toFixed(1) + " 100");
+    $("subringt").innerHTML = i.total ? `${esc(gbShort(left))}<small>${T("از ")}${esc(gb(i.total))}</small>` : `♾<small>${T("نامحدود")}</small>`;
+    $("subwho").textContent = SUBD.title || T("اشتراک من");
+    const stc = $("subst"); stc.className = "chip " + (st === "ok" ? "c-mint" : "c-nova");
+    stc.textContent = st === "expired" ? T("منقضی شده") : st === "limited" ? T("حجم تموم شده") : "● " + T("فعال");
+    const ago = Math.max(0, Math.round((Date.now() - (SUBD.at || 0)) / 60000));
+    $("submeta").innerHTML = `⏳ <b>${i.expire ? daysLeft(i.expire) : T("نامحدود")}</b> ${T("باقی‌مونده")}<br>🔄 ${T("به‌روز شده")} ${ago < 1 ? T("همین الان") : FA(ago) + T(" دقیقه پیش")}`;
+  }
+  toolsRender();
+};
+function gbShort(b){ const g = b / 1073741824; return g >= 1 ? FA(g >= 100 ? g.toFixed(0) : (+g.toFixed(1)).toString()) : FA(Math.round(b / 1048576)) + T(" مگ"); }
+function toolsRender(){
+  try {
+    $("tsub").textContent = SUBD ? (SUBD.title || T("اشتراک من")) + (SUBD.info && SUBD.info.expire ? " · " + daysLeft(SUBD.info.expire) : "") : T("لینک ساب از هر جا");
+    $("tpx").textContent = PXALIVE.length ? FA(PXALIVE.length) + T(" پروکسی فعال") : T("بدون مصرف حجم");
+  } catch(e){}
+}
+
+/* ---- connect button / header follow the state ---- */
+function onState(s){
+  if (s.startsWith("connected")) $("hsub").textContent = T("متصل و امن 🔒");
+  else if (s === "connecting" || s === "checking") $("hsub").textContent = T("در حال اتصال…");
+  else $("hsub").textContent = T("اینترنت آزاد، با یه لمس");
+  try { renderLoc(); } catch(e){}
+}
+
+/* ---- session totals (live speed is in the phone's notification) ---- */
+function startTraffic(){
+  clearInterval(TRT); $("traffic").classList.add("show"); let demo = 0;
+  const tick = () => { let rx = 0, tx = 0;
+    try { if (B && B.getTraffic) { const p = B.getTraffic().split(","); rx = +p[0]; tx = +p[1]; } else { demo += 1; rx = demo * 380000; tx = demo * 42000; } } catch(e){}
+    $("rx").textContent = mbx(rx); $("tx").textContent = mbx(tx); };
+  tick(); TRT = setInterval(tick, 1000);
+}
+function stopTraffic(){ clearInterval(TRT); $("traffic").classList.remove("show"); }
+
+/* ---- a server the user picked is used as is: no jumping to another one ---- */
+function tryNext(msg){
+  const n = (DATA.configs || []).length;
+  if (SEL === "best" && TRIED + 1 < n) { TRIED++; IDX = (IDX + 1) % n; toast(msg + T("؛ سرور بعدی…")); log(msg + " -> server " + (IDX + 1)); connectIdx(); return; }
+  clearTimeout(CONN_TIMEOUT); STATE = "disconnected"; try { if (B) B.disconnect(); } catch(e){}
+  $("center").classList.remove("busy", "on"); stopTimer(); try { onState("disconnected"); } catch(e){}
+  if (SEL !== "best") {
+    log(msg + " (picked server, not switching)");
+    $("status").textContent = T("این کانفیگ وصل نشد"); $("sub").textContent = T("یه کانفیگ دیگه انتخاب کن یا «اتصال خودکار» رو بزن");
+    toast(srvName(IDX) + ": " + msg);
+    if (SPLASH) splashError(T("این کانفیگ وصل نشد"), T("یه کانفیگ دیگه انتخاب کن یا «اتصال خودکار» رو بزن"));
+    return;
+  }
+  $("status").textContent = T("اتصال برقرار نشد"); $("sub").textContent = T("اینترنتت رو چک کن و دوباره بزن");
+  splashError(T("به هیچ سروری وصل نشد"), T("اینترنتت رو چک کن؛ اگه درست نشد از «گزارش» برای پشتیبانی بفرست"));
+}
+
+/* ---- fonts ---- */
+const FONTS = {
+  device:  {n: "فونت گوشی", b: "__system", h: "__system", d: "همون فونت پیش‌فرض گوشیت"},
+  combo:   {n: "ترکیبی (پیش‌فرض)", b: "Plex", h: "F-Bardiya_Bold", d: "تیتر بردیا · متن پلکس"},
+  plex:    {n: "IBM Plex", b: "Plex", h: "Plex", d: "خواناترین"},
+  bardiya: {n: "بردیا", b: "F-Bardiya_Bold", h: "F-Bardiya_Bold"},
+  elm:     {n: "علم", b: "F-Elm", h: "F-Elm"},
+  helal:   {n: "هلال", b: "F-Helal", h: "F-Helal"},
+  davat:   {n: "دعوت", b: "F-Davat", h: "F-Davat"},
+  esfehan: {n: "اصفهان", b: "F-Esfehan_Bold", h: "F-Esfehan_Bold"},
+  elham:   {n: "الهام", b: "F-Elham", h: "F-Elham"},
+  baran:   {n: "باران", b: "F-Baran", h: "F-Baran"},
+};
+let FONT = "combo";
+const SYSFONT = "-apple-system,'Roboto','Noto Naskh Arabic','Vazirmatn',sans-serif";
+function fontStack(name){ const base = name === "__system" ? SYSFONT : ("'" + name + "'"); return LANG === "en" ? "'LDig', " + base : base; }
+function applyFont(k){
+  const f = FONTS[k] || FONTS.combo; FONT = FONTS[k] ? k : "combo";
+  const r = document.documentElement.style; r.setProperty("--fb", fontStack(f.b)); r.setProperty("--fh", fontStack(f.h));
+  try { localStorage.setItem("font", FONT); } catch(e){}
+  const el = $("fontname"); if (el) el.textContent = T(f.n);
+}
+function fontSheet(on){
+  if (on) $("fontgrid").innerHTML = Object.keys(FONTS).map(k => { const f = FONTS[k];
+    return `<button class="fopt ${k === FONT ? "on" : ""} ${k === "combo" ? "wide" : ""}" onclick="applyFont('${k}');fontSheet(true)">` +
+      `<span class="pv" style="font-family:${f.h==='__system'?SYSFONT:("'"+f.h+"','Plex'")}">${T("اینترنت آزاد")}</span><small>${esc(T(f.n))}${f.d ? " · " + esc(T(f.d)) : ""}${k === FONT ? " ✓" : ""}</small></button>`; }).join("");
+  sheet("fontsheet", on);
+}
+try { applyFont(localStorage.getItem("font") || "combo"); } catch(e){ applyFont("combo"); }
+
+/* ---- image shown when the app opens (e.g. a greeting; set from the bot) ---- */
+function showPopImg(){
+  return new Promise(res => {
+    const u = DATA.popimg; if (!u) return res();
+    const im = $("ipimg"); let done = false;
+    const fin = () => { if (done) return; done = true; res(); };
+    window._ipres = fin;
+    im.onload = () => { if (!done) $("imgpop").classList.add("on"); };
+    im.onerror = fin;
+    imgLoad(u).then(d => { if (d) im.src = d; else fin(); });
+    setTimeout(() => { if (!$("imgpop").classList.contains("on")) fin(); }, 12000);
+  });
+}
+function popImgClose(){ $("imgpop").classList.remove("on"); if (window._ipres) window._ipres(); }
+const _startupPopups = startupPopups;
+startupPopups = async function(){
+  try {
+    if (DATA.popimg === undefined) { const r = await req("GET", "/free/api/version", null, 15000); if (r.code === 200) Object.assign(DATA, r.data); }
+    await showPopImg();
+  } catch(e){ log("popimg: " + e); }
+  return _startupPopups();
+};
+
+/* ---- theme extras ---- */
+function _mixW(hex, a){ const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, f = c => Math.round(c + (255 - c) * a).toString(16).padStart(2, "0"); return "#" + f(r) + f(g) + f(b); }
+function onTheme(){
+  try { const t = THEMES[THEME], r = document.documentElement.style;
+    document.getElementById("pgA").setAttribute("stop-color", t.acc); document.getElementById("pgB").setAttribute("stop-color", t.acc2);
+    const n = parseInt(t.acc.slice(1), 16), lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+    r.setProperty("--accl", _mixW(t.acc, .55)); r.setProperty("--accink", lum > .6 ? "#05202b" : "#ffffff");
+    r.setProperty("--nav", t.light ? "rgba(255,255,255,.94)" : "rgba(5,8,22,.94)"); r.setProperty("--stars", t.light ? "0" : ".7");
+    const tn = $("thname"); if (tn) tn.textContent = themeMode() === "random" ? T("رندوم") + " · " + t.name : t.name;
+  } catch(e){}
+}
+setTimeout(() => { try { $("dver").textContent = T("نسخه‌ی ") + FA(CFG.version || "—"); } catch(e){} }, 1500);
+onTheme();
+
+/* the session timer uses Latin digits (cleaner in the mono font) */
+function startTimer(){ try { T0 = +localStorage.getItem("since") || Date.now(); } catch(e){ T0 = Date.now(); }
+  clearInterval(TT); $("timer").classList.add("show");
+  const tick = () => { const s = Math.floor((Date.now() - T0) / 1000); $("timer").textContent = [s / 3600 | 0, (s / 60 | 0) % 60, s % 60].map(x => String(x).padStart(2, "0")).join(":"); };
+  tick(); TT = setInterval(tick, 1000); startTraffic(); }
+
+/* ---- telegram proxies: details + connect ---- */
+function renderPx(){
+  PXALIVE.sort((a, b) => a.ms - b.ms);
+  const seen = new Set(); PXALIVE = PXALIVE.filter(p => { const k = pxKey(p); if (seen.has(k)) return false; seen.add(k); return true; });
+  $("pxlist").innerHTML = PXALIVE.slice(0, PXWANT).map((p, i) => `<div class="pxrow"><span class="num">${FA(i + 1)}</span>` +
+    `<div class="inf"><b>${T("پروکسی")} ${FA(i + 1)} <span class="pg ${pingCls(p.ms)}" style="font-size:11.5px">${FA(p.ms)} ms</span></b><small>${esc(pxMask(p.server))}:${p.port}</small></div>` +
+    `<span class="bts"><button class="det" onclick="pxDetails(${i})">${T("مشخصات")}</button><button class="go" onclick="openLink('${pxLink(p).replace(/'/g, "")}')">${T("اتصال")}</button></span></div>`).join("");
+  try { toolsRender(); } catch(e){}
+}
+function pxDetails(i){
+  const p = PXALIVE[i]; if (!p) return;
+  const row = (k, v) => `<div class="pxf"><span class="k">${k}</span><span class="v">${esc(v)}</span><button onclick="copyTxt(${JSON.stringify(String(v)).replace(/"/g, "&quot;")})">${T("کپی")}</button></div>`;
+  $("pxsh").textContent = "🛰 " + T("پروکسی") + " " + FA(i + 1) + " — " + FA(p.ms) + " ms";
+  $("pxdet").innerHTML = row(T("سرور"), p.server) + row(T("پورت"), p.port) + row(T("سکرت"), p.secret) + row(T("لینک"), "https://t.me/proxy?server=" + p.server + "&port=" + p.port + "&secret=" + p.secret);
+  $("pxgo").onclick = () => { sheet("pxsheet", false); openLink(pxLink(p)); };
+  sheet("pxsheet", true);
+}
+
+/* ---- Android back button: close the top layer, then go to the home tab; only leaves the app from home ---- */
+window.__back = function(){
+  try {
+    const on = id => { const e = $(id); return e && e.classList.contains("on"); };
+    if (on("imgpop")) { popImgClose(); return true; }
+    if (on("modal")) { nextModal(); return true; }
+    if (on("suppage")) { supportPage(false); return true; }
+    const sh = [...document.querySelectorAll(".sheet.on, .page.on")];
+    if (sh.length) { sh[sh.length - 1].classList.remove("on"); return true; }
+    if (on("drawer")) { $("drawer").classList.remove("on"); $("shade").classList.remove("on"); return true; }
+    if (TAB !== "home") { tab("home"); return true; }
+  } catch(e){ try { log("back: " + e); } catch(_){} }
+  return false;
+};
+
+/* ---- switching free <-> my subscription keeps the VPN connected ---- */
+let LIVE = null;  // {mode, idx, sel, name} of the server the VPN is using right now
+/* tell the native side the UI language (used for the notification's Disconnect button) */
+try { if (B && B.setLang) B.setLang(LANG); } catch(e){}
+
+/* ---- images from our server go through the app (the page can't open them itself: pinned certificate) ---- */
+const IMGC = {}, IMGW = {};
+window.__imgResp = (id, d) => { const w = IMGW[id]; delete IMGW[id]; if (w) w(d || ""); };
+function imgLoad(url){
+  if (!url) return Promise.resolve("");
+  if (/^data:/.test(url) || !(B && B.loadImg)) return Promise.resolve(url);
+  if (IMGC[url]) return IMGC[url];
+  const p = new Promise(res => {
+    const id = "i" + Date.now() + Math.random().toString(36).slice(2, 7);
+    const t = setTimeout(() => { delete IMGW[id]; res(""); }, 60000);
+    IMGW[id] = d => { clearTimeout(t); res(d); };
+    try { B.loadImg(id, url); } catch(e){ clearTimeout(t); delete IMGW[id]; res(""); }
+  }).then(d => { if (!d) delete IMGC[url]; return d; });
+  IMGC[url] = p; return p;
+}
+
+/* ---- app background: default cosmic, a photo from our gallery (nature / cars / ...) or the user's own photo ---- */
+const BG_CATS = [["nature", "🌿 طبیعت"], ["car", "🚗 ماشین"], ["other", "🖼 بیشتر"]];
+let BG = {id: ""}, BG_PREV = null;
+try { BG = JSON.parse(localStorage.getItem("bg") || '{"id":""}') || {id: ""}; } catch(e){}
+function bgList(){
+  let l = (typeof DATA !== "undefined" && DATA && DATA.bgs) || null;
+  try { if (l && l.length) localStorage.setItem("bglist", JSON.stringify(l)); else l = JSON.parse(localStorage.getItem("bglist") || "[]"); } catch(e){ l = l || []; }
+  return l || [];
+}
+function bgApply(){
+  const el = $("bgimg"); let url = "";
+  if (BG.id === "own") { try { url = localStorage.getItem("bgown") || ""; } catch(e){} }
+  else if (BG.id) url = BG.u || "";
+  if (!url) { document.body.classList.remove("hasbg"); el.style.backgroundImage = ""; bgLabel(); return; }
+  const want = BG.id; bgLabel();
+  imgLoad(url).then(d => {
+    if (BG.id !== want) return;
+    if (!d) { toast(T("عکس دریافت نشد؛ اینترنتت رو چک کن و دوباره بزن")); BG = BG_PREV || {id: ""}; BG_PREV = null; bgSave(); bgApply(); return; }
+    const im = new Image();
+    im.onload = () => { if (BG.id !== want) return; el.style.backgroundImage = 'url("' + d + '")'; document.body.classList.add("hasbg"); if (BG_PREV) toast(T("پس‌زمینه عوض شد ✅")); BG_PREV = null; };
+    im.onerror = () => { toast(T("این فایل عکس نیست")); BG = BG_PREV || {id: ""}; BG_PREV = null; bgSave(); bgApply(); };
+    im.src = d;
+  });
+}
+function bgLabel(){ const e = $("bgname"); if (e) e.textContent = BG.id === "own" ? T("عکس خودم") : BG.id ? (T(BG.n || "") || T("عکس")) : T("کیهانی (پیش‌فرض)"); }
+function bgSave(){ try { localStorage.setItem("bg", JSON.stringify(BG)); } catch(e){} }
+function bgPick(id){
+  if (id === "own") { $("bgfile").click(); return; }
+  if (!id) BG = {id: ""};
+  else { const b = bgList().find(x => x.id === id); if (!b) return; BG_PREV = BG; BG = {id: b.id, u: b.u, n: b.n}; toast(T("در حال بارگذاری…")); }
+  bgSave(); bgApply(); bgSheet(true);
+}
+function bgOwnFile(inp){
+  const f = inp.files && inp.files[0]; inp.value = ""; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      let d = c.toDataURL("image/jpeg", .82);
+      try { localStorage.setItem("bgown", d); } catch(e){ try { d = c.toDataURL("image/jpeg", .6); localStorage.setItem("bgown", d); } catch(e2){ toast(T("این عکس خیلی بزرگه؛ یه عکس دیگه انتخاب کن")); return; } }
+      BG_PREV = null; BG = {id: "own"}; bgSave(); bgApply(); bgSheet(true); toast(T("پس‌زمینه عوض شد ✅"));
+    };
+    im.onerror = () => toast(T("این فایل عکس نیست"));
+    im.src = rd.result;
+  };
+  rd.readAsDataURL(f);
+}
+function bgSheet(on){
+  if (on) {
+    const l = bgList(), opt = (id, cls, style, label, inner) => `<button class="bgo ${cls} ${BG.id === id ? "on" : ""}" ${style ? `data-img="${esc(style)}"` : ""} onclick="bgPick('${id}')">${inner || ""}<span>${esc(label)}</span></button>`;
+    let ownStyle = ""; if (BG.id === "own") { try { ownStyle = localStorage.getItem("bgown") || ""; } catch(e){} }
+    let h = `<div class="bgs">` + opt("", "def", "", T("کیهانی (پیش‌فرض)")) +
+      (ownStyle ? opt("own", "", ownStyle, T("عکس خودم")) : "") +
+      `<button class="bgo own" onclick="bgPick('own')">📷<span>${T("از گالری خودم")}</span></button></div>`;
+    for (const [c, title] of BG_CATS) {
+      const xs = l.filter(b => (b.c || "other") === c); if (!xs.length) continue;
+      h += `<h4>${T(title)}</h4><div class="bgs">` + xs.map(b => opt(b.id, "", b.t, T(b.n))).join("") + `</div>`;
+    }
+    if (!l.length) h += `<div class="mut" style="text-align:center;margin:14px 0">${T("عکس‌ها بعد از اتصال به سرور اینجا میان")}</div>`;
+    $("bggrid").innerHTML = h;
+    document.querySelectorAll("#bggrid [data-img]").forEach(e => imgLoad(e.getAttribute("data-img")).then(d => { if (d) e.style.backgroundImage = 'url("' + d + '")'; }));
+  }
+  $("bgsheet").classList.toggle("on", on);
+}
+bgApply();
+
+try { bpLoad(); $("shon").style.display = SHARE ? "inline-block" : "none"; renderMode(); if (MODE === "sub") { useModeConfigs(); renderLoc(); setTimeout(() => subRefresh(false), 1500); } } catch(e){}
+boot();
+</script>
+</body>
+</html>

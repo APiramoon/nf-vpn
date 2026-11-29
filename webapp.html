@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0a1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NF VPN">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="icon" href="/logo.png">
+<title>NF VPN — کانفیگ رایگان آیفون و کامپیوتر</title>
+<style>
+:root{--bg:#0f0a1f;--card:rgba(255,255,255,.055);--card2:rgba(0,0,0,.25);--line:rgba(255,255,255,.1);--text:#f5f1ff;--hint:#a99cc8;--acc:#a855f7;--acc2:#ec4899;--acc3:#6366f1;--ok:#22c55e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;font-size:15px;line-height:1.75}
+body{min-height:100vh;overflow-x:hidden}
+.bgfx{position:fixed;inset:-20%;z-index:-1;filter:blur(70px);opacity:.75;pointer-events:none}
+.bgfx i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;animation:float 18s ease-in-out infinite}
+.bgfx i:nth-child(1){background:#7c3aed;top:0;left:-10%}
+.bgfx i:nth-child(2){background:#db2777;top:30%;right:-15%;animation-delay:-6s;opacity:.7}
+.bgfx i:nth-child(3){background:#2563eb;bottom:-10%;left:20%;animation-delay:-12s;opacity:.55}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6%,4%) scale(1.08)}66%{transform:translate(-5%,6%) scale(.94)}}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 44px}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:48px;height:48px;border-radius:15px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.top b{font-size:20px;font-weight:900;display:block;line-height:1.2}
+.top small{color:var(--hint)}
+.glasscard{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px;margin-top:16px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+h2{margin:0 0 10px;font-size:17px}
+.hint{color:var(--hint);font-size:13.5px}
+
+/* the glass of water = today's volume */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center}
+.cup{position:relative;width:210px;height:210px;border-radius:50%;overflow:hidden;isolation:isolate;margin:6px 0 14px;
+  border:3px solid rgba(255,255,255,.18);background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.08),rgba(255,255,255,.02) 60%),rgba(10,6,25,.6);
+  box-shadow:0 24px 70px rgba(124,58,237,.35),inset 0 -16px 36px rgba(0,0,0,.4),inset 0 8px 22px rgba(255,255,255,.06);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.water{position:absolute;left:0;right:0;bottom:0;height:14%;transition:height 1.6s cubic-bezier(.3,.9,.3,1);background:linear-gradient(180deg,var(--acc),var(--acc3))}
+.water::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.2))}
+.wave{position:absolute;left:0;bottom:100%;width:200%;height:20px;margin-bottom:-1px;animation:wv 3.4s linear infinite}
+.wave path{fill:var(--acc)}
+.wave.w2{height:15px;opacity:.55;animation-duration:6s;animation-direction:reverse}.wave.w2 path{fill:var(--acc2)}
+@keyframes wv{to{transform:translateX(-50%)}}
+.cupt{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.cupt b{font-size:40px;font-weight:900;line-height:1.1}
+.cupt small{font-size:13px;opacity:.9}
+.shine{position:absolute;z-index:4;top:16px;left:38px;width:60px;height:34px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent);transform:rotate(-28deg)}
+.bub{position:absolute;bottom:8px;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);z-index:2;opacity:0;animation:bub 3.6s ease-in infinite}
+.bub:nth-of-type(2){left:30%}.bub:nth-of-type(3){left:58%;animation-delay:1.2s;width:5px;height:5px}.bub:nth-of-type(4){left:45%;animation-delay:2.3s;width:4px;height:4px}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-140px);opacity:0}}
+.chips{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:3px 12px;font-size:12.5px}
+.btn{border:0;border-radius:18px;padding:15px 16px;font-weight:800;font-size:16px;width:100%;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 12px 34px rgba(168,85,247,.4)}
+.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.sm{padding:9px 12px;font-size:13.5px;width:auto;border-radius:13px;font-weight:700}
+.timer{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:14px;color:#fcd34d}
+.timer b{font-variant-numeric:tabular-nums;direction:ltr;display:inline-block;font-size:17px;letter-spacing:1px}
+.err{color:#fca5a5;margin-top:10px;display:none}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .8s linear infinite;display:inline-block;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* configs */
+.cfg{border:1px solid var(--line);background:var(--card2);border-radius:20px;padding:12px;margin-top:10px;animation:up .35s ease-out both}
+@keyframes up{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.cfg .h{display:flex;align-items:center;gap:10px}
+.cfg .n{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;flex:none}
+.cfg b{flex:1;font-size:15px}
+.cfg .qr{display:none;margin:12px auto 2px;width:210px;background:#fff;border-radius:16px;padding:8px}
+.cfg.open .qr{display:block}.qr svg{display:block;width:100%;height:auto}
+.allbtn{margin-top:12px}
+
+/* guides */
+.tabs{display:flex;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:14px}
+.tab{flex:1;border:0;background:transparent;border-radius:12px;padding:9px 4px;font-size:13.5px;font-weight:800;color:var(--hint)}
+.tab.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 6px 18px rgba(168,85,247,.35)}
+.guide{display:none}.guide.on{display:block;animation:up .3s ease-out}
+.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:0}
+.step .num{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:14px;background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.5);color:#e9d5ff}
+.step p{margin:0}
+.step .apps{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.store{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:13px;font-weight:700}
+.kbd{direction:ltr;display:inline-block;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:7px;padding:0 7px;font-size:12.5px;font-family:ui-monospace,Menlo,monospace}
+.appwarn{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);border-radius:14px;padding:10px 12px;font-size:13px;margin-bottom:12px;color:#fecaca}
+.store.best{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#fff}
+.tip{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35);border-radius:14px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+
+.rules{margin:0;padding:0;list-style:none}
+.rules li{display:flex;gap:10px;margin:10px 0;font-size:14.5px}
+.rules li i{font-style:normal;font-size:18px;flex:none;width:26px;text-align:center}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#fff;color:#111;padding:10px 18px;border-radius:14px;font-size:14px;opacity:0;transition:all .25s;pointer-events:none;z-index:9;font-weight:700}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;color:var(--hint);font-size:12.5px;margin-top:24px}
+#list{display:none}
+.segs{position:sticky;top:8px;z-index:5;display:flex;gap:6px;margin-top:16px;padding:5px;border-radius:20px;background:rgba(20,12,40,.72);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.seg{flex:1;border:0;background:transparent;border-radius:15px;padding:10px 4px;font-weight:800;font-size:13.5px;color:var(--hint)}
+.seg.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;box-shadow:0 6px 18px rgba(168,85,247,.35)}
+.tabp{display:none}.tabp.on{display:block;animation:up .3s ease-out}
+.pxinfo{display:flex;gap:8px;align-items:center;color:var(--hint);font-size:13.5px;margin:12px 0 4px}
+.pxrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card2);border-radius:18px;padding:10px 12px;margin-top:9px;animation:up .3s ease-out both}
+.pxrow .n{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:13px;background:rgba(42,171,238,.18);border:1px solid rgba(42,171,238,.5);flex:none}
+.pxrow .inf{flex:1;min-width:0}.pxrow .inf b{display:block;font-size:14.5px}
+.pxrow .inf small{display:block;color:var(--hint);font-size:11.5px;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pxrow .ms{font-size:12.5px;font-weight:800;direction:ltr;min-width:58px;text-align:center;border-radius:10px;padding:4px 6px;background:rgba(0,0,0,.25)}
+.pxrow .det{border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.06);color:inherit;font-family:inherit}
+.pxdlg{position:fixed;inset:0;z-index:40;background:rgba(3,6,15,.72);display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
+.pxdlg.on{display:flex}
+.pxdlg .bx{width:100%;max-width:520px;background:#121a33;border:1px solid var(--line);border-radius:26px 26px 0 0;padding:18px 16px 22px;animation:up .25s ease-out}
+.pxdlg h3{margin:0 0 12px;font-size:17px}
+.pxf{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.pxf .k{color:var(--hint);font-size:12.5px;flex:none;min-width:50px}
+.pxf .v{flex:1;min-width:0;font-size:12.5px;font-family:ui-monospace,Menlo,monospace;direction:ltr;text-align:left;word-break:break-all}
+.pxf button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.07);color:inherit;border-radius:10px;padding:5px 10px;font-size:12px;font-family:inherit}
+.pxdlg .row2{display:flex;gap:8px;margin-top:6px}.pxdlg .row2>*{flex:1;text-align:center;border-radius:14px;padding:12px;font-weight:800;text-decoration:none;border:0;font-family:inherit;font-size:14px}
+.pxrow .go{border:0;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13px;background:linear-gradient(135deg,#2aabee,#1e88d0);color:#fff;text-decoration:none}
+.don{border:1px solid var(--line);background:var(--card2);border-radius:20px;padding:12px;margin-top:10px}
+.don .h{display:flex;align-items:center;gap:12px;cursor:pointer}
+.don .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:900;color:#fff;flex:none}
+.don .h b{display:block;font-size:15px}.don .h small{display:block;color:var(--hint);font-size:12px}
+.don .h .go{margin-inline-start:auto;color:var(--hint);font-size:20px;transition:transform .2s}
+.don.open .h .go{transform:rotate(-90deg)}
+.don .body{display:none;margin-top:10px}.don.open .body{display:block;animation:up .25s ease-out}
+.warnnet{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);color:#fde68a;border-radius:12px;padding:9px 12px;font-size:13px}
+.addr{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all;background:rgba(0,0,0,.3);border:1px dashed rgba(168,85,247,.5);border-radius:14px;padding:11px;margin:8px 0;user-select:all}
+.don .qr{width:190px;margin:6px auto 10px;background:#fff;border-radius:14px;padding:8px}.don .qr svg{display:block;width:100%;height:auto}
+.verify{display:none;width:100%;margin-top:16px;text-align:start}
+.verify.on{display:block;animation:up .3s ease-out}
+.vstep{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:14.5px}
+.vstep .num{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:13px;background:rgba(42,171,238,.18);border:1px solid rgba(42,171,238,.6)}
+.tgbtn{display:block;text-align:center;text-decoration:none;margin-top:12px;background:linear-gradient(135deg,#2aabee,#1e88d0);color:#fff;box-shadow:0 12px 30px rgba(42,171,238,.35)}
+.waiting{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--hint);font-size:13.5px;margin-top:10px}
+.spin.dark{border-color:rgba(255,255,255,.15);border-top-color:#2aabee}
+</style>
+</head>
+<body>
+<div class="bgfx"><i></i><i></i><i></i></div>
+<div class="wrap">
+  <div class="top"><img src="/logo.png" alt=""><div><b>NF VPN</b><small>کانفیگ و پروکسی رایگان برای آیفون و کامپیوتر</small></div></div>
+
+  <div class="segs" id="segs">
+    <button class="seg on" data-t="cfg">🔑 کانفیگ</button>
+    <button class="seg" data-t="px">🛰 پروکسی تلگرام</button>
+    <button class="seg" data-t="don">❤️ حمایت</button>
+    <button class="seg" onclick="location.href='/help'">📚 راهنما</button>
+  </div>
+
+  <section class="tabp on" id="t-cfg">
+  <div class="glasscard hero">
+    <div class="cup" id="cup">
+      <div class="water" id="water">
+        <svg class="wave w2" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M0 10 Q12.5 2 25 10 T50 10 T75 10 T100 10 T125 10 T150 10 T175 10 T200 10 V20 H0Z"/></svg>
+        <svg class="wave w1" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M0 10 Q25 0 50 10 T100 10 T150 10 T200 10 V20 H0Z"/></svg>
+      </div>
+      <span class="bub"></span><span class="bub"></span><span class="bub"></span>
+      <div class="cupt"><b id="cupv">۵ گیگ</b><small id="cups">رایگان، ۲ روز اعتبار</small></div>
+      <span class="shine"></span>
+    </div>
+    <div class="chips"><span class="chip">🇺🇸 آمریکا</span><span class="chip">🔐 اختصاصی خودت</span><span class="chip">⚡ بدون ثبت‌نام</span></div>
+    <div style="width:100%;margin-top:16px" id="getwrap">
+      <button class="btn primary" id="getbtn" onclick="getConfig()">🚀 دریافت کانفیگ رایگان</button>
+      <div class="err" id="err"></div>
+    </div>
+    <div class="verify" id="verify">
+      <div class="vstep"><span class="num">۱</span><span>دکمه‌ی زیر رو بزن تا ربات ما توی تلگرام باز بشه.</span></div>
+      <div class="vstep"><span class="num">۲</span><span>توی ربات <b>Start</b> رو بزن. اگه هنوز عضو کانال ما نیستی، ربات ازت می‌خواد اول عضو بشی.</span></div>
+      <div class="vstep"><span class="num">۳</span><span>برگرد همین‌جا؛ کانفیگت خودکار نشون داده می‌شه.</span></div>
+      <a class="btn tgbtn" id="tglink" href="#" target="_blank" rel="noopener">✈️ تأیید با تلگرام</a>
+      <div class="waiting"><span class="spin dark"></span> منتظر تأیید از تلگرام…</div>
+      <p class="hint" style="margin:10px 0 0;font-size:12.5px">🔒 با زدن Start فقط شناسه‌ی عددی حسابت به ربات می‌رسه، تا هر حساب روزی یه کانفیگ بگیره. به پیام‌ها، مخاطب‌ها یا شماره‌ات هیچ دسترسی‌ای نداریم.</p>
+    </div>
+    <div class="timer" id="timer" style="display:none">⏳ زمان باقی‌مونده تا پاک شدن کانفیگ: <b id="left">—</b></div>
+  </div>
+
+  <div class="glasscard" id="list">
+    <h2>🔑 کانفیگ‌های تو</h2>
+    <p class="hint" style="margin:0">هر کدوم رو کپی کن یا با کد QR وارد برنامه کن. می‌تونی همه رو یه‌جا کپی کنی.</p>
+    <div id="cfgs"></div>
+    <button class="btn primary allbtn" onclick="copyAll()">📋 کپی همه‌ی کانفیگ‌ها</button>
+  </div>
+
+  <div class="glasscard">
+    <h2>📖 آموزش اتصال</h2>
+    <div class="tabs">
+      <button class="tab on" data-g="ios">🍏 آیفون</button>
+      <button class="tab" data-g="win">🪟 ویندوز</button>
+      <button class="tab" data-g="mac">💻 مک</button>
+      <button class="tab" data-g="and">🤖 اندروید</button>
+    </div>
+
+    <div class="appwarn">⚠️ کانفیگ‌های ما برای امنیت بیشتر <b>اثر انگشت گواهی (SHA-256)</b> دارن. فقط برنامه‌هایی که پایین معرفی شدن (با آخرین نسخه) این رو پشتیبانی می‌کنن. با <b>Streisand، Hiddify، V2Box قدیمی</b> یا نسخه‌های قدیمی v2rayN <b>وصل نمی‌شی</b>.</div>
+
+    <div class="guide on" id="g-ios">
+      <div class="step"><span class="num">۱</span><div><p>یکی از این برنامه‌ها رو از اپ‌استور نصب کن (اگه قبلاً داری، <b>آپدیتش کن</b>):</p>
+        <div class="apps"><a class="store best" href="https://apps.apple.com/app/id6504287215" target="_blank">⭐ Happ (پیشنهادی)</a><a class="store" href="https://apps.apple.com/app/id6756966178" target="_blank">⬇️ V2Box Pro</a></div></div></div>
+      <div class="step"><span class="num">۲</span><p>بالای همین صفحه «دریافت کانفیگ رایگان» رو بزن و بعد «کپی همه‌ی کانفیگ‌ها».</p></div>
+      <div class="step"><span class="num">۳</span><p><b>Happ:</b> دکمه‌ی <span class="kbd">+</span> بالای صفحه ← <span class="kbd">Paste from clipboard</span> (وارد کردن از کلیپ‌بورد).<br>
+        <b>V2Box Pro:</b> بخش Configs ← دکمه‌ی <span class="kbd">+</span> ← <span class="kbd">Import from clipboard</span>.</p></div>
+      <div class="step"><span class="num">۴</span><p>یکی از سرورهای «آمریکا» رو انتخاب کن (با دکمه‌ی تست پینگ سریع‌ترین رو پیدا کن)، دکمه‌ی اتصال رو بزن و اجازه‌ی VPN رو <b>Allow</b> کن.</p></div>
+      <div class="tip">💡 این صفحه رو با دکمه‌ی اشتراک‌گذاری سافاری ← <b>Add to Home Screen</b> به صفحه‌ی اصلی گوشی اضافه کن تا فردا با یه لمس کانفیگ تازه بگیری.</div>
+    </div>
+
+    <div class="guide" id="g-win">
+      <div class="step"><span class="num">۱</span><div><p>برنامه‌ی <b>v2rayN</b> رو دانلود کن (<b>نسخه‌ی ۷٫۲۱٫۲ یا جدیدتر</b>؛ فایل <span class="kbd">v2rayN-windows-64-desktop.zip</span>):</p>
+        <div class="apps"><a class="store best" href="https://github.com/2dust/v2rayN/releases/latest" target="_blank">⭐ v2rayN (آخرین نسخه)</a></div></div></div>
+      <div class="step"><span class="num">۲</span><p>همین صفحه رو روی کامپیوتر باز کن، «دریافت کانفیگ رایگان» و بعد «کپی همه‌ی کانفیگ‌ها» رو بزن. (یا با گوشی کد QR هر کانفیگ رو اسکن کن.)</p></div>
+      <div class="step"><span class="num">۳</span><p>توی v2rayN کلیدهای <span class="kbd">Ctrl</span> + <span class="kbd">V</span> رو بزن تا همه‌ی کانفیگ‌ها اضافه بشن (یا منوی Servers ← Import from clipboard).</p></div>
+      <div class="step"><span class="num">۴</span><p>روی یه سرور راست‌کلیک ← <span class="kbd">Set as active server</span>، بعد پایین برنامه <span class="kbd">System proxy</span> رو روی <span class="kbd">Set system proxy</span> بذار.</p></div>
+    </div>
+
+    <div class="guide" id="g-mac">
+      <div class="step"><span class="num">۱</span><div><p>یکی از این برنامه‌ها رو نصب کن:</p>
+        <div class="apps"><a class="store best" href="https://apps.apple.com/app/id6504287215" target="_blank">⭐ Happ (App Store)</a><a class="store" href="https://github.com/2dust/v2rayN/releases/latest" target="_blank">⬇️ v2rayN برای مک</a></div></div></div>
+      <div class="step"><span class="num">۲</span><p>«دریافت کانفیگ رایگان» و بعد «کپی همه‌ی کانفیگ‌ها» رو بزن.</p></div>
+      <div class="step"><span class="num">۳</span><p><b>Happ:</b> <span class="kbd">+</span> ← <span class="kbd">Paste from clipboard</span>. <b>v2rayN:</b> <span class="kbd">⌘</span> + <span class="kbd">V</span>.</p></div>
+      <div class="step"><span class="num">۴</span><p>سرور رو انتخاب کن و اتصال رو بزن. اگه مک پرسید، اجازه‌ی اضافه شدن VPN رو بده.</p></div>
+    </div>
+
+    <div class="guide" id="g-and">
+      <div class="step"><span class="num">🤖</span><p>برای اندروید اپ اختصاصی <b>NF VPN</b> رو داریم: بدون کانفیگ و بدون دردسر، فقط یه دکمه. هر روز حجم رایگان خودکار شارژ می‌شه و پروکسی تلگرام هم داره.</p></div>
+      <a class="btn primary" style="display:block;text-align:center;text-decoration:none;margin-top:6px" href="/download">⬇️ دانلود اپ اندروید NF VPN</a>
+    </div>
+  </div>
+
+  <div class="glasscard">
+    <h2>📌 این سرویس چطوری کار می‌کنه؟</h2>
+    <ul class="rules">
+      <li><i>🎁</i><span>یه کانفیگ <b>اختصاصی <span class="gbv">۵</span> گیگی</b> با <b><span class="dayv">۲</span> روز اعتبار</b> برای خودت ساخته می‌شه؛ کاملاً رایگان و بدون ثبت‌نام.</span></li>
+      <li><i>✈️</i><span>با زدن <b>Start</b> توی ربات تلگرام ما تأیید می‌کنی. هر حساب تلگرام هر بار <b>یه</b> کانفیگ می‌گیره؛ با مرورگر دیگه هم همون کانفیگ رو می‌بینی.</span></li>
+      <li><i>⏳</i><span>حجم کانفیگ <b>شارژ نمی‌شه</b> و بعد از <b><span class="dayv">۲</span> روز</b> <b>کامل پاک می‌شه</b>. زمان باقی‌مونده رو بالای کانفیگ‌ها می‌بینی.</span></li>
+      <li><i>🔁</i><span>وقتی مدتش تموم شد، دوباره به همین صفحه سر بزن و کانفیگ تازه بگیر. توی برنامه کانفیگ‌های قدیمی رو پاک کن و جدیدها رو وارد کن.</span></li>
+      <li><i>🚫</i><span><b>چرا محدود؟</b> تا هیچ‌کس نتونه این کانفیگ‌ها رو بفروشه. این سرویس رایگانه؛ اگه کسی کانفیگ ما رو بهت فروخت، سرت کلاه گذاشته.</span></li>
+      <li><i>🙋</i><span>کانفیگ مخصوص خودته و حجمش با تو حساب می‌شه؛ برای بقیه نفرستش. <b>لینک همین صفحه</b> رو برای دوستات بفرست تا خودشون کانفیگ رایگان بگیرن.</span></li>
+    </ul>
+    <div class="row2">
+      <button class="btn ghost sm" style="width:100%" onclick="sharePage()">📤 ارسال برای دوستان</button>
+      <a class="btn ghost sm" style="width:100%;text-align:center;text-decoration:none" id="chan" href="https://t.me/NUFiLTER" target="_blank">✈️ کانال تلگرام</a>
+    </div>
+  </div>
+  </section>
+
+  <section class="tabp" id="t-px">
+    <div class="glasscard">
+      <h2>🛰 پروکسی تلگرام</h2>
+      <p class="hint" style="margin:0">برای آیفون، اندروید و تلگرام کامپیوتر. پروکسی‌ها همین الان روی اینترنت خودت تست می‌شن و به ترتیب سرعت مرتب می‌شن. روی «اتصال» بزن تا مستقیم توی تلگرام اضافه بشه.</p>
+      <div class="pxinfo" id="pxinfo"><span class="spin dark"></span> در حال پیدا کردن سریع‌ترین پروکسی‌ها…</div>
+      <div id="pxlist"></div>
+      <div class="pxdlg" id="pxdlg" onclick="if(event.target===this)this.classList.remove('on')"><div class="bx"><h3 id="pxdh"></h3><div id="pxdb"></div>
+        <div class="row2"><a id="pxdgo" class="go" style="background:linear-gradient(135deg,#2aabee,#1e88d0);color:#fff" href="#">✈️ اتصال در تلگرام</a><button style="background:rgba(255,255,255,.08);color:inherit" onclick="$('pxdlg').classList.remove('on')">بستن</button></div></div></div>
+      <button class="btn ghost" style="margin-top:12px" onclick="pxRefresh(true)">🔄 پروکسی‌های تازه</button>
+    </div>
+    <div class="glasscard">
+      <h2>📖 چطوری وصل بشم؟</h2>
+      <div class="step"><span class="num">۱</span><p>روی دکمه‌ی <b>اتصال</b> کنار یکی از پروکسی‌های بالای لیست بزن (پینگ کمتر = سریع‌تر).</p></div>
+      <div class="step"><span class="num">۲</span><p>تلگرام باز می‌شه و می‌پرسه پروکسی اضافه بشه یا نه؛ <b>Connect proxy</b> رو بزن.</p></div>
+      <div class="step"><span class="num">۳</span><p>اگه بعداً کند شد، برگرد همین‌جا و یه پروکسی دیگه رو بزن. توی تلگرام از <b>Settings ← Data and Storage ← Proxy</b> هم می‌تونی بینشون جابه‌جا شی.</p></div>
+      <div class="tip">💡 روی کامپیوتر، تلگرام دسکتاپ باید نصب باشه تا دکمه‌ی اتصال کار کنه.</div>
+    </div>
+  </section>
+
+  <section class="tabp" id="t-don">
+    <div class="glasscard">
+      <h2>❤️ حمایت از ما</h2>
+      <p class="hint" style="margin:0 0 6px">هزینه‌ی سرورها با حمایت شما پرداخت می‌شه تا این سرویس رایگان بمونه. هر مبلغی کمک بزرگیه 🙏</p>
+      <div id="donlist"></div>
+    </div>
+  </section>
+
+  <div class="foot">NF VPN · رایگان برای همه 💜</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+const FA = s => String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+let DATA = {}, TICK = null;
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove("on"), 2200); }
+function token(){
+  let t = ""; try { t = localStorage.getItem("nf_web_token") || ""; } catch(e){}
+  if (!/^[a-f0-9]{32}$/.test(t)) { const a = new Uint8Array(16); crypto.getRandomValues(a); t = Array.from(a, b => b.toString(16).padStart(2, "0")).join(""); try { localStorage.setItem("nf_web_token", t); } catch(e){} }
+  return t;
+}
+function gbs(b){ const v = b / 1073741824; return FA(v >= 10 ? v.toFixed(0) : String(+v.toFixed(2))); }
+function esc(t){ return String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+async function copy(t, msg){ try { await navigator.clipboard.writeText(t); } catch(e){ const x = document.createElement("textarea"); x.value = t; document.body.appendChild(x); x.select(); try { document.execCommand("copy"); } catch(_){} x.remove(); } toast(msg || "کپی شد ✅"); }
+function copyAll(){ copy((DATA.links || []).join("\n"), "همه‌ی کانفیگ‌ها کپی شد ✅"); }
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => { document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
+  document.querySelectorAll(".guide").forEach(g => g.classList.toggle("on", g.id === "g-" + t.dataset.g)); });
+(function(){ const ua = navigator.userAgent; const k = /iPhone|iPad|iPod/.test(ua) ? "ios" : /Android/.test(ua) ? "and" : /Mac/.test(ua) ? "mac" : /Win/.test(ua) ? "win" : "ios";
+  const t = document.querySelector('.tab[data-g="' + k + '"]'); if (t) t.click(); })();
+/* ---------- tabs ---------- */
+function showTab(k){ document.querySelectorAll(".seg").forEach(b => b.classList.toggle("on", b.dataset.t === k));
+  document.querySelectorAll(".tabp").forEach(p => p.classList.toggle("on", p.id === "t-" + k));
+  if (k === "px") pxStart(); else pxStop(); if (k === "don") donLoad(); try { history.replaceState(null, "", "#" + k); } catch(_){} }
+document.querySelectorAll(".seg").forEach(b => { if (b.dataset.t) b.onclick = () => showTab(b.dataset.t); });
+
+/* ---------- telegram proxies, tested from this browser ---------- */
+let PXPOOL = [], PXALIVE = [], PXT = null, PXBUSY = false, PXLOADED = 0;
+const PXWANT = 10;
+const pk = p => String(p.ip || p.server).toLowerCase();  // one proxy per server address
+function pxLink(p){ return "tg://proxy?server=" + encodeURIComponent(p.server) + "&port=" + p.port + "&secret=" + encodeURIComponent(p.secret); }
+function ping(p){ // time until the proxy's TLS endpoint answers (any answer = reachable); a timeout = dead
+  return new Promise(res => { const ctl = new AbortController(), t0 = performance.now(); const to = setTimeout(() => { ctl.abort(); res(-1); }, 4500);
+    fetch("https://" + p.server + ":" + p.port + "/?nf=" + Math.random(), {mode: "no-cors", cache: "no-store", signal: ctl.signal})
+      .then(() => { clearTimeout(to); res(Math.max(1, Math.round(performance.now() - t0))); })
+      .catch(() => { clearTimeout(to); const ms = Math.round(performance.now() - t0); res(ctl.signal.aborted ? -1 : Math.max(1, ms)); }); }); }
+function pxInfo(t, busy){ $("pxinfo").innerHTML = (busy ? '<span class="spin dark"></span> ' : "") + t; }
+function pxRender(){
+  PXALIVE.sort((a, b) => a.ms - b.ms);
+  { const seen = new Set(); PXALIVE = PXALIVE.filter(p => { const k = pk(p); if (seen.has(k)) return false; seen.add(k); return true; }); }
+  $("pxlist").innerHTML = PXALIVE.slice(0, PXWANT).map((p, i) => `<div class="pxrow" style="animation-delay:${i * 50}ms"><span class="n">${FA(i + 1)}</span>` +
+    `<div class="inf"><b>پروکسی ${FA(i + 1)}</b><small>${esc(p.server.length > 24 ? p.server.slice(0, 11) + "…" + p.server.slice(-9) : p.server)}:${p.port}</small></div>` +
+    `<span class="ms" style="color:${p.ms < 800 ? "#22c55e" : p.ms < 1800 ? "#f5a524" : "#ef4444"}">${FA(p.ms)} ms</span>` +
+    `<button class="det" onclick="pxDet(${i})">مشخصات</button><a class="go" href="${pxLink(p)}">اتصال</a></div>`).join("");
+}
+function pxDet(i){
+  const p = PXALIVE[i]; if (!p) return;
+  const link = "https://t.me/proxy?server=" + p.server + "&port=" + p.port + "&secret=" + p.secret;
+  const row = (k, v) => `<div class="pxf"><span class="k">${k}</span><span class="v">${esc(String(v))}</span><button onclick='copy(${JSON.stringify(String(v)).replace(/'/g, "&#39;")}, "کپی شد ✅")'>کپی</button></div>`;
+  $("pxdh").textContent = "🛰 پروکسی " + FA(i + 1) + " — " + FA(p.ms) + " ms";
+  $("pxdb").innerHTML = row("سرور", p.server) + row("پورت", p.port) + row("سکرت", p.secret) + row("لینک", link);
+  $("pxdgo").href = pxLink(p); $("pxdlg").classList.add("on");
+}
+async function pxLoad(){
+  if (PXLOADED && Date.now() - PXLOADED < 60000) return; PXLOADED = Date.now();
+  try { const r = await fetch("/free/api/proxies", {cache: "no-store"}); const d = await r.json();
+    const have = new Set(PXALIVE.map(pk)); PXPOOL = (d.proxies || []).filter(p => !have.has(pk(p))); } catch(_){}
+}
+async function pxFill(){
+  if (PXBUSY) return; PXBUSY = true;
+  try {
+    const have = new Set(PXALIVE.map(pk));
+    while (PXALIVE.length < PXWANT && PXPOOL.length) {
+      const batch = PXPOOL.splice(0, 10).filter(p => !have.has(pk(p)));
+      const rs = await Promise.all(batch.map(p => ping(p).then(ms => ({p, ms}))));
+      rs.forEach(r => { if (r.ms > 0 && !have.has(pk(r.p))) { have.add(pk(r.p)); PXALIVE.push(Object.assign({}, r.p, {ms: r.ms})); } });
+      pxRender(); pxInfo("✅ " + FA(Math.min(PXALIVE.length, PXWANT)) + " پروکسی فعال — در حال تست بقیه…", true);
+    }
+    if (PXALIVE.length < PXWANT && !PXPOOL.length) await pxLoad();
+    pxInfo(PXALIVE.length ? "✅ " + FA(Math.min(PXALIVE.length, PXWANT)) + " پروکسی فعال، به ترتیب سرعت" : "فعلاً پروکسی فعالی پیدا نشد؛ کمی بعد دوباره امتحان کن", false);
+  } finally { PXBUSY = false; }
+}
+async function pxRecheck(){
+  if (PXBUSY) return;
+  const cur = PXALIVE.slice(0, PXWANT); const rs = await Promise.all(cur.map(p => ping(p).then(ms => ({p, ms}))));
+  PXALIVE = rs.filter(r => r.ms > 0).map(r => Object.assign(r.p, {ms: r.ms})); pxRender(); await pxFill();
+}
+async function pxRefresh(manual){ if (manual) { PXALIVE = []; PXLOADED = 0; pxRender(); } pxInfo("در حال پیدا کردن سریع‌ترین پروکسی‌ها…", true); await pxLoad(); await pxFill(); }
+function pxStart(){ clearInterval(PXT); if (!PXALIVE.length) pxRefresh(false); else pxRecheck(); PXT = setInterval(pxRecheck, 60000); }
+function pxStop(){ clearInterval(PXT); }
+
+/* ---------- support / donate ---------- */
+const DON = [
+  {k: "rial", t: "حمایت ریالی", s: "پرداخت با کارت بانکی (درگاه ترونادو)", ic: "﷼", bg: "linear-gradient(135deg,#10b981,#059669)"},
+  {k: "trx", t: "ترون (TRX)", s: "شبکه‌ی TRON — TRC20", ic: "T", bg: "linear-gradient(135deg,#ef4444,#b91c1c)", net: "TRON (TRC20)"},
+  {k: "usdt_trc20", t: "تتر (USDT)", s: "شبکه‌ی TRON — TRC20", ic: "₮", bg: "linear-gradient(135deg,#26a17b,#1a7f5f)", net: "TRON (TRC20)"},
+  {k: "ton", t: "تون‌کوین (TON)", s: "شبکه‌ی TON", ic: "◆", bg: "linear-gradient(135deg,#0098ea,#0060a8)", net: "TON"},
+  {k: "usdt_bep20", t: "تتر BEP20", s: "شبکه‌ی BNB Smart Chain — BEP20", ic: "₮", bg: "linear-gradient(135deg,#f3ba2f,#c99412)", net: "BNB Smart Chain (BEP20)"},
+];
+let DONDATA = null;
+async function donLoad(){
+  if (!DONDATA) { try { const r = await fetch("/web/api/info", {cache: "no-store"}); DONDATA = await r.json(); } catch(_){ DONDATA = {donate: {}, qrs: {}}; } }
+  const d = DONDATA.donate || {}, q = DONDATA.qrs || {};
+  $("donlist").innerHTML = DON.map(o => { const v = d[o.k] || "";
+    const body = !v ? "" : o.k === "rial" ? `<a class="btn primary" style="display:block;text-align:center;text-decoration:none" href="${esc(v)}" target="_blank" rel="noopener">💳 پرداخت با کارت بانکی</a>`
+      : `<div class="warnnet">⚠️ فقط روی شبکه‌ی <b>${esc(o.net)}</b> واریز کن؛ واریز روی شبکه‌ی دیگه از بین می‌ره.</div><div class="addr">${esc(v)}</div>` +
+        `<div class="qr">${q[o.k] || ""}</div><button class="btn primary sm" style="width:100%" onclick="copy(DONDATA.donate['${o.k}'], 'آدرس کپی شد ✅')">📋 کپی آدرس</button>`;
+    return `<div class="don" id="d-${o.k}" style="${v ? "" : "opacity:.5"}"><div class="h" onclick="${v ? `this.parentNode.classList.toggle('open')` : ""}">` +
+      `<span class="ic" style="background:${o.bg}">${o.ic}</span><div><b>${o.t}</b><small>${v ? o.s : "به‌زودی"}</small></div><span class="go">‹</span></div><div class="body">${body}</div></div>`; }).join("");
+}
+
+function sharePage(){ const u = location.origin + "/"; const t = "🚀 NF VPN — کانفیگ رایگان برای آیفون و کامپیوتر، هر روز ۵ گیگ:\n" + u;
+  if (navigator.share) navigator.share({text: t}).catch(() => {}); else copy(t, "لینک صفحه کپی شد ✅"); }
+function countdown(){ clearInterval(TICK); $("timer").style.display = "flex";
+  const f = () => { const s = Math.max(0, Math.floor(DATA.expires - Date.now() / 1000));
+    if (s <= 0) { $("left").textContent = "الان"; clearInterval(TICK); setTimeout(() => location.reload(), 3000); return; }
+    const d = s / 86400 | 0, hms = FA([(s / 3600 | 0) % 24, (s / 60 | 0) % 60, s % 60].map(x => String(x).padStart(2, "0")).join(":"));
+    $("left").textContent = (d ? FA(d) + " روز و " : "") + hms; };
+  f(); TICK = setInterval(f, 1000); }
+function render(){
+  $("getwrap").style.display = "none"; $("list").style.display = "block";
+  const lim = DATA.limit || 1, used = DATA.used || 0, left = Math.max(0, lim - used);
+  $("water").style.height = Math.max(12, Math.min(86, left / lim * 86)) + "%";
+  $("cupv").textContent = gbs(left) + " گیگ"; $("cups").textContent = "باقی‌مونده از " + gbs(lim) + " گیگ";
+  const loc = (DATA.location || "🇺🇸 آمریکا");
+  $("cfgs").innerHTML = (DATA.links || []).map((l, i) => `<div class="cfg" id="c${i}" style="animation-delay:${i * 70}ms"><div class="h"><span class="n">${FA(i + 1)}</span><b>${esc(loc)} ${FA(i + 1)}</b>` +
+    `<button class="btn ghost sm" onclick="copy(DATA.links[${i}])">📋 کپی</button><button class="btn ghost sm" onclick="$('c${i}').classList.toggle('open')">🔳 QR</button></div>` +
+    `<div class="qr">${(DATA.qrs || [])[i] || ""}</div></div>`).join("");
+  if (DATA.channel) $("chan").href = DATA.channel;
+  document.querySelectorAll(".gbv").forEach(e => e.textContent = FA(DATA.gb || 5));
+  if (DATA.days) document.querySelectorAll(".dayv").forEach(e => e.textContent = FA(DATA.days));
+  countdown();
+}
+async function fingerprint(){ // the same on every browser of one phone/computer
+  let gl = "";
+  try { const c = document.createElement("canvas").getContext("webgl"); const e = c.getExtension("WEBGL_debug_renderer_info");
+    gl = e ? c.getParameter(e.UNMASKED_RENDERER_WEBGL) + "|" + c.getParameter(e.UNMASKED_VENDOR_WEBGL) : c.getParameter(c.RENDERER); } catch(_){}
+  const parts = [screen.width, screen.height, screen.colorDepth, window.devicePixelRatio, navigator.hardwareConcurrency || 0, navigator.deviceMemory || 0,
+    navigator.maxTouchPoints || 0, new Date().getTimezoneOffset(), Intl.DateTimeFormat().resolvedOptions().timeZone || "", gl].join("~");
+  try { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(parts)); return Array.from(new Uint8Array(h), b => b.toString(16).padStart(2, "0")).join("").slice(0, 32); }
+  catch(_) { return ""; }
+}
+async function api(path, body){ const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  return {ok: r.ok, status: r.status, d: await r.json().catch(() => ({}))}; }
+let POLL = null;
+function stopPoll(){ clearInterval(POLL); POLL = null; }
+async function getConfig(auto){
+  const b = $("getbtn"); b.disabled = true; b.innerHTML = '<span class="spin"></span> در حال ساخت کانفیگ اختصاصی تو…'; $("err").style.display = "none";
+  $("water").style.height = "45%";
+  try {
+    const r = await api("/web/api/config", {token: token()});
+    if (r.status === 403 && r.d.need_verify) { $("water").style.height = "14%"; if (!auto) await askVerify(); else resetBtn(); return; }
+    if (!r.ok) throw new Error(r.d.error || "اتصال برقرار نشد؛ دوباره امتحان کن");
+    stopPoll(); $("verify").classList.remove("on");
+    DATA = r.d; try { localStorage.setItem("nf_web_until", r.d.expires); } catch(e){} render();
+  } catch(e) {
+    $("water").style.height = "14%";
+    if (!auto) { $("err").textContent = "❌ " + (e.message || "اتصال برقرار نشد"); $("err").style.display = "block"; }
+    resetBtn();
+  }
+}
+function resetBtn(){ const b = $("getbtn"); b.disabled = false; b.textContent = "🚀 دریافت کانفیگ رایگان"; }
+async function askVerify(){
+  const r = await api("/web/api/start", {token: token(), fp: await fingerprint()});
+  if (!r.ok) throw new Error(r.d.error || "خطا");
+  if (r.d.verified) { getConfig(); return; }
+  $("tglink").href = r.d.link; $("getbtn").style.display = "none"; $("verify").classList.add("on");
+  stopPoll(); POLL = setInterval(checkVerified, 3000);
+}
+async function checkVerified(){
+  try { const r = await api("/web/api/config", {token: token()});
+    if (r.ok) { stopPoll(); $("verify").classList.remove("on"); DATA = r.d; try { localStorage.setItem("nf_web_until", r.d.expires); } catch(e){} render(); toast("✅ تأیید شد؛ کانفیگت آماده‌ست"); } } catch(_){}
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && POLL) checkVerified(); });
+(function(){ let e = 0; try { e = +localStorage.getItem("nf_web_until") || 0; } catch(_){} if (e > Date.now() / 1000) getConfig(true);
+  const h = (location.hash || "").slice(1); if (h === "px" || h === "don") showTab(h); })();
+</script>
+</body>
+</html>

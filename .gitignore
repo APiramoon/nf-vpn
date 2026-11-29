@@ -1,0 +1,16 @@
+# secrets and live data — never commit these
+.env
+data/
+*.keystore
+*.jks
+*.db
+
+# build output
+android_build/
+*.apk
+*.aar
+__pycache__/
+*.pyc
+
+# fonts without a redistribution licence (put your own copies here)
+appfonts/f-*.woff

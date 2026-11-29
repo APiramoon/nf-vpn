@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>NUFiLTER</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0b1020;--card:#141b2e;--line:#232c45;--text:#eef2fb;--hint:#8c97b2;--blue:var(--acc);--green:#22c55e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:radial-gradient(1000px 600px at 50% -10%,var(--bg2) 0%,var(--bg) 55%) fixed;color:var(--text);
+  font-family:"Vazirmatn",-apple-system,"SF Pro Text","Segoe UI",Roboto,Tahoma,sans-serif;font-size:15px;line-height:1.6}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px 30px}
+.head{display:flex;align-items:center;justify-content:space-between}
+.head b{font-size:19px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;color:var(--hint)}
+.ann{margin-top:12px;background:var(--accsoft);border:1px solid var(--accline);border-radius:16px;padding:10px 13px;font-size:13.5px;white-space:pre-wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.big{font-size:26px;font-weight:800;letter-spacing:-.3px}
+.hint{color:var(--hint);font-size:12.5px}
+.bar{height:9px;border-radius:9px;background:var(--card2);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#22c55e,#4ade80);transition:width .8s}
+.link{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--card2);border:1px dashed var(--accline);border-radius:12px;padding:10px;word-break:break-all;margin-top:10px;user-select:all;-webkit-user-select:all}
+.btn{border:0;border-radius:14px;padding:13px 10px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.btn.main{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:16px;margin-top:12px;padding:15px}
+.btn.ok{background:var(--green)!important}
+.two{display:flex;gap:10px;margin-top:10px}
+.two .btn{flex:1}
+.btn.store{background:var(--raise);border:1px solid var(--line);font-size:14px}
+.btn.tg{background:#229ed9;color:#fff}
+.btn.vip{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}
+.btn.ben{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.45);color:var(--bentext,#fbbf24);margin-top:10px}
+.tabs{display:flex;background:var(--card2);border-radius:12px;padding:4px;margin-top:4px}
+.tabs button{flex:1;border:0;background:none;padding:8px;border-radius:9px;color:var(--hint);font-weight:700;font-size:13.5px}
+.tabs button.on{background:var(--raise);color:var(--text)}
+ol{margin:10px 0 0;padding-inline-start:20px}
+ol li{margin:6px 0;font-size:14px}
+code{background:var(--card2);border-radius:6px;padding:1px 6px;font-size:12.5px;direction:ltr;display:inline-block}
+.err{text-align:center;padding:40px 10px;color:var(--hint)}
+.sheet{position:fixed;inset:0;background:var(--shade);display:none;align-items:flex-end;justify-content:center;z-index:8}
+.sheet.on{display:flex}
+.sheet .box{width:100%;max-width:480px;background:var(--sheet);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{margin:0 0 4px;font-size:18px}
+.sheet ul{list-style:none;margin:12px 0 16px;padding:0}
+.sheet li{padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);margin-bottom:8px;font-size:14.5px}
+.tbtn{border:1px solid var(--line);background:var(--card);border-radius:999px;width:36px;height:36px;font-size:17px;display:grid;place-items:center;margin-inline-start:6px}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 16px}
+.th{border:2px solid var(--line);border-radius:16px;padding:12px 6px 10px;background:var(--card2);display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;font-weight:700}
+.th.on{border-color:var(--acc)}
+.th i{width:38px;height:38px;border-radius:50%;display:block;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.closeb{background:var(--raise);width:100%}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--toastbg);color:var(--toastfg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:all .25s;z-index:9;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.skel{height:120px;border-radius:18px;background:linear-gradient(90deg,var(--card),var(--raise),var(--card));background-size:200% 100%;animation:sk 1.2s infinite;margin-top:12px}
+@keyframes sk{to{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><b>🍏 NUFiLTER</b><span style="display:flex;align-items:center"><span class="pill">رایگان</span><button class="tbtn" onclick="themeSheet(true)" aria-label="theme">🎨</button></span></div>
+  <div id="root"><div class="skel"></div><div class="skel"></div></div>
+</div>
+<div class="sheet" id="ben" onclick="if(event.target===this)showBen(false)"><div class="box">
+  <h3>💎 مزایای اشتراک ویژه</h3><div class="hint">نسخه‌ی رایگان فقط یه لوکیشن و حجم روزانه‌ی محدود داره</div>
+  <ul id="benlist"></ul>
+  <button class="btn vip" onclick="openLink(D.vip)">⭐ خرید اشتراک ویژه</button>
+  <button class="btn store" style="margin-top:8px" onclick="showBen(false)">بستن</button>
+</div></div>
+<div class="sheet" id="thsheet" onclick="if(event.target===this)themeSheet(false)"><div class="box">
+  <h3>🎨 رنگ تم</h3><div class="hint">رنگ دلخواهت رو انتخاب کن</div>
+  <div class="themes" id="thgrid"></div>
+  <button class="btn closeb" onclick="themeSheet(false)">بستن</button>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+function left_t(e){ const s = Math.max(0, e - Date.now() / 1000), d = s / 86400 | 0, h = (s / 3600 | 0) % 24, m = (s / 60 | 0) % 60; const f = x => String(x).replace(/\d/g, c => "۰۱۲۳۴۵۶۷۸۹"[c]); return (d ? f(d) + " روز و " : "") + (h ? f(h) + " ساعت" : f(m) + " دقیقه"); }
+const THEMES = {
+  night:   {name: "آبی شب",   bg: "#0b1020", bg2: "#1b2650", card: "#141b2e", card2: "#0c1222", raise: "#1b2440", sheet: "#121a2e", line: "#232c45", text: "#eef2fb", hint: "#8c97b2", acc: "#4f7cff", acc2: "#7a5cff", p1: "#25325a", p2: "#151d33"},
+  purple:  {name: "کهکشانی",  bg: "#120b22", bg2: "#3a1d63", card: "#1b1330", card2: "#120c22", raise: "#2a1f47", sheet: "#1a1230", line: "#33264f", text: "#f3eefe", hint: "#a597c4", acc: "#a855f7", acc2: "#ec4899", p1: "#3b2a63", p2: "#1c1433"},
+  emerald: {name: "زمردی",    bg: "#07140f", bg2: "#0f3d2c", card: "#0f2119", card2: "#0a1912", raise: "#163327", sheet: "#0f2119", line: "#1f3d30", text: "#eafbf3", hint: "#8db5a4", acc: "#10b981", acc2: "#06b6d4", p1: "#1b4434", p2: "#0e221a"},
+  sunset:  {name: "غروب",     bg: "#170d08", bg2: "#4a1f0c", card: "#24140c", card2: "#190e08", raise: "#3a2214", sheet: "#24140c", line: "#44291a", text: "#fff3ea", hint: "#c2a08a", acc: "#f97316", acc2: "#ef4444", p1: "#4d2a16", p2: "#23130b"},
+  ocean:   {name: "اقیانوسی", bg: "#04141a", bg2: "#0b3a4a", card: "#0b222b", card2: "#06171d", raise: "#123441", sheet: "#0b222b", line: "#1b3d4a", text: "#e8fbff", hint: "#86b0bd", acc: "#06b6d4", acc2: "#3b82f6", p1: "#15465a", p2: "#0a2129"},
+  light:   {name: "روشن",     bg: "#eef2f8", bg2: "#dbe5ff", card: "#ffffff", card2: "#eef2f8", raise: "#e3e9f4", sheet: "#ffffff", line: "#d6deeb", text: "#111827", hint: "#5b6478", acc: "#4f7cff", acc2: "#7a5cff", p1: "#ffffff", p2: "#e3e9f4", light: true}
+};
+function _rgba(hex, a){ const n = parseInt(hex.slice(1), 16); return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")"; }
+let THEME = "night";
+function applyTheme(key){
+  const t = THEMES[key] || THEMES.night; THEME = THEMES[key] ? key : "night";
+  const r = document.documentElement.style;
+  for (const k of ["bg", "bg2", "card", "card2", "raise", "sheet", "line", "text", "hint", "acc", "acc2", "p1", "p2"]) r.setProperty("--" + k, t[k]);
+  r.setProperty("--accsoft", _rgba(t.acc, .16)); r.setProperty("--accline", _rgba(t.acc, .32)); r.setProperty("--glow", _rgba(t.acc, .35));
+  r.setProperty("--shade", t.light ? "rgba(20,30,60,.35)" : "rgba(3,6,15,.72)");
+  r.setProperty("--bentext", t.light ? "#b45309" : "#fbbf24");
+  r.setProperty("--toastbg", t.light ? "#111827" : "#ffffff"); r.setProperty("--toastfg", t.light ? "#ffffff" : "#111111");
+  try { localStorage.setItem("theme", THEME); } catch(e){}
+  try { if (window.AppBridge && AppBridge.setBars) AppBridge.setBars(t.bg, !!t.light); } catch(e){}
+  try { if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.setHeaderColor(t.bg); Telegram.WebApp.setBackgroundColor(t.bg); } } catch(e){}
+  if (typeof onTheme === "function") onTheme();
+}
+function themeSheet(on){
+  if (on) document.getElementById("thgrid").innerHTML = Object.keys(THEMES).map(k => `<button class="th ${k === THEME ? "on" : ""}" onclick="applyTheme('${k}');themeSheet(true)">` +
+    `<i style="background:linear-gradient(135deg,${THEMES[k].acc},${THEMES[k].acc2});border:3px solid ${THEMES[k].bg}"></i>${THEMES[k].name}</button>`).join("");
+  document.getElementById("thsheet").classList.toggle("on", on);
+}
+(function(){ let k = "night"; try { k = localStorage.getItem("theme") || "night"; } catch(e){} applyTheme(k); })();
+const TG = window.Telegram && Telegram.WebApp;
+const $ = id => document.getElementById(id);
+const FA = s => String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DEMO = !(TG && TG.initData);
+const STORE = {v2box: "https://apps.apple.com/app/id6504287215", streisand: "https://apps.apple.com/app/id6756966178"};
+let D = {}, TAB = "v2box";
+if (TG) { try { TG.ready(); TG.expand(); applyTheme(THEME); } catch(e){} }
+
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove("on"), 2200); }
+function haptic(){ try { TG.HapticFeedback.impactOccurred("light"); } catch(e){} }
+function gb(b){ const v = b / 1073741824; return FA(v >= 10 ? v.toFixed(0) : String(+v.toFixed(2))) + " گیگ"; }
+function mb(b){ return b < 1073741824 ? FA(Math.round(b / 1048576)) + " مگ" : gb(b); }
+function openLink(u){ if (!u) return; try { if (/^https:\/\/t\.me\//.test(u) && TG) TG.openTelegramLink(u); else if (TG) TG.openLink(u); else window.open(u); } catch(e){ window.open(u); } }
+function showBen(on){ if (on) $("benlist").innerHTML = (D.benefits || []).map(b => "<li>" + esc(b) + "</li>").join(""); $("ben").classList.toggle("on", on); }
+
+async function copyText(t){
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch(e){}
+  if (!ok) { const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a);
+    a.focus(); a.select(); a.setSelectionRange(0, t.length); try { ok = document.execCommand("copy"); } catch(e){} a.remove(); }
+  return ok;
+}
+async function copyLinks(main){
+  haptic();
+  const ok = await copyText((D.links || []).join("\n"));
+  if (!main) { toast(ok ? "کانفیگ‌ها کپی شدن" : "کپی نشد"); return; }
+  const b = $("copybtn");
+  if (ok) { b.classList.add("ok"); b.textContent = "✅ کپی شد! حالا برو توی اپ"; setTimeout(() => { b.classList.remove("ok"); b.textContent = "📋 کپی کانفیگ"; }, 2500); }
+  else toast("کپی نشد؛ دوباره امتحان کن");
+}
+async function copyLink(){
+  haptic();
+  const ok = await copyText(D.sub);
+  const b = $("copybtn");
+  if (ok) { b.classList.add("ok"); b.textContent = "✅ کپی شد! حالا برو توی اپ"; toast("لینک کپی شد"); setTimeout(() => { b.classList.remove("ok"); b.textContent = "📋 کپی لینک اتصال"; }, 2500); }
+  else toast("روی لینک نگه دار و Copy رو بزن");
+}
+function setTab(t){ TAB = t; render(); }
+function steps(){
+  if (TAB === "v2box") return `<ol>
+    <li>اپ <b>Happ</b> رو از اپ‌استور نصب کن.</li>
+    <li>دکمه‌ی رنگی «کپی» بالا رو بزن.</li>
+    <li>توی Happ دکمه‌ی <b>+</b> بالای صفحه رو بزن و <code>Paste from clipboard</code> رو انتخاب کن.</li>
+    <li>اگه اجازه‌ی <b>Allow Paste</b> خواست، تأیید کن.</li>
+    <li>کانفیگ اضافه‌شده رو انتخاب کن و دکمه‌ی <b>اتصال</b> پایین صفحه رو بزن؛ بار اول اجازه‌ی VPN رو <b>Allow</b> کن.</li></ol>`;
+  return `<ol>
+    <li>اپ <b>V2Box Pro</b> رو از اپ‌استور نصب کن.</li>
+    <li>دکمه‌ی رنگی «کپی» بالا رو بزن.</li>
+    <li>توی V2Box Pro برو بخش <b>Configs</b>، دکمه‌ی <b>+</b> رو بزن و <code>Import from clipboard</code> رو انتخاب کن.</li>
+    <li>کانفیگ رو انتخاب کن و کلید اتصال بالای صفحه رو روشن کن؛ بار اول اجازه‌ی VPN رو <b>Allow</b> کن.</li></ol>`;
+}
+function render(){
+  if (D.error && !D.sub && !(D.links || []).length) {
+    $("root").innerHTML = (D.announce ? `<div class="ann">${esc(D.announce)}</div>` : "") +
+      `<div class="card err">⚠️ ${esc(D.error)}<br><br><button class="btn store" onclick="load()">🔄 دوباره امتحان کن</button></div>` + footer();
+    return;
+  }
+  const used = D.used || 0, lim = D.limit || 1, left = Math.max(0, lim - used), pct = Math.max(0, Math.min(100, left / lim * 100));
+  const limited = D.status === "limited" || left <= 0;
+  $("root").innerHTML =
+    (D.announce ? `<div class="ann">${esc(D.announce)}</div>` : "") +
+    `<div class="card">
+       <div class="row"><span class="hint">📦 حجم باقی‌مونده</span><span class="hint">📍 ${esc(D.location || "")}</span></div>
+       <div class="big">${mb(left)} <span class="hint" style="font-size:14px;font-weight:400">از ${gb(lim)}</span></div>
+       <div class="bar"><i style="width:${pct}%"></i></div>
+       <div class="hint">${limited ? "⛔ حجم این کانفیگ تموم شده؛ بعد از پایان اعتبارش کانفیگ جدید بگیر" : (D.expire ? "⏳ اعتبار: " + left_t(D.expire) + " دیگه (حجم شارژ نمی‌شه)" : "")}</div>
+     </div>
+     <div class="card">
+       ${D.sub ? `<div class="row"><b>🔗 لینک اتصال اختصاصی تو</b></div>
+       <div class="link" id="lnk">${esc(D.sub)}</div>
+       <button class="btn main" id="copybtn" onclick="copyLink()">📋 کپی لینک اتصال</button>
+       ${(D.links || []).length ? `<button class="btn store" style="margin-top:8px;font-size:13px" onclick="copyLinks()">📋 کپی کانفیگ تکی (اگه لینک بالا وارد نشد)</button>` : ""}`
+       : `<div class="row"><b>🔗 کانفیگ اختصاصی تو</b></div>
+       <div class="hint" style="margin-top:6px">کانفیگت آماده‌ست؛ با دکمه‌ی زیر کپیش کن و توی اپ وارد کن.</div>
+       <button class="btn main" id="copybtn" onclick="copyLinks(true)">📋 کپی کانفیگ</button>`}
+       <div class="two">
+         <button class="btn store" onclick="openLink(STORE.v2box)">⬇️ نصب Happ</button>
+         <button class="btn store" onclick="openLink(STORE.streisand)">⬇️ نصب V2Box Pro</button>
+       </div>
+     </div>
+     <div class="card">
+       <b>📲 آموزش وصل شدن</b>
+       <div class="tabs" style="margin-top:10px"><button class="${TAB === "v2box" ? "on" : ""}" onclick="setTab('v2box')">Happ</button><button class="${TAB === "streisand" ? "on" : ""}" onclick="setTab('streisand')">V2Box Pro</button></div>
+       ${steps()}
+       <div class="hint" style="margin-top:8px">💡 اگه یه روز وصل نشد، توی اپ گزینه‌ی <b>Update</b> رو بزن یا دوباره همین صفحه رو باز کن و کپی کن.</div>
+     </div>` + footer();
+}
+function footer(){
+  return `<div class="two"><button class="btn tg" onclick="openLink(D.channel)">✈️ کانال ما</button>
+          <button class="btn vip" onclick="openLink(D.vip)">⭐ اشتراک ویژه</button></div>
+          <button class="btn ben" onclick="showBen(true)">💎 مزایای اشتراک ویژه</button>`;
+}
+async function load(){
+  $("root").innerHTML = '<div class="skel"></div><div class="skel"></div>';
+  if (DEMO) {
+    await new Promise(r => setTimeout(r, 300));
+    D = {sub: "https://panel.example.com/sub/DEMO", links: ["vless://demo@us.example.com:443#US"], used: 1.3 * 1073741824, limit: 5 * 1073741824, status: "active",
+         location: "🇺🇸 آمریکا", announce: "🎉 به نوفیلتر خوش اومدی! برای سرعت بیشتر اشتراک ویژه بگیر.", channel: "https://t.me/NUFiLTER", vip: "https://t.me/ruyaii",
+         benefits: ["🚀 سرعت بسیار بالاتر", "🌍 لوکیشن‌های بیشتر", "♾ بدون محدودیت حجم روزانه", "🔒 اتصال پایدارتر حتی در ساعات شلوغ", "💬 پشتیبانی اختصاصی"]};
+    render(); return;
+  }
+  try {
+    const r = await fetch("api/free", {method: "POST", headers: {"X-Init-Data": TG.initData, "Content-Type": "application/json"}, body: "{}"});
+    D = await r.json();
+    if (!r.ok && !D.error) D.error = "خطای سرور (" + r.status + ")";
+  } catch(e) { D = {error: "ارتباط با سرور برقرار نشد"}; }
+  render();
+}
+if (!DEMO || /demo/.test(location.search) || location.protocol === "file:") load();
+else $("root").innerHTML = '<div class="card err">این صفحه رو از داخل ربات تلگرام باز کن 🙏</div>';
+</script>
+</body>
+</html>
