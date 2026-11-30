@@ -424,7 +424,7 @@ def admin_kb():
         [("📣 پیام همگانی", "a:bc:copy"), ("↪️ فوروارد همگانی", "a:bc:fwd")],
         [("📰 تغییرات (مینی‌اپ news)", "a:cl"), ("👥 ربات گروه کامنت‌ها", "a:grp")],
         [("🖼 عکس شروع برنامه", "a:pimg"), ("🏞 پس‌زمینه‌های برنامه", "a:bg")],
-        [("📡 اسکنر IP تمیز", "a:scan")],
+        [("📡 اسکنر IP تمیز", "a:scan"), ("⭐ اشتراک پولی", "a:vip")],
         [("📤 فرستادن اپ توی کانال", "a:post"), ("🧹 پاک‌سازی دستگاه‌های قدیمی", "a:clean")],
         [("🔄 به‌روزرسانی", "adm"), ("🏠 منو", "home")],
     ])
@@ -514,6 +514,21 @@ async def admin_cb(chat_id, uid, msg_id, act):
                 log.info("popimg preview: %s", e)
         await bot.send(chat_id, t, kb(rows))
         return
+    elif act == "vip" or act.startswith("vip:"):
+        if act in ("vip:url", "vip:text"):
+            pending[uid] = "__vipurl" if act == "vip:url" else "__viptext"
+            await bot.send(chat_id, "🔗 لینک دکمه‌ی «خرید کانفیگ اختصاصی» رو بفرست (مثلاً <code>https://t.me/nufilter_vip_bot</code>).\n\nبرای لغو /cancel"
+                           if act == "vip:url" else
+                           "⭐ متن مزایا رو بفرست؛ <b>هر خط یه مزیت</b>، اول هر خط یه ایموجی بذار. مثلاً:\n\n"
+                           "🚀 سرعت بالاتر روی سرورهای اختصاصی\n📦 حجم بیشتر، بدون محدودیت روزانه\n🛟 پشتیبانی اختصاصی\n\n"
+                           "برای برگشت به متن پیش‌فرض بفرست: <code>پیش‌فرض</code>\nبرای لغو /cancel")
+            return
+        url = db.get_setting("vip_url", "") or "https://t.me/nufilter_vip_bot"
+        txt = db.get_setting("vip_text", "")
+        await bot.send(chat_id, "⭐ <b>اشتراک پولی</b> (بخش «اشتراک من» توی برنامه)\n\n🔗 لینک دکمه‌ی خرید: " + esc(url) +
+                       "\n\n📋 مزایا:\n" + (esc(txt) if txt else "<i>متن پیش‌فرض برنامه</i>"),
+                       kb([[("🔗 تغییر لینک", "a:vip:url"), ("📋 تغییر مزایا", "a:vip:text")], [("⬅️ برگشت", "adm")]]))
+        return
     elif act == "scan" or act.startswith("scan:"):
         import scanner
         asks = {"scan:cf": ("__scancf", "☁️ لینک کانفیگ <b>کلودفلر</b> رو بفرست (vless / vmess / trojan).\n"
@@ -528,6 +543,32 @@ async def admin_cb(chat_id, uid, msg_id, act):
             return
         if act == "scan:cfdel":
             db.set_setting("scan_cf", "")
+        if act in ("scan:cftok", "scan:cfname"):
+            import cfdns
+            pending[uid] = "__cftok" if act == "scan:cftok" else "__cfname"
+            await bot.send(chat_id, (
+                "🔑 <b>توکن API کلودفلر</b> رو بفرست.\n\nساختنش: dash.cloudflare.com ← My Profile ← API Tokens ← Create Token ← قالب "
+                "<b>Edit zone DNS</b> ← توی Zone Resources دامنه‌ی <b>خودت</b> رو انتخاب کن ← Create.\n\n"
+                "🔒 پیامت بعد از خوندن پاک می‌شه. برای لغو /cancel") if act == "scan:cftok" else (
+                "🌐 اسم دامنه‌ای که IPها پشتش قرار بگیرن رو بفرست (الان: <code>" + esc(cfdns.name()) + "</code>).\n\nبرای لغو /cancel"))
+            return
+        if act == "scan:cfon":
+            db.set_setting("cf_dns_on", "0" if db.get_setting("cf_dns_on", "1") != "0" else "1")
+        if act == "scan:dns":
+            import cfdns
+            ok, res = await cfdns.check()
+            if not ok:
+                t = "🌐 <b>DNS خودکار</b>\n\n❌ " + esc(str(res))
+            else:
+                t = "🌐 <b>" + esc(cfdns.name()) + "</b> الان پشت این IPهاست:\n\n"
+                for r in res:
+                    c = r.get("comment") or ""
+                    who = ("📶 " + esc(c.split(" ", 1)[1] if " " in c else c) + " (" + c.split(" ")[0].replace(cfdns.TAG, "AS") + ")") if c.startswith(cfdns.TAG) else "✋ دستی (ربات بهش دست نمی‌زنه)"
+                    t += "<code>" + r.get("content", "") + "</code> — " + who + ("" if not r.get("proxied") else " ⚠️ پروکسی روشنه") + "\n"
+                if not res:
+                    t += "فعلاً هیچ رکوردی نیست؛ با اولین نتیجه‌ی اسکن ساخته می‌شه."
+            await bot.send(chat_id, t, kb([[("🔄 به‌روزرسانی", "a:scan:dns")], [("⬅️ اسکنر", "a:scan")]]))
+            return
         if act == "scan:ntf":
             db.set_setting("scan_notify", "0" if db.get_setting("scan_notify", "1") != "0" else "1")
         if act == "scan:rep":
@@ -553,12 +594,16 @@ async def admin_cb(chat_id, uid, msg_id, act):
              "⚡ کانفیگ فستلی: از کانفیگ‌های خود برنامه (اونایی که آدرسشون <code>" + esc(scanner.domain()) + "</code> هست)\n"
              "🌐 دامنه‌ی IP تمیز: <code>" + esc(scanner.domain()) + "</code>\n"
              "🔢 تعداد IP برای جایگزینی: " + str(scanner.count()) + "\n"
-             "🔔 ارسال IPهای تمیز پیدا‌شده برای شما: " + ("خاموش" if db.get_setting("scan_notify", "1") == "0" else "روشن"))
+             "🔔 ارسال IPهای تمیز پیدا‌شده برای شما: " + ("خاموش" if db.get_setting("scan_notify", "1") == "0" else "روشن") + "\n\n"
+             "🌐 <b>DNS خودکار</b> (بهترین IP فستلی هر اپراتور پشت <code>" + esc(__import__("cfdns").name()) + "</code>، بدون پروکسی): " +
+             ("❌ توکن کلودفلر تنظیم نشده" if not __import__("cfdns").token() else "⏸ خاموش" if db.get_setting("cf_dns_on", "1") == "0" else "✅ روشن"))
         rows = [[("☁️ تنظیم کانفیگ کلودفلر", "a:scan:cf")]]
         if cf:
             rows.append([("🗑 حذف کانفیگ کلودفلر", "a:scan:cfdel")])
         rows += [[("🌐 تغییر دامنه", "a:scan:dom"), ("🔢 تعداد IP", "a:scan:n")],
                  [("📊 IPهای تمیز کاربرها", "a:scan:rep")],
+                 [("🔑 توکن کلودفلر", "a:scan:cftok"), ("🌐 دامنه‌ی DNS", "a:scan:cfname")],
+                 [("🔍 وضعیت DNS", "a:scan:dns"), ("⏸ خاموش کردن DNS" if db.get_setting("cf_dns_on", "1") != "0" else "▶️ روشن کردن DNS", "a:scan:cfon")],
                  [("🔕 خاموش کردن گزارش‌ها" if db.get_setting("scan_notify", "1") != "0" else "🔔 روشن کردن گزارش‌ها", "a:scan:ntf")],
                  [("⬅️ برگشت", "adm")]]
         await bot.send(chat_id, t, kb(rows))
@@ -827,6 +872,55 @@ async def on_message(m):
         return
     if text.startswith("/"):
         TICKET.pop(uid, None)
+    if uid in pending and is_admin(uid) and pending[uid] in ("__vipurl", "__viptext"):
+        kind = pending[uid]
+        if text.startswith("/cancel"):
+            pending.pop(uid, None)
+            await bot.send(chat_id, "لغو شد.", kb([[("⬅️ اشتراک پولی", "a:vip")]]))
+            return
+        t = text.strip()
+        if kind == "__vipurl":
+            if t.startswith("@"):
+                t = "https://t.me/" + t[1:]
+            if not re.match(r"^(https?|tg)://\S+$", t):
+                await bot.send(chat_id, "❌ لینک باید با https:// یا @ شروع بشه (یا /cancel).")
+                return
+            db.set_setting("vip_url", t)
+        else:
+            db.set_setting("vip_text", "" if t in ("پیش‌فرض", "پیشفرض", "default") else t[:1500])
+        pending.pop(uid, None)
+        await bot.send(chat_id, "✅ ذخیره شد؛ دفعه‌ی بعد که کاربرها برنامه رو باز کنن اعمال می‌شه.", kb([[("⬅️ اشتراک پولی", "a:vip")]]))
+        return
+    if uid in pending and is_admin(uid) and pending[uid] in ("__cftok", "__cfname"):
+        import cfdns, scanner
+        kind = pending[uid]
+        if text.startswith("/cancel"):
+            pending.pop(uid, None)
+            await bot.send(chat_id, "لغو شد.", kb([[("⬅️ اسکنر", "a:scan")]]))
+            return
+        if kind == "__cftok":
+            try:  # the token is a secret: don't leave it in the chat
+                await bot.call("deleteMessage", chat_id=chat_id, message_id=m["message_id"])
+            except TgError:
+                pass
+            old = db.get_setting("cf_token", "")
+            db.set_setting("cf_token", text.strip())
+            ok, res = await cfdns.check()
+            if not ok:
+                db.set_setting("cf_token", old)
+                await bot.send(chat_id, "❌ با این توکن نشد: " + esc(str(res)[:300]) + "\n\nیه توکن دیگه بفرست یا /cancel")
+                return
+            pending.pop(uid, None)
+            await bot.send(chat_id, "✅ توکن ذخیره شد و به دامنه دسترسی داره (" + str(len(res)) + " رکورد فعلی).", kb([[("🔍 وضعیت DNS", "a:scan:dns")], [("⬅️ اسکنر", "a:scan")]]))
+            return
+        d = text.strip().lower().rstrip(".")
+        if not scanner.DOMAIN_RE.match(d):
+            await bot.send(chat_id, "❌ این دامنه درست نیست؛ مثلاً <code>ipfast.example.com</code> (یا /cancel).")
+            return
+        db.set_setting("cf_dns_name", d)
+        pending.pop(uid, None)
+        await bot.send(chat_id, "✅ از این به بعد IPها پشت <code>" + esc(d) + "</code> قرار می‌گیرن.", kb([[("⬅️ اسکنر", "a:scan")]]))
+        return
     if uid in pending and is_admin(uid) and pending[uid] in ("__scancf", "__scandom", "__scann"):
         import scanner
         kind = pending[uid]
@@ -1437,19 +1531,56 @@ def join_summary():
     return f"📢 عضویت اجباری: روشن، {len(chs)} کانال" + (f" — ⚠️ ربات توی {len(bad)} کانال ادمین نیست" if bad else " ✅")
 
 
-async def missing_channels(uid):
-    """Forced channels the user hasn't joined. A channel the bot can't check (not admin) is skipped."""
+async def _channel_link(ch):
+    """A working join link: a private channel added by its numeric id without a link gets one made by the bot."""
+    u = ch.get("url") or ""
+    if u.startswith("http") and not re.match(r"^https?://t\.me/-?\d+/?$", u):
+        return u
+    if not str(ch["id"]).startswith("-100"):
+        return "https://t.me/" + str(ch["id"]).lstrip("@")
+    try:
+        r = await bot.call("createChatInviteLink", chat_id=ch["id"], name="NF VPN")
+        u = r.get("invite_link") or ""
+    except TgError as e:
+        log.warning("invite link for %s: %s", ch["id"], e)
+        return ""
+    if u:  # remember it so the button keeps working
+        chs = join_channels()
+        for c in chs:
+            if c["id"] == ch["id"]:
+                c["url"] = u
+        set_join_channels(chs)
+        ch["url"] = u
+    return u
+
+
+async def _member_status(ch, uid):
+    """'member' / 'left' / … for the user in this channel, or None if the bot can't check (not admin there)."""
+    try:
+        m = await bot.call("getChatMember", chat_id=ch["id"], user_id=uid)
+    except TgError as e:
+        log.warning("getChatMember %s: %s", ch["id"], e)
+        JOIN_RIGHTS[ch["id"]] = (False, str(e))
+        return None
+    st = m.get("status") or ""
+    return "member" if st in ("creator", "administrator", "member") or (st == "restricted" and m.get("is_member")) else st
+
+
+async def missing_channels(uid, retry=False):
+    """Forced channels the user hasn't joined. A channel the bot can't check (not admin) is skipped.
+    retry: the user just said "I've joined" — Telegram can take a moment to report a new member, so look again."""
     out = []
     for ch in join_channels():
-        try:
-            m = await bot.call("getChatMember", chat_id=ch["id"], user_id=uid)
-        except TgError as e:
-            log.warning("getChatMember %s: %s", ch["id"], e)
-            JOIN_RIGHTS[ch["id"]] = (False, str(e))
+        st = await _member_status(ch, uid)
+        if st not in (None, "member") and retry:
+            await asyncio.sleep(2.5)
+            st = await _member_status(ch, uid)
+        if st in (None, "member"):
             continue
-        st = m.get("status")
-        if not (st in ("creator", "administrator", "member") or (st == "restricted" and m.get("is_member"))):
-            out.append(ch)
+        log.info("join check: user %s is '%s' in %s", uid, st, ch["id"])
+        ch = dict(ch)
+        ch["url"] = await _channel_link(ch)
+        out.append(ch)
     return out
 
 
@@ -1458,7 +1589,7 @@ async def is_member(uid):
 
 
 def join_kb(missing, done_cb):
-    rows = [[("✈️ عضویت در " + (c.get("title") or c["id"]), c.get("url") or ("https://t.me/" + c["id"].lstrip("@")))] for c in missing]
+    rows = [[("✈️ عضویت در " + (c.get("title") or c["id"]), c["url"])] for c in missing if (c.get("url") or "").startswith("http")]
     return kb(rows + [[("✅ عضو شدم", done_cb)]])
 
 
@@ -1516,7 +1647,7 @@ async def join_admin(chat_id):
 async def web_confirm(chat_id, uid, code, msg_id=None):
     import webfree
     back = [("🌐 برگشت به صفحه‌ی کانفیگ", C.public_base() + "/")] if C.public_base() else []
-    miss = await missing_channels(uid) if force_join() else []
+    miss = await missing_channels(uid, retry=bool(msg_id)) if force_join() else []
     if miss:
         text = ("📢 <b>برای گرفتن کانفیگ رایگان، اول عضو " + ("کانال‌های" if len(miss) > 1 else "کانال") + " ما شو</b>\n\n"
                 "۱. روی دکمه‌ی عضویت بزن و Join کن.\n۲. برگرد و «✅ عضو شدم» رو بزن.")
@@ -1541,7 +1672,7 @@ async def on_callback(c):
     db.touch_user(uid)
     db.seen("bot", uid)
     if data == "jchk":
-        if await is_member(uid):
+        if not await missing_channels(uid, retry=True):
             await bot.answer(c["id"], "✅ عضویتت تأیید شد")
             await send_home(chat_id, uid)
         else:
@@ -1618,7 +1749,17 @@ async def polling():
 
 async def on_cleanips(kind, asn, isp, note, rows):
     """A user's scan found clean IPs: tell the admins, grouped by provider and operator."""
-    import scanner
+    import scanner, cfdns
+    dns = ""
+    if kind == "fastly" and rows:  # the operator's record on the DNS name now points at its newest best IP
+        try:
+            st, old = await cfdns.update(asn, isp, rows[0][0])
+            if st == "added":
+                dns = "\n\n🌐 <code>" + esc(cfdns.name()) + "</code> ← <code>" + rows[0][0] + "</code>" + \
+                      (" (به‌جای <code>" + esc(", ".join(old)) + "</code>)" if old else " (اولین IP این اپراتور)")
+        except Exception as e:
+            log.warning("cf dns: %s", e)
+            dns = "\n\n⚠️ آپدیت DNS نشد: " + esc(str(e)[:200])
     if db.get_setting("scan_notify", "1") == "0":
         return
     lines = []
@@ -1628,7 +1769,7 @@ async def on_cleanips(kind, asn, isp, note, rows):
                                                      "  👥%d" % n if n > 1 else ""))
     t = ("📡 <b>IP تمیز جدید</b>\n" + scanner.KIND_FA.get(kind, kind) + " · 📶 <b>" + esc(isp) + "</b>" + (" (AS%d)" % asn if asn else "") +
          ("\n✍️ «" + esc(note) + "»" if note else "") + "\n\n" + "\n".join(lines) +
-         "\n\n👥 = چند نفر این IP رو تمیز پیدا کردن (۳ روز اخیر)")
+         dns + "\n\n👥 = چند نفر این IP رو تمیز پیدا کردن (۳ روز اخیر)")
     for a in C.ADMIN_IDS:
         try:
             await bot.send(a, t, kb([[("📊 همه‌ی IPهای تمیز", "a:scan:rep")]]))

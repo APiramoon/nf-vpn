@@ -841,6 +841,23 @@ public class MainActivity extends Activity {
         }
 
         /** Apps that go around the VPN (split tunnelling), comma separated package names. */
+        /** The current server list (name + config), used by "Switch" in the notification. */
+        @JavascriptInterface
+        public void setServers(String json) {
+            getSharedPreferences("app", Context.MODE_PRIVATE).edit().putString("servers", json == null ? "[]" : json).apply();
+        }
+
+        /** Name of the server the VPN is on (it can change from the notification / tile without the app). */
+        @JavascriptInterface
+        public String curServer() {
+            return VpnSvc.curName == null ? "" : VpnSvc.curName;
+        }
+
+        @JavascriptInterface
+        public String makeShortcut(String pkg, String label) {
+            return MainActivity.this.makeShortcut(pkg, label);
+        }
+
         @JavascriptInterface
         public void setLang(String l) {
             getSharedPreferences("app", Context.MODE_PRIVATE).edit().putString("lang", l == null ? "fa" : l).apply();
@@ -985,6 +1002,46 @@ public class MainActivity extends Activity {
                     js("window.__apps && window.__apps(" + JSONObject.quote(out.toString()) + ")");
                 }
             }).start();
+        }
+    }
+
+    /** Home-screen shortcut "<app> + VPN": the app's own icon with a small green power badge. Android 8+ only. */
+    String makeShortcut(String pkg, String label) {
+        if (Build.VERSION.SDK_INT < 26) return "old";
+        try {
+            android.content.pm.PackageManager pm = getPackageManager();
+            if (pm.getLaunchIntentForPackage(pkg) == null) return "missing";
+            android.content.pm.ShortcutManager sm = getSystemService(android.content.pm.ShortcutManager.class);
+            if (sm == null || !sm.isRequestPinShortcutSupported()) return "unsupported";
+            int S = 192;
+            android.graphics.Bitmap bm = android.graphics.Bitmap.createBitmap(S, S, android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas cv = new android.graphics.Canvas(bm);
+            android.graphics.drawable.Drawable d = pm.getApplicationIcon(pkg);
+            d.setBounds(8, 8, S - 8, S - 8);
+            d.draw(cv);
+            android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            float r = S * 0.2f, cx = S - r - 2, cy = S - r - 2;
+            p.setColor(0xFF0B1022);
+            cv.drawCircle(cx, cy, r + 5, p);
+            p.setColor(0xFF2FD3A0);
+            cv.drawCircle(cx, cy, r, p);
+            p.setColor(0xFFFFFFFF);  // power symbol
+            p.setStyle(android.graphics.Paint.Style.STROKE);
+            p.setStrokeWidth(r * 0.22f);
+            p.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+            float a = r * 0.55f;
+            cv.drawArc(new android.graphics.RectF(cx - a, cy - a, cx + a, cy + a), -50, 280, false, p);
+            cv.drawLine(cx, cy - a * 1.15f, cx, cy - a * 0.15f, p);
+            Intent go = new Intent(this, AutoLaunch.class).setAction(Intent.ACTION_VIEW).putExtra("pkg", pkg)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            String name = (label == null || label.length() == 0 ? pkg : label);
+            android.content.pm.ShortcutInfo si = new android.content.pm.ShortcutInfo.Builder(this, "auto_" + pkg)
+                    .setShortLabel(name.length() > 10 ? name.substring(0, 10) + "⚡" : name + " ⚡").setLongLabel(name + " + VPN")
+                    .setIcon(android.graphics.drawable.Icon.createWithBitmap(bm)).setIntent(go).build();
+            return sm.requestPinShortcut(si, null) ? "ok" : "denied";
+        } catch (Throwable e) {
+            VpnSvc.log("shortcut " + pkg + ": " + e);
+            return "error";
         }
     }
 

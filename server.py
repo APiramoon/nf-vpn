@@ -90,6 +90,7 @@ def app_info(device=""):
             "popimg": __import__("popimg").url(),
             "bgs": __import__("bgs").items(),
             "scan": __import__("scanner").app_info(),
+            "vip": {"url": db.get_setting("vip_url", "") or "https://t.me/nufilter_vip_bot", "benefits": db.get_setting("vip_text", "") or ""},
             "donate": {k: db.get_setting("free_don_" + k, "") or "" for k in DONATE_KEYS}}
 
 

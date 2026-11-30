@@ -40,7 +40,13 @@ MANIFEST = """<?xml version="1.0" encoding="utf-8"?>
             </intent-filter>
         </activity>
         <service android:name=".NotifyJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false"/>
-        <service android:name=".VpnSvc" android:exported="false" android:permission="android.permission.BIND_VPN_SERVICE"
+        <activity android:name=".AutoLaunch" android:exported="true" android:excludeFromRecents="true" android:noHistory="true"
+            android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <service android:name=".QsTile" android:exported="true" android:label="@string/app_name" android:icon="@drawable/ic_notify"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+        </service>
+        <service android:name=".VpnSvc" android:exported="false" android:stopWithTask="false" android:permission="android.permission.BIND_VPN_SERVICE"
             android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="vpn"/>
             <intent-filter><action android:name="android.net.VpnService"/></intent-filter>

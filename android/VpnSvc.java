@@ -17,6 +17,8 @@ import libv2ray.Libv2ray;
 public class VpnSvc extends VpnService implements CoreCallbackHandler {
     static final String ACTION_CONNECT = "connect";
     static final String ACTION_STOP = "stop";
+    static final String ACTION_SWITCH = "switch";
+    static volatile android.content.Context appCtx;
     static volatile String state = "disconnected";
     private static final String CHANNEL = "vpn";
     private ParcelFileDescriptor tun;
@@ -42,6 +44,7 @@ public class VpnSvc extends VpnService implements CoreCallbackHandler {
     }
 
     private static void setState(String s) {
+        tileRefresh();
         if (s.startsWith("connected") && !state.startsWith("connected")) {
             long[] t = traffic();
             rx0 = t[0];
@@ -52,12 +55,51 @@ public class VpnSvc extends VpnService implements CoreCallbackHandler {
         MainActivity.emit(s);
     }
 
+    /** Keeps the quick-settings tile in step with the VPN state. */
+    static void tileRefresh() {
+        android.content.Context c = appCtx;
+        if (c == null || Build.VERSION.SDK_INT < 24) return;
+        try {
+            android.service.quicksettings.TileService.requestListeningState(c, new android.content.ComponentName(c, QsTile.class));
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private android.content.SharedPreferences prefs() {
+        return getSharedPreferences("app", MODE_PRIVATE);
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        appCtx = getApplicationContext();
         String action = intent != null ? intent.getAction() : null;
+        // Restarted by Android after the app was killed (sticky), or by "Always-on VPN": reconnect if the user had it on.
+        if (intent == null || "android.net.VpnService".equals(action)) {
+            android.content.SharedPreferences p = prefs();
+            if (p.getBoolean("want_on", false) && p.getString("last_cfg", "").length() > 0 && core == null) {
+                log("restarted by the system: reconnecting");
+                intent = new Intent(this, VpnSvc.class).setAction(ACTION_CONNECT)
+                        .putExtra("config", p.getString("last_cfg", "")).putExtra("name", p.getString("last_name", ""));
+                action = ACTION_CONNECT;
+            } else if (core == null) {
+                stopSelf();
+                return START_NOT_STICKY;
+            }
+        }
+        if (ACTION_SWITCH.equals(action)) {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    switchBest();
+                }
+            }).start();
+            return START_STICKY;
+        }
         if (ACTION_CONNECT.equals(action)) {
             final String config = intent.getStringExtra("config");
             final String name = intent.getStringExtra("name");
+            prefs().edit().putString("last_cfg", config == null ? "" : config).putString("last_name", name == null ? "" : name)
+                    .putBoolean("want_on", true).apply();
             try {
                 startForeground(1, notification(name == null ? "" : name));
             } catch (Throwable t) {
@@ -71,6 +113,7 @@ public class VpnSvc extends VpnService implements CoreCallbackHandler {
                 }
             }).start();
         } else if (ACTION_STOP.equals(action)) {
+            prefs().edit().putBoolean("want_on", false).apply();  // the user turned it off: don't bring it back
             new Thread(new Runnable() {
                 @Override
                 public void run() {
@@ -78,7 +121,76 @@ public class VpnSvc extends VpnService implements CoreCallbackHandler {
                 }
             }).start();
         }
-        return START_NOT_STICKY;
+        return START_STICKY;  // if Android kills us (app swiped away on some phones), restart and reconnect
+    }
+
+    /** "Switch" in the notification: test every server of the current list and move to the fastest one. */
+    private void switchBest() {
+        try {
+            org.json.JSONArray a = new org.json.JSONArray(prefs().getString("servers", "[]"));
+            if (a.length() == 0) {
+                log("switch: no server list yet");
+                return;
+            }
+            NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            nm.notify(1, notification("🔎 " + switchLabel(true), "", ""));
+            go.Seq.setContext(getApplicationContext());
+            Libv2ray.initCoreEnv(getFilesDir().getAbsolutePath(), "");
+            final int n = Math.min(a.length(), 40);
+            final long[] ms = new long[n];
+            final String[] cfg = new String[n], names = new String[n];
+            java.util.concurrent.ExecutorService ex = java.util.concurrent.Executors.newFixedThreadPool(8);
+            for (int i = 0; i < n; i++) {
+                org.json.JSONObject o = a.getJSONObject(i);
+                cfg[i] = o.optString("c");
+                names[i] = o.optString("n");
+                ms[i] = -1;
+                final int k = i;
+                ex.execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            org.json.JSONObject j = new org.json.JSONObject(cfg[k]);  // the config without the tunnel
+                            j.put("inbounds", new org.json.JSONArray());
+                            j.remove("routing");
+                            long r = Libv2ray.measureOutboundDelay(j.toString(), "https://www.gstatic.com/generate_204");
+                            ms[k] = r > 0 ? r : -1;
+                        } catch (Throwable e) {
+                            ms[k] = -1;
+                        }
+                    }
+                });
+            }
+            ex.shutdown();
+            ex.awaitTermination(30, java.util.concurrent.TimeUnit.SECONDS);
+            ex.shutdownNow();
+            int best = -1;
+            for (int i = 0; i < n; i++) if (ms[i] > 0 && (best < 0 || ms[i] < ms[best])) best = i;
+            if (best < 0) {
+                log("switch: no server answered");
+                nm.notify(1, notification("🟢 " + curName, switchLabel(false), ""));
+                return;
+            }
+            log("switch: best " + names[best] + " " + ms[best] + " ms");
+            if (names[best].equals(curName) && core != null) {
+                nm.notify(1, notification("🟢 " + curName, "✓ " + ms[best] + " ms", ""));
+                return;
+            }
+            curName = names[best];
+            prefs().edit().putString("last_cfg", cfg[best]).putString("last_name", curName).putBoolean("want_on", true).apply();
+            final String c = cfg[best];
+            final int my = ++session;
+            nm.notify(1, notification("🟢 " + curName, "", ""));
+            connect(c, my);
+        } catch (Throwable e) {
+            log("switch failed: " + e);
+        }
+    }
+
+    private String switchLabel(boolean busy) {
+        String l = prefs().getString("lang", "fa");
+        if (busy) return "en".equals(l) ? "Finding the best server…" : "ar".equals(l) ? "جارٍ البحث عن أفضل خادم…" : "در حال پیدا کردن بهترین سرور…";
+        return "en".equals(l) ? "No server answered" : "ar".equals(l) ? "لم يستجب أي خادم" : "هیچ سروری جواب نداد";
     }
 
     private synchronized void connect(String config, int my) {
@@ -183,6 +295,7 @@ public class VpnSvc extends VpnService implements CoreCallbackHandler {
 
     @Override
     public void onRevoke() {
+        prefs().edit().putBoolean("want_on", false).apply();  // another VPN took over, or the user revoked it
         stopAll();
     }
 
@@ -193,7 +306,7 @@ public class VpnSvc extends VpnService implements CoreCallbackHandler {
         super.onDestroy();
     }
 
-    private volatile String curName = "";
+    static volatile String curName = "";
 
     private static String speed(long b) {
         if (b < 1024) return b + " B/s";
@@ -292,6 +405,13 @@ public class VpnSvc extends VpnService implements CoreCallbackHandler {
         Intent stop = new Intent(this, VpnSvc.class);
         stop.setAction(ACTION_STOP);
         PendingIntent sp = PendingIntent.getService(this, 1, stop, Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
+        if (state.startsWith("connected") || state.equals("noping")) {  // "Switch": move to the fastest server
+            Intent sw = new Intent(this, VpnSvc.class);
+            sw.setAction(ACTION_SWITCH);
+            PendingIntent swp = PendingIntent.getService(this, 2, sw, Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
+            String l = prefs().getString("lang", "fa");
+            nb.addAction(android.R.drawable.ic_menu_rotate, "en".equals(l) ? "⚡ Switch" : "ar".equals(l) ? "⚡ تبديل" : "⚡ سوییچ", swp);
+        }
         nb.addAction(android.R.drawable.ic_menu_close_clear_cancel, "⏹ " + stopLabel(), sp);
         return nb.build();
     }
