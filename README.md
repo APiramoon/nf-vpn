@@ -4,6 +4,15 @@
 
 A free, open-source VPN: an Android app built on the Xray core, a web app for iPhone/PC, and a Telegram bot that runs it all on top of a [Marzban](https://github.com/Gozargah/Marzban) panel.
 
+## دانلود · Download
+📲 **[دانلود NF VPN نسخه‌ی 1.24 (اندروید ۵ به بالا)](https://github.com/nufilter/nf-vpn/raw/main/releases/NF-VPN-1.24.apk)**
+
+برای اطمینان از اصل بودن فایل، هش SHA-256 رو مقایسه کن:
+```
+1418413858a3941b76b5f2840ab7363294e820cd819ba69fe3c29e48e88781fa
+```
+آخرین نسخه همیشه از ربات [@freeappnfvpnbot](https://t.me/freeappnfvpnbot) هم در دسترسه.
+
 ## امکانات · Features
 - **اپ اندروید** (اندروید ۵ به بالا): اتصال با یک دکمه، سرعت لحظه‌ای در نوار اعلان و قطع اتصال از همون‌جا، انتخاب سرور، تست پینگ واقعی
 - **اشتراک من**: لینک ساب هر پنلی رو وارد کن (base64، متنی یا JSON)؛ کانفیگ‌های اطلاعاتی (حجم/زمان) خودکار حذف می‌شن
