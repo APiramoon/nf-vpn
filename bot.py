@@ -424,6 +424,7 @@ def admin_kb():
         [("📣 پیام همگانی", "a:bc:copy"), ("↪️ فوروارد همگانی", "a:bc:fwd")],
         [("📰 تغییرات (مینی‌اپ news)", "a:cl"), ("👥 ربات گروه کامنت‌ها", "a:grp")],
         [("🖼 عکس شروع برنامه", "a:pimg"), ("🏞 پس‌زمینه‌های برنامه", "a:bg")],
+        [("📡 اسکنر IP تمیز", "a:scan")],
         [("📤 فرستادن اپ توی کانال", "a:post"), ("🧹 پاک‌سازی دستگاه‌های قدیمی", "a:clean")],
         [("🔄 به‌روزرسانی", "adm"), ("🏠 منو", "home")],
     ])
@@ -511,6 +512,55 @@ async def admin_cb(chat_id, uid, msg_id, act):
                 return
             except Exception as e:
                 log.info("popimg preview: %s", e)
+        await bot.send(chat_id, t, kb(rows))
+        return
+    elif act == "scan" or act.startswith("scan:"):
+        import scanner
+        asks = {"scan:cf": ("__scancf", "☁️ لینک کانفیگ <b>کلودفلر</b> رو بفرست (vless / vmess / trojan).\n"
+                                         "اسکنر کلودفلر با این کانفیگ IPها رو واقعاً تست می‌کنه. کاربرها فقط «کانفیگ NF VPN» می‌بینن، خود کانفیگ نشون داده نمی‌شه.\n\nبرای لغو /cancel"),
+                "scan:dom": ("__scandom", "🌐 دامنه‌ای که توی کانفیگ‌هات جای IP تمیز نشسته رو بفرست (الان: <code>" + esc(scanner.domain()) + "</code>).\n"
+                                          "وقتی کاربر «جایگزینی» رو می‌زنه، این دامنه توی همه‌ی کانفیگ‌ها با IPهای تمیز عوض می‌شه.\n\nبرای لغو /cancel"),
+                "scan:n": ("__scann", "🔢 چند تا از بهترین IPها جایگزین بشن؟ یه عدد بین ۱ تا ۱۰ بفرست (الان: " + str(scanner.count()) + ").\n"
+                                      "هر کانفیگ به همین تعداد نسخه با IPهای مختلف تبدیل می‌شه.\n\nبرای لغو /cancel")}
+        if act in asks:
+            pending[uid] = asks[act][0]
+            await bot.send(chat_id, asks[act][1])
+            return
+        if act == "scan:cfdel":
+            db.set_setting("scan_cf", "")
+        if act == "scan:ntf":
+            db.set_setting("scan_notify", "0" if db.get_setting("scan_notify", "1") != "0" else "1")
+        if act == "scan:rep":
+            groups = db.clean_summary(3)
+            t = "📊 <b>IPهای تمیزی که کاربرها پیدا کردن</b> (۳ روز اخیر)\n"
+            if not groups:
+                t += "\nهنوز گزارشی نیومده. وقتی کاربری با اسکنر IP تمیز پیدا کنه، اینجا دسته‌بندی‌شده نشون داده می‌شه."
+            last = None
+            for kind, asn, isp, reports, people, top in groups:
+                if kind != last:
+                    t += "\n━━━━━━━━━━\n<b>" + scanner.KIND_FA.get(kind, kind) + "</b>\n"
+                    last = kind
+                t += "\n📶 <b>" + esc(scanner.isp_name(asn, isp)) + "</b>" + (" (AS%d)" % asn if asn else "") + " — %d نفر\n" % people
+                t += "\n".join("   <code>%s</code>  %sms  👥%d" % (ip, ping, n) for ip, n, ping in top) + "\n"
+                if len(t) > 3600:
+                    t += "\n…"
+                    break
+            await bot.send(chat_id, t, kb([[("🔄 به‌روزرسانی", "a:scan:rep")], [("⬅️ اسکنر", "a:scan")]]))
+            return
+        cf = scanner.cf_config()
+        t = ("📡 <b>اسکنر IP تمیز</b>\n\n"
+             "☁️ کانفیگ کلودفلر: " + ("✅ تنظیم شده (<code>" + esc(cf.split("://")[0]) + "://…</code>)" if cf else "❌ تنظیم نشده — کاربرها فقط با کانفیگ شخصی می‌تونن کلودفلر رو اسکن کنن") + "\n"
+             "⚡ کانفیگ فستلی: از کانفیگ‌های خود برنامه (اونایی که آدرسشون <code>" + esc(scanner.domain()) + "</code> هست)\n"
+             "🌐 دامنه‌ی IP تمیز: <code>" + esc(scanner.domain()) + "</code>\n"
+             "🔢 تعداد IP برای جایگزینی: " + str(scanner.count()) + "\n"
+             "🔔 ارسال IPهای تمیز پیدا‌شده برای شما: " + ("خاموش" if db.get_setting("scan_notify", "1") == "0" else "روشن"))
+        rows = [[("☁️ تنظیم کانفیگ کلودفلر", "a:scan:cf")]]
+        if cf:
+            rows.append([("🗑 حذف کانفیگ کلودفلر", "a:scan:cfdel")])
+        rows += [[("🌐 تغییر دامنه", "a:scan:dom"), ("🔢 تعداد IP", "a:scan:n")],
+                 [("📊 IPهای تمیز کاربرها", "a:scan:rep")],
+                 [("🔕 خاموش کردن گزارش‌ها" if db.get_setting("scan_notify", "1") != "0" else "🔔 روشن کردن گزارش‌ها", "a:scan:ntf")],
+                 [("⬅️ برگشت", "adm")]]
         await bot.send(chat_id, t, kb(rows))
         return
     elif act == "bg" or act.startswith("bg:"):
@@ -777,6 +827,23 @@ async def on_message(m):
         return
     if text.startswith("/"):
         TICKET.pop(uid, None)
+    if uid in pending and is_admin(uid) and pending[uid] in ("__scancf", "__scandom", "__scann"):
+        import scanner
+        kind = pending[uid]
+        if text.startswith("/cancel"):
+            pending.pop(uid, None)
+            await bot.send(chat_id, "لغو شد.", kb([[("⬅️ اسکنر", "a:scan")]]))
+            return
+        try:
+            {"__scancf": scanner.set_cf, "__scandom": scanner.set_domain, "__scann": scanner.set_count}[kind](text)
+        except (ValueError, TypeError):
+            await bot.send(chat_id, {"__scancf": "❌ این لینک کانفیگ نیست؛ یه لینک vless:// یا vmess:// یا trojan:// بفرست (یا /cancel).",
+                                     "__scandom": "❌ این دامنه درست نیست؛ مثلاً <code>ipfast.com</code> (یا /cancel).",
+                                     "__scann": "❌ یه عدد بین ۱ تا ۱۰ بفرست (یا /cancel)."}[kind])
+            return
+        pending.pop(uid, None)
+        await bot.send(chat_id, "✅ ذخیره شد؛ دفعه‌ی بعد که کاربرها برنامه رو باز کنن اعمال می‌شه.", kb([[("⬅️ اسکنر", "a:scan")]]))
+        return
     if uid in pending and is_admin(uid) and pending[uid] == "__bg":
         import bgs, httpc
         if text.startswith("/cancel"):
@@ -1549,6 +1616,26 @@ async def polling():
             await asyncio.sleep(3)
 
 
+async def on_cleanips(kind, asn, isp, note, rows):
+    """A user's scan found clean IPs: tell the admins, grouped by provider and operator."""
+    import scanner
+    if db.get_setting("scan_notify", "1") == "0":
+        return
+    lines = []
+    for ip, ping, jit, loss in rows[:10]:
+        n = db.clean_ip_count(kind, ip)
+        lines.append("<code>%s</code>  %sms%s%s%s" % (ip, ping, " ±%s" % jit if jit else "", " · %s%% loss" % loss if loss else "",
+                                                     "  👥%d" % n if n > 1 else ""))
+    t = ("📡 <b>IP تمیز جدید</b>\n" + scanner.KIND_FA.get(kind, kind) + " · 📶 <b>" + esc(isp) + "</b>" + (" (AS%d)" % asn if asn else "") +
+         ("\n✍️ «" + esc(note) + "»" if note else "") + "\n\n" + "\n".join(lines) +
+         "\n\n👥 = چند نفر این IP رو تمیز پیدا کردن (۳ روز اخیر)")
+    for a in C.ADMIN_IDS:
+        try:
+            await bot.send(a, t, kb([[("📊 همه‌ی IPهای تمیز", "a:scan:rep")]]))
+        except TgError:
+            pass
+
+
 async def on_support(device, text, mid):
     """A message from the app's support page -> every admin; their reply goes back to the app."""
     import hashlib
@@ -1632,6 +1719,7 @@ async def main():
     srv = await server.serve()
     async with srv:
         server.on_support = on_support
+        server.on_cleanips = on_cleanips
         import newsapp
         newsapp.seed()
         newsapp.migrate()

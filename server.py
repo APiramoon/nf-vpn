@@ -75,6 +75,7 @@ def download_url():
 
 DEVICE_RE = re.compile(r"^[A-Za-z0-9_\-]{16,64}$")
 on_support = None  # set by bot.py: async fn(device, text, msg_id)
+on_cleanips = None  # set by bot.py: async fn(kind, asn, isp, note, rows) — tells the admin about newly found clean IPs
 
 
 def app_info(device=""):
@@ -88,11 +89,53 @@ def app_info(device=""):
             "help": (C.public_base() + "/help") if C.public_base() else "",
             "popimg": __import__("popimg").url(),
             "bgs": __import__("bgs").items(),
+            "scan": __import__("scanner").app_info(),
             "donate": {k: db.get_setting("free_don_" + k, "") or "" for k in DONATE_KEYS}}
 
 
 def _json(code, obj):
     return code, {"Content-Type": "application/json; charset=utf-8"}, json.dumps(obj, ensure_ascii=False).encode()
+
+
+async def cleanips_api(method, path, headers, body):
+    """POST: the app reports the clean IPs a scan found. GET ?kind=&asn=: clean IPs other users on the same operator found."""
+    import scanner
+    from urllib.parse import parse_qs
+    jh = {"Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store"}
+    device = headers.get("x-device", "")
+    if method == "GET":
+        q = {k: v[0] for k, v in parse_qs(path.partition("?")[2]).items()}
+        kind = q.get("kind", "")
+        if kind not in ("fastly", "cf"):
+            return 400, jh, b'{"error":"kind"}'
+        try:
+            asn = int(q.get("asn") or 0)
+        except ValueError:
+            asn = 0
+        scope, rows = db.clean_suggest(kind, asn, exclude_device=device)
+        return 200, jh, json.dumps({"scope": scope, "ips": rows}).encode()
+    if method != "POST":
+        return 405, jh, b"{}"
+    try:
+        js = json.loads(body or b"{}")
+    except ValueError:
+        return 400, jh, b'{"error":"json"}'
+    device = str(js.get("device") or device)
+    if not DEVICE_RE.match(device) or not db.free_device(device):
+        return 403, jh, b'{"error":"device"}'
+    if time.time() - db.clean_last(device) < 180:  # one report per phone every 3 minutes
+        return 429, jh, b'{"error":"wait"}'
+    try:
+        kind, asn, isp, note, rows = scanner.clean_report(device, js)
+    except ValueError as e:
+        return 400, jh, json.dumps({"error": str(e)}).encode()
+    db.clean_add(device, kind, asn, isp, note, rows)
+    if on_cleanips:
+        try:
+            await on_cleanips(kind, asn, isp, note, rows)
+        except Exception:
+            logging.exception("cleanips notify")
+    return 200, jh, b'{"ok":true}'
 
 
 async def support_api(method, headers, body, ip):
@@ -130,7 +173,7 @@ def _page(name):
 
 async def route(method, path, headers, body, ip):
     """Returns (status, headers, body bytes)."""
-    path = path.split("?", 1)[0]
+    full_path, path = path, path.split("?", 1)[0]
     if method == "GET" and path == "/health":
         return 200, {"Content-Type": "text/plain"}, b"ok"
     if path == "/free/api/config":
@@ -256,6 +299,8 @@ async def route(method, path, headers, body, ip):
         return _json(200, {"proxies": _px.unique(latest, 150)})
     if path == "/free/api/support":
         return await support_api(method, headers, body, ip)
+    if path == "/free/api/cleanips":
+        return await cleanips_api(method, full_path, headers, body)
     if path in ("/apk", "/download", "/download/") and method == "GET":
         apk = db.get_setting("apk_path")
         if apk and os.path.exists(apk):

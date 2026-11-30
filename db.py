@@ -445,3 +445,57 @@ def web_expired(before):
 
 def news_update(nid, title, body):
     _q("UPDATE news_items SET title=?, body=? WHERE id=?", (title, body, nid), write=True)
+
+
+# ---- clean IPs found by the app's scanner (shared as suggestions with users on the same operator) ----
+_conn.executescript("""
+CREATE TABLE IF NOT EXISTS clean_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, device TEXT NOT NULL,
+  kind TEXT NOT NULL, asn INTEGER NOT NULL DEFAULT 0, isp TEXT, note TEXT, ip TEXT NOT NULL, ping INTEGER, jitter INTEGER, loss INTEGER);
+CREATE INDEX IF NOT EXISTS clean_reports_k ON clean_reports(kind, asn, at);
+CREATE INDEX IF NOT EXISTS clean_reports_d ON clean_reports(device, at);
+""")
+_conn.commit()
+
+
+def clean_add(device, kind, asn, isp, note, rows):
+    now = int(time.time())
+    with _lock:
+        _conn.executemany("INSERT INTO clean_reports(at, device, kind, asn, isp, note, ip, ping, jitter, loss) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                          [(now, device, kind, asn, isp, note, ip, ping, jit, loss) for ip, ping, jit, loss in rows])
+        _conn.execute("DELETE FROM clean_reports WHERE at<?", (now - 30 * 86400,))
+        _conn.commit()
+
+
+def clean_last(device):
+    r = _q("SELECT MAX(at) t FROM clean_reports WHERE device=?", (device,), one=True)
+    return (r and r["t"]) or 0
+
+
+def clean_suggest(kind, asn, days=3, limit=15, exclude_device=""):
+    """IPs other users on this operator found clean recently: most-confirmed first, then fastest."""
+    since = int(time.time()) - days * 86400
+    sql = ("SELECT ip, COUNT(DISTINCT device) n, CAST(AVG(ping) AS INTEGER) ping, MAX(at) last FROM clean_reports "
+           "WHERE kind=? AND at>=? AND device<>? {} GROUP BY ip ORDER BY n DESC, ping ASC LIMIT ?")
+    if asn:
+        rows = _q(sql.format("AND asn=?"), (kind, since, exclude_device, asn, limit))
+        if rows:
+            return "asn", [dict(r) for r in rows]
+    return "all", [dict(r) for r in _q(sql.format(""), (kind, since, exclude_device, limit))]
+
+
+def clean_ip_count(kind, ip, days=3):
+    r = _q("SELECT COUNT(DISTINCT device) n FROM clean_reports WHERE kind=? AND ip=? AND at>=?", (kind, ip, int(time.time()) - days * 86400), one=True)
+    return (r and r["n"]) or 0
+
+
+def clean_summary(days=3):
+    """[(kind, asn, isp, reports, people, [(ip, people, ping), …])] for the admin."""
+    since = int(time.time()) - days * 86400
+    groups = _q("SELECT kind, asn, MAX(isp) isp, COUNT(DISTINCT device||at) reports, COUNT(DISTINCT device) people FROM clean_reports "
+                "WHERE at>=? GROUP BY kind, asn ORDER BY kind, people DESC", (since,))
+    out = []
+    for g in groups:
+        top = _q("SELECT ip, COUNT(DISTINCT device) n, CAST(AVG(ping) AS INTEGER) ping FROM clean_reports WHERE kind=? AND asn=? AND at>=? "
+                 "GROUP BY ip ORDER BY n DESC, ping ASC LIMIT 3", (g["kind"], g["asn"], since))
+        out.append((g["kind"], g["asn"], g["isp"] or "", g["reports"], g["people"], [(t["ip"], t["n"], t["ping"]) for t in top]))
+    return out

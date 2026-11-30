@@ -45,6 +45,7 @@ import javax.net.ssl.X509TrustManager;
 public class MainActivity extends Activity {
     private static final int REQ_VPN = 2001;
     private static final int REQ_PICK = 77;
+    private volatile int scanSession = 0;
     private android.webkit.ValueCallback<Uri[]> pickCb;
     static MainActivity current;
     private WebView web;
@@ -117,6 +118,19 @@ public class MainActivity extends Activity {
                 if (url.startsWith("file:")) return false;
                 open(url);
                 return true;
+            }
+
+            /** <img>/background requests for our server's pictures (backgrounds, start-up picture, news photos): the
+             *  WebView can't verify the server's own certificate, so we fetch them over the pinned connection. */
+            @Override
+            public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, String url) {
+                return serveImage(url);
+            }
+
+            @Override
+            public android.webkit.WebResourceResponse shouldInterceptRequest(WebView view, android.webkit.WebResourceRequest req) {
+                if (!"GET".equalsIgnoreCase(req.getMethod())) return null;
+                return serveImage(req.getUrl().toString());
             }
         });
         setContentView(web);
@@ -368,6 +382,60 @@ public class MainActivity extends Activity {
         return ctx;
     }
 
+    /** Path of a picture on our server ("/free/bg/x.jpg"…), or null if the url is anything else. */
+    private String imagePath(String url) {
+        try {
+            if (base == null || url == null || !url.startsWith("https://")) return null;
+            URL u = new URL(url), b = new URL(base);
+            if (!u.getHost().equalsIgnoreCase(b.getHost())) return null;
+            String p = u.getPath();
+            if (p == null || p.contains("..")) return null;
+            return p.startsWith("/free/bg/") || p.startsWith("/free/popimg/") || p.startsWith("/news/img/") || p.equals("/logo.png") ? p : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** A picture from our server, kept in the cache folder after the first download. */
+    byte[] serverImage(String path) throws Exception {
+        File dir = new File(getCacheDir(), "img");
+        if (!dir.isDirectory() && !dir.mkdirs()) throw new Exception("cache dir");
+        java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-1");
+        byte[] h = md.digest(path.getBytes("UTF-8"));
+        StringBuilder sb = new StringBuilder();
+        for (byte x : h) sb.append(String.format(java.util.Locale.ROOT, "%02x", x & 0xff));
+        File f = new File(dir, sb.toString());
+        if (f.isFile() && f.length() > 0) return readAll(new java.io.FileInputStream(f));
+        byte[] data;
+        try {
+            data = download(base + path, false);
+        } catch (Exception direct) {
+            if (!VpnSvc.state.startsWith("connected")) throw direct;
+            data = download(base + path, true);  // server unreachable directly: try through the VPN
+        }
+        File tmp = new File(dir, sb + ".part");
+        java.io.FileOutputStream fo = new java.io.FileOutputStream(tmp);
+        fo.write(data);
+        fo.close();
+        if (!tmp.renameTo(f)) f = tmp;
+        return data;
+    }
+
+    private android.webkit.WebResourceResponse serveImage(String url) {
+        String path = imagePath(url);
+        if (path == null) return null;
+        try {
+            byte[] d = serverImage(path);
+            String mime = d.length > 3 && d[0] == (byte) 0x89 ? "image/png" : d.length > 12 && d[8] == 'W' && d[9] == 'E' ? "image/webp" : "image/jpeg";
+            return new android.webkit.WebResourceResponse(mime, null, new java.io.ByteArrayInputStream(d));
+        } catch (Throwable e) {
+            VpnSvc.log("image " + path + ": " + e);
+            if (Build.VERSION.SDK_INT >= 21)
+                return new android.webkit.WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, new java.io.ByteArrayInputStream(new byte[0]));
+            return new android.webkit.WebResourceResponse("text/plain", "utf-8", new java.io.ByteArrayInputStream(new byte[0]));
+        }
+    }
+
     private byte[] download(String url, boolean viaVpn) throws Exception {
         HttpsURLConnection c = openUrl(url, viaVpn);
         try {
@@ -543,27 +611,9 @@ public class MainActivity extends Activity {
                 public void run() {
                     String out = "";
                     try {
-                        if (base == null || url == null || !url.startsWith(base + "/")) throw new Exception("not our server");
-                        File dir = new File(getCacheDir(), "img");
-                        if (!dir.isDirectory() && !dir.mkdirs()) throw new Exception("cache dir");
-                        java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-1");
-                        byte[] h = md.digest(url.getBytes("UTF-8"));
-                        StringBuilder sb = new StringBuilder();
-                        for (byte x : h) sb.append(String.format(java.util.Locale.ROOT, "%02x", x & 0xff));
-                        File f = new File(dir, sb.toString());
-                        byte[] data = null;
-                        if (f.isFile() && f.length() > 0) data = readAll(new java.io.FileInputStream(f));
-                        if (data == null) {
-                            try {
-                                data = download(url, false);
-                            } catch (Exception direct) {
-                                if (!VpnSvc.state.startsWith("connected")) throw direct;
-                                data = download(url, true);  // server unreachable directly: try through the VPN
-                            }
-                            java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
-                            fo.write(data);
-                            fo.close();
-                        }
+                        String path = imagePath(url);
+                        if (path == null) throw new Exception("not our server");
+                        byte[] data = serverImage(path);
                         String mime = data.length > 3 && data[0] == (byte) 0x89 ? "image/png"
                                 : data.length > 12 && data[8] == 'W' && data[9] == 'E' ? "image/webp" : "image/jpeg";
                         out = "data:" + mime + ";base64," + android.util.Base64.encodeToString(data, android.util.Base64.NO_WRAP);
@@ -577,6 +627,119 @@ public class MainActivity extends Activity {
                             web.evaluateJavascript("window.__imgResp && window.__imgResp(" + JSONObject.quote(id) + "," + JSONObject.quote(res) + ")", null);
                         }
                     });
+                }
+            }).start();
+        }
+
+        /* ---------------- clean-IP scanner ----------------
+         * Stage 1 (here): a fast TCP sweep. Every /24 block of the given ranges gets `per` random addresses; we try
+         * a TCP connection to `port` and report the ones that answer, with their connect time. The real test of the
+         * best candidates (a full Xray handshake) is done afterwards by the page through pingConfig.
+         * The app itself is outside the VPN tunnel, so these connections always use the phone's own internet. */
+        @JavascriptInterface
+        public void scanStart(final String json) {
+            final int my = ++scanSession;
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        JSONObject o = new JSONObject(json);
+                        org.json.JSONArray rs = o.getJSONArray("ranges");
+                        final int per = Math.max(1, Math.min(8, o.optInt("per", 1)));
+                        final int port = o.optInt("port", 443);
+                        final int timeout = Math.max(300, Math.min(4000, o.optInt("timeout", 1000)));
+                        int threads = Math.max(4, Math.min(128, o.optInt("threads", 64)));
+                        java.util.Random rnd = new java.util.Random();
+                        final java.util.ArrayList<String> ips = new java.util.ArrayList<String>();
+                        for (int i = 0; i < rs.length(); i++) {
+                            String[] cidr = rs.getString(i).trim().split("/");
+                            String[] q = cidr[0].split("\\.");
+                            if (q.length != 4) continue;
+                            long baseIp = (Long.parseLong(q[0]) << 24) | (Long.parseLong(q[1]) << 16) | (Long.parseLong(q[2]) << 8) | Long.parseLong(q[3]);
+                            int pre = cidr.length > 1 ? Integer.parseInt(cidr[1]) : 32;
+                            if (pre < 8 || pre > 32) continue;
+                            long size = 1L << (32 - pre);
+                            baseIp &= ~(size - 1);
+                            long blocks = Math.max(1, size / 256), inBlock = Math.min(256, size);
+                            for (long b = 0; b < blocks; b++)
+                                for (int k = 0; k < per; k++) {
+                                    long off = inBlock <= 2 ? 0 : 1 + rnd.nextInt((int) inBlock - 2);  // skip .0 and .255
+                                    long ip = baseIp + b * 256 + off;
+                                    ips.add(((ip >> 24) & 255) + "." + ((ip >> 16) & 255) + "." + ((ip >> 8) & 255) + "." + (ip & 255));
+                                }
+                        }
+                        java.util.Collections.shuffle(ips);
+                        final int total = ips.size();
+                        final java.util.concurrent.atomic.AtomicInteger done = new java.util.concurrent.atomic.AtomicInteger();
+                        final java.util.concurrent.ConcurrentLinkedQueue<String> found = new java.util.concurrent.ConcurrentLinkedQueue<String>();
+                        java.util.concurrent.ExecutorService ex = java.util.concurrent.Executors.newFixedThreadPool(threads);
+                        for (final String ip : ips)
+                            ex.execute(new Runnable() {
+                                @Override
+                                public void run() {
+                                    if (my != scanSession) return;
+                                    java.net.Socket so = new java.net.Socket();
+                                    try {
+                                        long t0 = System.nanoTime();
+                                        so.connect(new java.net.InetSocketAddress(ip, port), timeout);
+                                        long ms = Math.max(1, (System.nanoTime() - t0) / 1000000);
+                                        found.add("[\"" + ip + "\"," + ms + "]");
+                                    } catch (Throwable ignored) {
+                                    } finally {
+                                        try {
+                                            so.close();
+                                        } catch (Throwable ignored) {
+                                        }
+                                        done.incrementAndGet();
+                                    }
+                                }
+                            });
+                        ex.shutdown();
+                        VpnSvc.log("scan: " + total + " addresses, " + threads + " threads");
+                        while (my == scanSession) {
+                            boolean fin = ex.awaitTermination(400, java.util.concurrent.TimeUnit.MILLISECONDS);
+                            StringBuilder f = new StringBuilder();
+                            String x;
+                            while ((x = found.poll()) != null) f.append(f.length() > 0 ? "," : "").append(x);
+                            js("window.__scanEv && window.__scanEv({done:" + done.get() + ",total:" + total + ",found:[" + f + "],end:" + fin + "})");
+                            if (fin) return;
+                        }
+                        ex.shutdownNow();
+                    } catch (Throwable e) {
+                        VpnSvc.log("scan failed: " + e);
+                        js("window.__scanEv && window.__scanEv({error:" + JSONObject.quote(String.valueOf(e)) + ",end:true})");
+                    }
+                }
+            }).start();
+        }
+
+        @JavascriptInterface
+        public void scanStop() {
+            scanSession++;
+        }
+
+        /** Who provides the phone's internet (operator / ISP), from a public lookup over the phone's own connection. */
+        @JavascriptInterface
+        public void ispInfo(final String id) {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    String out = "{}";
+                    for (String u : new String[]{"https://ipwho.is/?fields=ip,connection", "https://ipinfo.io/json"}) {
+                        try {
+                            HttpsURLConnection c = (HttpsURLConnection) new URL(u).openConnection();
+                            c.setConnectTimeout(8000);
+                            c.setReadTimeout(8000);
+                            c.setRequestProperty("User-Agent", "Mozilla/5.0 NFVPN");
+                            if (c.getResponseCode() == 200) {
+                                out = new String(readAll(c.getInputStream()), "UTF-8");
+                                break;
+                            }
+                        } catch (Throwable e) {
+                            VpnSvc.log("isp lookup " + u + ": " + e);
+                        }
+                    }
+                    js("window.__ispResp && window.__ispResp(" + JSONObject.quote(id) + "," + JSONObject.quote(out) + ")");
                 }
             }).start();
         }
