@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NF VPN">
+<meta name="theme-color" content="#05081a">
+<link rel="apple-touch-icon" href="/iphone/icon.png">
+<link rel="manifest" href="/iphone/manifest.json">
+<title>NF VPN</title>
+<style>
+:root{--bg:#05081a;--card:rgba(20,27,46,.72);--line:#232c45;--text:#eef2fb;--hint:#8c97b2;--acc:#7fe3ff;--acc2:#4aa8ff;--accsoft:rgba(127,227,255,.08);
+  --accline:#2c5a74;--ok:#5fe3b0;--bad:#ff6b8a;--warn:#ffb15a;--raise:#17223f;--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
+html,body{background:var(--bg);color:var(--text);font-family:-apple-system,"SF Arabic","SF Pro Text",Vazirmatn,Tahoma,sans-serif;font-size:15px;line-height:1.55;
+  min-height:100%;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{background:radial-gradient(520px 380px at 50% -6%,#1b2a5a 0%,#0a0f24 55%,var(--bg) 100%) fixed}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+b,h1,h2,h3{font-weight:700}
+.page{display:none;padding:calc(var(--st) + 14px) 18px calc(var(--sb) + 96px);max-width:520px;margin:0 auto;animation:fade .25s}
+.page.on{display:block}@keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+.h{display:flex;justify-content:space-between;align-items:center;gap:10px}.h b{font-size:24px}.h small{display:block;color:var(--hint);font-size:12.5px;font-weight:500}
+.ib{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;place-items:center;font-size:18px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:12px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hint{color:var(--hint);font-size:12.5px}
+.seg{display:flex;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:4px;margin-top:14px}
+.seg button{flex:1;padding:9px;border-radius:12px;font-size:13.5px;font-weight:600;color:var(--hint)}.seg button.on{background:var(--raise);color:var(--acc);box-shadow:inset 0 0 0 1px var(--accline)}
+.pw{width:184px;height:184px;border-radius:50%;margin:26px auto 10px;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle at 50% 35%,#2b3c6e,#121a35 70%);box-shadow:0 0 0 10px rgba(127,227,255,.06),0 0 0 22px rgba(127,227,255,.03),0 20px 60px rgba(60,170,255,.25);transition:transform .15s}
+.pw:active{transform:scale(.96)}.pw svg{width:66px;height:66px;stroke:var(--acc);stroke-width:5;fill:none;stroke-linecap:round}
+.pw.done{background:radial-gradient(circle at 50% 35%,#2fd3a0,#118063 75%);box-shadow:0 0 0 10px rgba(95,227,176,.10),0 0 0 22px rgba(95,227,176,.05),0 20px 60px rgba(47,211,160,.35)}
+.pw.done svg{stroke:#fff}
+.pw.busy::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid transparent;border-top-color:var(--acc);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.st{text-align:center;font-weight:700;font-size:17px}.st2{text-align:center;color:var(--hint);font-size:12.5px;margin-top:2px;padding:0 10px}
+.via{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;font-size:13px}
+.chip{border:1px solid var(--accline);background:var(--accsoft);color:var(--acc);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600}
+.q{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px}.q b{font-size:14px;direction:ltr}
+.bar{height:8px;border-radius:6px;background:rgba(255,255,255,.07);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .6s}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.grid div{border:1px solid var(--line);border-radius:15px;padding:9px;background:rgba(20,27,46,.6);font-size:11.5px;color:var(--hint)}.grid b{display:block;color:var(--text);font-size:13.5px;margin-top:2px}
+.ann{margin-top:12px;background:var(--accsoft);border:1px solid var(--accline);border-radius:16px;padding:10px 13px;font-size:13.5px;white-space:pre-wrap}
+.btn{display:block;width:100%;text-align:center;border-radius:16px;padding:13px;font-weight:700;font-size:14.5px;margin-top:12px;
+  background:linear-gradient(180deg,#b9f4ff,var(--acc));color:#05202b;box-shadow:0 10px 28px rgba(127,227,255,.22)}
+.btn2{display:block;width:100%;text-align:center;border-radius:15px;padding:12px;font-weight:600;font-size:14px;margin-top:9px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.btn.tg{background:linear-gradient(180deg,#5cc3f5,#2aa3e0);color:#fff;box-shadow:0 10px 28px rgba(42,163,224,.3)}
+.two{display:flex;gap:9px}.two>*{flex:1}
+.app{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line);border-radius:17px;margin-top:9px;background:rgba(20,27,46,.6);width:100%;text-align:right}
+.app.on{border-color:var(--accline);box-shadow:inset 0 0 0 1px var(--accline);background:var(--accsoft)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;flex:none}
+.app b{font-size:14.5px}.app small{display:block;color:var(--hint);font-size:12px}.app .r{margin-right:auto}
+.step{display:flex;gap:11px;margin-top:12px;align-items:flex-start}.n{width:26px;height:26px;border-radius:50%;background:var(--raise);border:1px solid var(--accline);color:var(--acc);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.step b{font-size:14px}.step small{display:block;color:var(--hint);font-size:12.5px}
+.srv{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;margin-top:8px;background:rgba(20,27,46,.6)}
+.srv .f{width:38px;height:38px;border-radius:12px;background:var(--raise);display:grid;place-items:center;font-size:19px;flex:none}.srv b{font-size:14px;display:block}.srv small{display:block;color:var(--hint);font-size:11.5px;direction:ltr;text-align:right}
+.srv .tx{min-width:0;flex:1}.srv .tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm{border:1px solid var(--line);border-radius:11px;padding:6px 11px;font-size:12.5px;flex:none;background:rgba(255,255,255,.03)}
+.sm.acc{border-color:var(--accline);color:var(--acc);background:var(--accsoft)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card);text-align:right}.tile i{font-style:normal;font-size:22px}.tile b{display:block;margin-top:6px;font-size:14px}.tile small{color:var(--hint);font-size:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;padding:8px 6px calc(var(--sb) + 8px);background:rgba(5,8,22,.94);border-top:1px solid #1b2238;display:flex;justify-content:space-around;z-index:20;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.nav button{text-align:center;font-size:11px;color:#7d87a3;padding:4px 8px;border-radius:12px;min-width:62px}.nav button.on{color:var(--acc)}
+.nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:none;align-items:flex-end}
+.sheet.on{display:flex}.sheet .box{width:100%;max-width:560px;margin:0 auto;background:#0c1229;border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;
+  padding:18px 18px calc(var(--sb) + 18px);max-height:88vh;overflow:auto;animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.box h3{font-size:18px}.grab{width:40px;height:5px;border-radius:3px;background:#2a3350;margin:-6px auto 12px}
+.toast{position:fixed;left:50%;bottom:calc(var(--sb) + 92px);transform:translateX(-50%) translateY(20px);opacity:0;background:#1d2747;border:1px solid var(--accline);border-radius:14px;
+  padding:9px 16px;font-size:13.5px;transition:.25s;z-index:60;pointer-events:none;max-width:86%;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.login{text-align:center;padding-top:8vh}.login .logo{width:96px;height:96px;border-radius:26px;box-shadow:0 18px 50px rgba(60,170,255,.3)}
+.login h1{font-size:26px;margin-top:16px}.login p{color:var(--hint);margin-top:6px;font-size:14px}
+.feat{text-align:right;margin-top:22px}.feat div{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:14px}.feat i{font-style:normal;width:34px;height:34px;border-radius:11px;background:var(--raise);display:grid;place-items:center;flex:none}
+.wait{display:none;margin-top:14px;font-size:13.5px;color:var(--acc)}.wait.on{display:block}
+.inp{width:100%;margin-top:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--text);font:inherit;font-size:13px;direction:ltr;text-align:left;resize:none;height:84px}
+.empty{text-align:center;color:var(--hint);padding:30px 10px;font-size:13.5px}
+.inst{border-color:var(--accline);background:var(--accsoft)}
+ul.ben{margin:10px 0 0;padding-right:18px}ul.ben li{margin-top:5px;font-size:14px}
+.err{border-color:rgba(255,107,138,.4);background:rgba(255,107,138,.07)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;direction:ltr;text-align:left;word-break:break-all;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:9px;margin-top:9px}
+</style>
+</head>
+<body>
+
+<!-- login -->
+<section class="page" id="p-login"><div class="login">
+  <img class="logo" src="/iphone/icon.png" alt="">
+  <h1>NF VPN</h1>
+  <p>فیلترشکن رایگان، با یه لمس 🍏</p>
+  <div class="feat">
+    <div><i>🎁</i><span id="lgb">هر حساب تلگرام، حجم رایگان</span></div>
+    <div><i>⚡</i><span>همه‌ی سرورها با یه دکمه وارد برنامه‌ی اتصال می‌شن</span></div>
+    <div><i>🔄</i><span>سرورها خودکار به‌روز می‌شن؛ لازم نیست هر روز کاری بکنی</span></div>
+  </div>
+  <button class="btn tg" style="margin-top:28px" onclick="login()">✈️ ورود با تلگرام</button>
+  <div class="hint" style="margin-top:10px">فقط شناسه‌ی عددی حسابت رو می‌بینیم؛ نه شماره، نه پیام‌ها.</div>
+  <div class="wait" id="lwait">⏳ توی تلگرام دکمه‌ی <b>Start</b> رو بزن و برگرد همین‌جا…</div>
+</div></section>
+
+<!-- home -->
+<section class="page" id="p-home">
+  <div class="h"><div><b>NF VPN</b><small id="hsub">نسخه‌ی آیفون</small></div>
+    <div style="display:flex;gap:8px"><button class="ib" onclick="load(true)" aria-label="refresh">↻</button><button class="ib" onclick="go(D.channel)" aria-label="channel">✈️</button></div></div>
+  <div id="ann"></div>
+  <div class="seg"><button id="m-free" class="on" onclick="setMode('free')">🎁 رایگان</button><button id="m-own" onclick="setMode('own')">👑 اشتراک من</button></div>
+  <button class="pw" id="pw" onclick="connect()" aria-label="connect"><svg viewBox="0 0 64 64"><path d="M32 7v23"/><path d="M18.5 15.5a21.5 21.5 0 1 0 27 0"/></svg></button>
+  <div class="st" id="st">اتصال با یک لمس</div>
+  <div class="st2" id="st2">همه‌ی سرورها خودکار وارد برنامه‌ی اتصال می‌شن</div>
+  <div class="via">از طریق <button class="chip" onclick="appSheet(true)" id="vianame">Happ ▾</button></div>
+  <div id="homecards"></div>
+</section>
+
+<!-- servers -->
+<section class="page" id="p-servers">
+  <div class="h"><div><b>سرورها</b><small id="srvsub">—</small></div><button class="ib" onclick="load(true)">↻</button></div>
+  <div id="srvlist"></div>
+</section>
+
+<!-- telegram proxies -->
+<section class="page" id="p-proxy">
+  <div class="h"><div><b>پروکسی تلگرام</b><small>بدون مصرف حجم · روی «اتصال» بزن</small></div><button class="ib" onclick="loadPx(true)">↻</button></div>
+  <div id="pxlist"><div class="empty">در حال دریافت…</div></div>
+</section>
+
+<!-- tools -->
+<section class="page" id="p-tools">
+  <div class="h"><div><b>ابزارها</b><small>همه‌ی امکانات NF VPN یه جا</small></div></div>
+  <div class="card inst" id="instcard"></div>
+  <div class="tiles">
+    <button class="tile" onclick="appSheet(true)"><i>📲</i><b>برنامه‌ی اتصال</b><small id="tapp">Happ</small></button>
+    <button class="tile" onclick="setMode('own');tab('home')"><i>👑</i><b>اشتراک من</b><small>لینک ساب از هر جا</small></button>
+    <button class="tile" onclick="go(D.help)"><i>📚</i><b>آموزش و سؤالات</b><small>قدم‌به‌قدم</small></button>
+    <button class="tile" onclick="go(D.news)"><i>🆕</i><b>تازه‌ها</b><small>تغییرات هر نسخه</small></button>
+    <button class="tile" onclick="go(D.support)"><i>💬</i><b>پشتیبانی</b><small>پیام به ما</small></button>
+    <button class="tile" onclick="vipSheet(true)"><i>⭐</i><b>اشتراک ویژه</b><small>سرعت بیشتر، بدون محدودیت</small></button>
+    <button class="tile" onclick="donSheet(true)"><i>❤️</i><b>حمایت از ما</b><small>ریالی · ترون · تتر · تون</small></button>
+    <button class="tile" onclick="shareApp()"><i>📤</i><b>برای دوستات بفرست</b><small>لینک همین برنامه</small></button>
+  </div>
+  <div class="card"><div class="q"><span>حساب تلگرام</span><b id="tgid">—</b></div>
+    <button class="btn2" onclick="logout()">🚪 خروج از حساب</button></div>
+</section>
+
+<nav class="nav" id="nav">
+  <button data-t="home" class="on" onclick="tab('home')"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>خانه</button>
+  <button data-t="servers" onclick="tab('servers')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>سرورها</button>
+  <button data-t="proxy" onclick="tab('proxy')"><svg viewBox="0 0 24 24"><path d="m21 3-9.5 9.5M21 3l-6.5 18-3-8.5L3 9.5z"/></svg>پروکسی</button>
+  <button data-t="tools" onclick="tab('tools')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>ابزارها</button>
+</nav>
+
+<div class="sheet" id="appsheet" onclick="if(event.target===this)appSheet(false)"><div class="box"><div class="grab"></div>
+  <h3>با کدوم برنامه وصل بشی؟</h3><div class="hint">همه رایگان و توی اپ‌استور هستن. یکی رو نصب کن، بقیه‌ش خودکاره.</div>
+  <div id="applist"></div>
+  <div class="card" id="appsteps"></div>
+  <button class="btn" onclick="appSheet(false);connect()" id="appgo">⚡ افزودن سرورها</button>
+  <button class="btn2" onclick="copySub()">📋 کپی لینک اشتراک</button>
+</div></div>
+
+<div class="sheet" id="ownsheet" onclick="if(event.target===this)ownSheet(false)"><div class="box"><div class="grab"></div>
+  <h3>👑 اشتراک من</h3>
+  <div class="hint">اگه از ما یا هر جای دیگه اشتراک خریدی، لینک سابت (یا کانفیگ تکی) رو اینجا بذار. با دکمه‌ی وسط مستقیم وارد برنامه‌ی اتصال می‌شه.</div>
+  <textarea class="inp" id="owninp" placeholder="https://… یا vless://…"></textarea>
+  <div class="two"><button class="btn2" onclick="pasteOwn()">📋 جای‌گذاری</button><button class="btn2" onclick="ownSave('')">🗑 پاک کردن</button></div>
+  <button class="btn" onclick="ownSave(document.getElementById('owninp').value)">ذخیره</button>
+  <button class="btn2" onclick="go(D.vip)">⭐ خرید اشتراک اختصاصی</button>
+</div></div>
+
+<div class="sheet" id="vipsheet" onclick="if(event.target===this)vipSheet(false)"><div class="box"><div class="grab"></div>
+  <h3>⭐ اشتراک ویژه</h3><ul class="ben" id="benlist"></ul>
+  <button class="btn" onclick="go(D.vip)">🛒 خرید اشتراک اختصاصی</button><button class="btn2" onclick="vipSheet(false)">بستن</button>
+</div></div>
+
+<div class="sheet" id="donsheet" onclick="if(event.target===this)donSheet(false)"><div class="box"><div class="grab"></div>
+  <h3>❤️ حمایت از ما</h3><div class="hint">هزینه‌ی سرورها با حمایت شما پرداخت می‌شه تا این فیلترشکن رایگان بمونه. هر مبلغی کمک بزرگیه 🙏</div>
+  <div id="donlist"></div><button class="btn2" onclick="donSheet(false)">بستن</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const FA = s => String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS = {get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : v; } catch(e){ return d; } },
+            set(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} }};
+const STANDALONE = !!(navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches));
+const DEMO = /[?&]demo=1/.test(location.search);
+
+// connection apps (all free on the App Store); `add` = one-tap import of a subscription link
+const APPS = {
+  happ: {name: "Happ", sub: "پیشنهادی · ساده و سریع", color: "linear-gradient(135deg,#1f7cff,#33d1ff)", short: "H",
+         store: "https://apps.apple.com/app/id6504287215", open: "happ://", add: u => "happ://add/" + u,
+         steps: ["توی Happ اجازه‌ی اضافه شدن رو تأیید کن.", "دکمه‌ی بزرگ اتصال پایین صفحه رو بزن؛ بار اول <b>Allow</b> رو بزن."]},
+  v2box: {name: "V2Box", sub: "محبوب · رایگان", color: "linear-gradient(135deg,#2f6bff,#7a5cff)", short: "V2",
+          store: "https://apps.apple.com/app/id6446814690", open: "v2box://", add: u => "v2box://install-sub?url=" + encodeURIComponent(u) + "&name=" + encodeURIComponent("NF VPN"),
+          steps: ["توی V2Box بخش <b>Configs</b> رو باز کن؛ سرورها اضافه شدن.", "یکی رو انتخاب کن و کلید اتصال بالای صفحه رو روشن کن؛ بار اول <b>Allow</b>."]},
+  streisand: {name: "Streisand", sub: "بدون تبلیغ", color: "linear-gradient(135deg,#ff7a59,#ffb15a)", short: "St",
+              store: "https://apps.apple.com/app/id6450534064", open: "streisand://", add: u => "streisand://import/" + u + "#" + encodeURIComponent("NF VPN"),
+              steps: ["توی Streisand اضافه شدن رو تأیید کن.", "سرور رو انتخاب کن و کلید اتصال رو بزن؛ بار اول <b>Allow</b>."]},
+};
+let APP = LS.get("app", "happ"); if (!APPS[APP]) APP = "happ";
+let MODE = LS.get("mode", "free"), OWN = LS.get("own", ""), SESSION = LS.get("session", "");
+let D = {}, TAB = "home", PX = null, LOGIN = null;
+
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove("on"), 2400); }
+function go(u){ if (!u) return; location.href = u; }
+function openApp(u){ location.href = u; }
+function gb(b){ const v = b / 1073741824; return FA(v >= 10 ? v.toFixed(0) : String(+v.toFixed(2))) + " گیگ"; }
+function mb(b){ return b < 1073741824 ? FA(Math.round(b / 1048576)) + " مگ" : gb(b); }
+function left_t(ts){ const s = ts - Date.now() / 1000; if (s <= 0) return "تموم شده"; const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600);
+  return d ? FA(d) + " روز" + (h ? " و " + FA(h) + " ساعت" : "") : FA(Math.max(1, h)) + " ساعت"; }
+async function copyText(t){
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch(e){}
+  if (!ok) { const a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a);
+    a.select(); a.setSelectionRange(0, t.length); try { ok = document.execCommand("copy"); } catch(e){} a.remove(); }
+  return ok;
+}
+async function api(act, body){
+  const r = await fetch("/iphone/api/" + act, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {})});
+  let j = {}; try { j = await r.json(); } catch(e){}
+  return {code: r.status, data: j};
+}
+
+/* ---------- pages ---------- */
+function tab(t){
+  TAB = t;
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + t));
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  $("nav").style.display = t === "login" ? "none" : "";
+  if (t === "proxy") loadPx(false);
+  window.scrollTo(0, 0);
+}
+
+/* ---------- login with Telegram ---------- */
+async function login(){
+  try {
+    const r = await api("login");
+    if (r.code !== 200) { toast(r.data.error || "الان ممکن نیست؛ کمی بعد دوباره امتحان کن"); return; }
+    LOGIN = r.data.code; $("lwait").classList.add("on");
+    go(r.data.link);
+    pollLogin();
+  } catch(e){ toast("اینترنتت رو چک کن و دوباره بزن"); }
+}
+async function pollLogin(){
+  const code = LOGIN, t0 = Date.now();
+  while (LOGIN === code && Date.now() - t0 < 15 * 60 * 1000) {
+    await new Promise(r => setTimeout(r, document.hidden ? 2500 : 1500));
+    if (document.hidden) continue;
+    try {
+      const r = await api("poll", {code});
+      if (r.data.session) { SESSION = r.data.session; LS.set("session", SESSION); LOGIN = null; $("lwait").classList.remove("on"); toast("وارد شدی ✅"); await load(true); return; }
+      if (r.code === 410) { LOGIN = null; $("lwait").classList.remove("on"); toast(r.data.error); return; }
+    } catch(e){}
+  }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && SESSION && Date.now() - (D._at || 0) > 5 * 60 * 1000) load(false); });
+async function logout(){
+  if (!confirm("از حسابت خارج بشی؟")) return;
+  try { await api("logout", {session: SESSION}); } catch(e){}
+  SESSION = ""; LS.set("session", null); D = {}; tab("login");
+}
+
+/* ---------- data ---------- */
+async function load(manual){
+  if (!SESSION) { tab("login"); return; }
+  if (manual) { $("pw").classList.add("busy"); }
+  let r;
+  try { r = DEMO ? demo() : await api("config", {session: SESSION}); }
+  catch(e){ r = {code: 0, data: {error: "اینترنتت رو چک کن و دوباره امتحان کن"}}; }
+  $("pw").classList.remove("busy");
+  if (r.code === 401) { SESSION = ""; LS.set("session", null); tab("login"); return; }
+  if (r.code !== 200 && !r.data.sub) { D = Object.assign(D, {error: r.data.error || "الان ممکن نیست"}); }
+  else { D = Object.assign({}, r.data, {_at: Date.now()}); delete D.error; LS.set("cache", JSON.stringify(D)); }
+  render();
+  if (TAB === "login") tab("home");
+  if (manual && !D.error) toast("به‌روز شد ✅");
+}
+function demo(){
+  const L = n => "vless://11111111-2222-3333-4444-555555555555@ipfast.com:443?security=tls&type=ws&path=%2Fws#" + encodeURIComponent(n);
+  return {code: 200, data: {sub: "https://subapp.example.com/s/DEMO", links: [L("🇺🇸 USA 1"), L("🇺🇸 USA 2"), L("🇩🇪 Germany"), "trojan://p@x.example.com:443?security=tls#" + encodeURIComponent("🇳🇱 Netherlands")],
+    used: 1.8 * 1073741824, limit: 5 * 1073741824, expire: Date.now() / 1000 + 2.3 * 86400, status: "active", location: "🇺🇸 آمریکا", channel: "https://t.me/NUFiLTER",
+    vip: "https://t.me/nufilter_vip_bot", benefits: ["🚀 سرعت بسیار بالاتر", "♾ بدون محدودیت حجم روزانه", "💬 پشتیبانی اختصاصی"], announce: "", tg: 123456789,
+    news: "/news", help: "/help", support: "https://t.me/ruyaii", donate: {trx: "TXyz123", usdt_trc20: "TXyz123", ton: "", rial: "https://example.com/pay"}}};
+}
+
+/* ---------- render ---------- */
+function linkInfo(l){
+  let name = "", proto = "", net = "", sec = "";
+  try {
+    const i = l.indexOf("#"); name = i >= 0 ? decodeURIComponent(l.slice(i + 1)) : "";
+    proto = l.split("://")[0].toUpperCase();
+    if (proto === "VMESS") { const j = JSON.parse(atob(l.slice(8).split("#")[0])); name = name || j.ps || ""; net = j.net || ""; sec = j.tls || ""; }
+    else { const q = new URLSearchParams((l.split("?")[1] || "").split("#")[0]); net = q.get("type") || ""; sec = q.get("security") || ""; }
+  } catch(e){}
+  const flag = (name.match(/[\u{1F1E6}-\u{1F1FF}]{2}/u) || [""])[0];
+  return {name: name.replace(flag, "").trim() || proto, flag: flag || "🌐", tags: [proto, net.toUpperCase(), sec && sec !== "none" ? sec.toUpperCase() : ""].filter(Boolean).join(" · ")};
+}
+function render(){
+  const a = APPS[APP];
+  $("vianame").textContent = a.name + " ▾"; $("tapp").textContent = a.name;
+  $("m-free").classList.toggle("on", MODE === "free"); $("m-own").classList.toggle("on", MODE === "own");
+  $("ann").innerHTML = D.announce ? `<div class="ann">${esc(D.announce)}</div>` : "";
+  const added = LS.get("added_" + MODE + "_" + APP, "") === (MODE === "own" ? OWN : (D.sub || "")) && !!(MODE === "own" ? OWN : D.sub);
+  $("pw").classList.toggle("done", added);
+  if (MODE === "own" && !OWN) { $("st").textContent = "اشتراک خودت رو اضافه کن"; $("st2").textContent = "لینک ساب یا کانفیگ تکی؛ از ما یا هر جای دیگه"; }
+  else if (added) { $("st").textContent = "توی " + a.name + " اضافه شده ✅"; $("st2").textContent = "حالا توی " + a.name + " دکمه‌ی اتصال رو بزن · برای اضافه کردن دوباره، دکمه رو بزن"; }
+  else { $("st").textContent = "اتصال با یک لمس"; $("st2").textContent = "همه‌ی سرورها خودکار وارد " + a.name + " می‌شن"; }
+  let h = "";
+  if (D.error) h += `<div class="card err">⚠️ ${esc(D.error)}<button class="btn2" onclick="load(true)">🔄 دوباره امتحان کن</button></div>`;
+  if (MODE === "free" && (D.sub || D.links)) {
+    const used = D.used || 0, lim = D.limit || 1, lft = Math.max(0, lim - used), pct = Math.max(2, Math.min(100, lft / lim * 100));
+    const limited = D.status === "limited" || D.status === "expired" || lft <= 0;
+    h += `<div class="card"><div class="q"><span>📦 حجم باقی‌مونده</span><b>${mb(lft)} از ${gb(lim)}</b></div><div class="bar"><i style="width:${pct}%"></i></div>
+          <div class="hint" style="margin-top:6px">${limited ? "⛔ حجم این کانفیگ تموم شده؛ بعد از پایان اعتبارش کانفیگ تازه می‌گیری" : (D.expire ? "⏳ اعتبار: " + left_t(D.expire) + " دیگه" : "")}</div></div>
+          <div class="grid"><div>📍 لوکیشن<b>${esc(D.location || "—")}</b></div><div>🖥 سرورها<b>${FA((D.links || []).length)} سرور</b></div><div>⏳ اعتبار<b>${D.expire ? left_t(D.expire) : "—"}</b></div></div>`;
+  }
+  if (MODE === "own") {
+    h += `<div class="card"><div class="q"><span>👑 اشتراک من</span><button class="sm acc" onclick="ownSheet(true)">${OWN ? "ویرایش" : "＋ افزودن"}</button></div>
+          ${OWN ? `<div class="mono">${esc(OWN.length > 120 ? OWN.slice(0, 120) + "…" : OWN)}</div>` : `<div class="hint" style="margin-top:6px">هنوز اشتراکی اضافه نکردی.</div>`}</div>
+          <button class="btn2" onclick="go(D.vip || 'https://t.me/nufilter_vip_bot')">⭐ خرید کانفیگ اختصاصی</button><button class="btn2" onclick="vipSheet(true)">💎 مزایای اشتراک پولی</button>`;
+  }
+  if (!STANDALONE) h += instCard();
+  $("homecards").innerHTML = h;
+  $("instcard").innerHTML = STANDALONE ? `<b>✅ NF VPN روی صفحه‌ی گوشیت نصبه</b><div class="hint">هر وقت خواستی از همون آیکون بازش کن.</div>` : instInner();
+  // servers
+  const links = MODE === "own" ? ownLinks() : (D.links || []);
+  $("srvsub").textContent = (MODE === "own" ? "اشتراک من" : "رایگان") + " · " + FA(links.length) + " سرور";
+  $("srvlist").innerHTML = (links.length ? `<button class="btn" onclick="connect()">⚡ افزودن همه به ${a.name}</button><button class="btn2" onclick="copyAll()">📋 کپی همه‌ی کانفیگ‌ها</button>` : "") +
+    (links.map((l, i) => { const x = linkInfo(l); return `<div class="srv"><div class="f">${x.flag}</div><div class="tx"><b>${esc(x.name)}</b><small>${esc(x.tags)}</small></div>` +
+      `<button class="sm" onclick="copyOne(${i})">کپی</button></div>`; }).join("") ||
+     `<div class="empty">${MODE === "own" ? (OWN ? "اشتراک تو یه لینک سابه؛ سرورهاش توی برنامه‌ی اتصال دیده می‌شن." : "هنوز اشتراکی اضافه نکردی.") : "سروری نیست؛ ↻ رو بزن."}</div>`);
+  $("tgid").textContent = D.tg ? FA(D.tg) : "متصل ✅";
+  $("lgb").textContent = "هر حساب تلگرام، " + (D.limit ? gb(D.limit) : "حجم") + " رایگان";
+}
+function instInner(){
+  return `<b>📲 NF VPN رو روی صفحه‌ی آیفونت بذار</b>
+    <div class="step"><div class="n">۱</div><div><b>توی Safari دکمه‌ی Share <span style="font-size:16px">⬆︎</span> رو بزن</b><small>پایین صفحه، وسط</small></div></div>
+    <div class="step"><div class="n">۲</div><div><b>Add to Home Screen رو بزن</b><small>از این به بعد مثل یه برنامه باز می‌شه</small></div></div>`;
+}
+function instCard(){ return `<div class="card inst">${instInner()}</div>`; }
+function ownLinks(){ return OWN && !/^https?:\/\//i.test(OWN.trim()) ? OWN.split(/\s+/).filter(l => /^[a-z0-9]+:\/\//i.test(l)) : []; }
+
+/* ---------- connect = hand the subscription to the connection app ---------- */
+function connect(){
+  const a = APPS[APP];
+  if (MODE === "own") {
+    if (!OWN) { ownSheet(true); return; }
+    const t = OWN.trim();
+    if (/^https?:\/\//i.test(t)) { addTo(a, t, "own"); return; }
+    copyText(t).then(ok => { toast(ok ? "کانفیگ‌ها کپی شدن؛ توی " + a.name + " از Clipboard اضافه کن" : "کپی نشد"); setTimeout(() => openApp(a.open), 900); });
+    return;
+  }
+  if (!D.sub) { if (D.links && D.links.length) { copyAll(); return; } load(true); return; }
+  if (!LS.get("seen_apps", "")) { LS.set("seen_apps", "1"); appSheet(true); return; }
+  addTo(a, D.sub, "free");
+}
+function addTo(a, url, mode){
+  LS.set("added_" + mode + "_" + APP, url);
+  const t0 = Date.now();
+  openApp(a.add(url));
+  setTimeout(() => {  // still here and visible: the app isn't installed
+    if (!document.hidden && Date.now() - t0 < 2600) {
+      LS.set("added_" + mode + "_" + APP, null);
+      if (confirm(a.name + " روی گوشیت نصب نیست. از اپ‌استور نصبش کنی؟ (رایگانه)")) go(a.store);
+    }
+    render();
+  }, 1800);
+  render();
+}
+async function copySub(){ const u = MODE === "own" ? OWN : D.sub; if (!u) return; toast(await copyText(u) ? "لینک کپی شد ✅" : "کپی نشد"); }
+async function copyAll(){ const l = MODE === "own" ? ownLinks() : (D.links || []); toast(await copyText(l.join("\n")) ? "همه‌ی کانفیگ‌ها کپی شدن ✅" : "کپی نشد"); }
+async function copyOne(i){ const l = (MODE === "own" ? ownLinks() : (D.links || []))[i]; if (l) toast(await copyText(l) ? "کپی شد ✅" : "کپی نشد"); }
+function setMode(m){ MODE = m; LS.set("mode", m); render(); if (m === "own" && !OWN) ownSheet(true); }
+
+/* ---------- sheets ---------- */
+function appSheet(on){
+  if (on) {
+    $("applist").innerHTML = Object.keys(APPS).map(k => { const a = APPS[k];
+      return `<button class="app ${k === APP ? "on" : ""}" onclick="pickApp('${k}')"><div class="ico" style="background:${a.color}">${a.short}</div>` +
+             `<div><b>${a.name}</b><small>${a.sub}</small></div>${k === APP ? `<span class="r chip">✓ انتخاب شده</span>` : ""}</button>`; }).join("");
+    const a = APPS[APP];
+    $("appsteps").innerHTML = `<div class="step"><div class="n">۱</div><div><b>${a.name} رو نصب کن</b><small>یه بار برای همیشه · رایگان</small></div>` +
+      `<button class="sm acc" style="margin-right:auto" onclick="go('${a.store}')">اپ‌استور ↗</button></div>` +
+      `<div class="step"><div class="n">۲</div><div><b>دکمه‌ی پایین رو بزن</b><small>همه‌ی سرورها یکجا وارد ${a.name} می‌شن</small></div></div>` +
+      a.steps.map((s, i) => `<div class="step"><div class="n">${FA(i + 3)}</div><div><b>${s}</b></div></div>`).join("") +
+      `<div class="hint" style="margin-top:10px">🔄 سرورها هر روز خودکار به‌روز می‌شن. اگه یه روز وصل نشد، توی ${a.name} گزینه‌ی Update اشتراک رو بزن.</div>`;
+    $("appgo").textContent = "⚡ افزودن سرورها به " + a.name;
+  }
+  $("appsheet").classList.toggle("on", on);
+}
+function pickApp(k){ APP = k; LS.set("app", k); appSheet(true); render(); }
+function ownSheet(on){ if (on) $("owninp").value = OWN; $("ownsheet").classList.toggle("on", on); }
+async function pasteOwn(){ try { $("owninp").value = await navigator.clipboard.readText(); } catch(e){ toast("روی کادر نگه دار و Paste رو بزن"); } }
+function ownSave(v){
+  v = String(v || "").trim();
+  if (v && !/^(https?|vless|vmess|trojan|ss|hysteria2|hy2|tuic):\/\//i.test(v)) { toast("لینک درست نیست؛ باید با https:// یا vless:// و… شروع بشه"); return; }
+  OWN = v; LS.set("own", v || null); ownSheet(false); render(); toast(v ? "اشتراکت ذخیره شد ✅ حالا دکمه‌ی وسط رو بزن" : "پاک شد");
+}
+function vipSheet(on){
+  if (on) $("benlist").innerHTML = (D.benefits && D.benefits.length ? D.benefits : ["🚀 سرعت بسیار بالاتر", "♾ بدون محدودیت حجم روزانه", "🔒 اتصال پایدارتر حتی در ساعات شلوغ", "💬 پشتیبانی اختصاصی"])
+    .map(b => "<li>" + esc(b) + "</li>").join("");
+  $("vipsheet").classList.toggle("on", on);
+}
+const DON = {rial: "💳 حمایت ریالی (کارت بانکی)", trx: "ترون (TRX) — TRC20", usdt_trc20: "تتر (USDT) — TRC20", usdt_bep20: "تتر — BEP20", ton: "تون‌کوین (TON)"};
+function donSheet(on){
+  if (on) {
+    const d = D.donate || {};
+    $("donlist").innerHTML = Object.keys(DON).filter(k => d[k]).map(k => k === "rial"
+      ? `<button class="btn" onclick="go('${esc(d[k])}')">${DON[k]}</button>`
+      : `<div class="card"><div class="q"><span>${DON[k]}</span><button class="sm acc" onclick="copyDon('${k}')">کپی</button></div><div class="mono">${esc(d[k])}</div></div>`).join("") ||
+      `<div class="empty">به‌زودی</div>`;
+  }
+  $("donsheet").classList.toggle("on", on);
+}
+async function copyDon(k){ toast(await copyText((D.donate || {})[k] || "") ? "آدرس کپی شد ✅" : "کپی نشد"); }
+async function shareApp(){
+  const url = location.origin + "/iphone/";
+  const text = "🚀 فیلترشکن رایگان NF VPN برای آیفون\nفقط با یه لمس وصل شو!\n\n📥 " + url + "\n✈️ " + (D.channel || "https://t.me/NUFiLTER");
+  try { if (navigator.share) { await navigator.share({text}); return; } } catch(e){ return; }
+  toast(await copyText(text) ? "متن کپی شد ✅" : "کپی نشد");
+}
+
+/* ---------- Telegram proxies ---------- */
+async function loadPx(force){
+  if (PX && !force) return;
+  $("pxlist").innerHTML = `<div class="empty">در حال دریافت…</div>`;
+  try {
+    const r = await fetch("/free/api/proxies"); const j = await r.json();
+    PX = (j.proxies || []).slice(0, 40);
+  } catch(e){ PX = null; $("pxlist").innerHTML = `<div class="empty">دریافت نشد؛ ↻ رو بزن</div>`; return; }
+  $("pxlist").innerHTML = PX.map((p, i) => `<div class="srv"><div class="f">🛰</div><div class="tx"><b>پروکسی ${FA(i + 1)}</b><small>${esc(p.server)}:${p.port}</small></div>` +
+    `<button class="sm acc" onclick="pxGo(${i})">اتصال</button></div>`).join("") || `<div class="empty">فعلاً پروکسی فعالی نیست</div>`;
+}
+function pxGo(i){ const p = PX[i]; if (p) go("https://t.me/proxy?server=" + encodeURIComponent(p.server) + "&port=" + p.port + "&secret=" + encodeURIComponent(p.secret)); }
+
+/* ---------- start ---------- */
+(function(){
+  try { D = JSON.parse(LS.get("cache", "{}")) || {}; } catch(e){ D = {}; }
+  if (DEMO) { SESSION = SESSION || "demo"; }
+  if (!SESSION) { render(); tab("login"); return; }
+  render(); tab("home"); load(false);
+})();
+</script>
+</body>
+</html>

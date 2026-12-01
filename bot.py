@@ -77,7 +77,12 @@ def home_kb(uid):
     rows = []
     if db.get_setting("vpn_file_id"):
         rows.append([("🤖 دانلود اپ اندروید", "apk")])
+    if C.public_base():
+        rows.append([("🍏 برنامه‌ی آیفون (جدید)", C.public_base() + "/iphone/")])
     rows.append([("🍏 آیفون / بقیه‌ی گوشی‌ها", "ios")])
+    if db.get_setting("win_path") and C.public_base():
+        rows.append([("💻 ویندوز ۱۰ و ۱۱", C.public_base() + "/download/windows")] +
+                    ([("💻 ویندوز ۷ و ۸", C.public_base() + "/download/windows7")] if db.get_setting("win7_path") else []))
     rows.append([("🆕 تازه‌های برنامه", "nw:0")])
     rows.append([("📚 آموزش", "h:g"), ("❓ سؤالات متداول", "h:f")])
     rows.append([("🎫 پشتیبانی (تیکت)", "tk"), ("✈️ کانال ما", s["channel"])])
@@ -125,6 +130,9 @@ async def apk_kb(extra=None):
         except TgError:
             me = ""
     rows = [[("🛡 چرا هشدار ناامن می‌ده؟", f"https://t.me/{me}?start=safe")]] if me else []
+    if db.get_setting("win_path") and C.public_base():
+        rows.append([("💻 ویندوز ۱۰ و ۱۱", C.public_base() + "/download/windows")] +
+                    ([("💻 ویندوز ۷ و ۸", C.public_base() + "/download/windows7")] if db.get_setting("win7_path") else []))
     return kb(rows + (extra or [])) if rows or extra else None
 
 
@@ -208,7 +216,8 @@ async def send_ios(chat_id, uid):
             await bot.send(chat_id, "<pre>" + esc("\n".join(part)) + "</pre>")
     else:
         await bot.send(chat_id, body)
-    rows = [[("📲 Happ", "https://apps.apple.com/app/id6504287215"), ("📲 V2Box Pro", "https://apps.apple.com/app/id6756966178")],
+    rows = ([[("🍏 برنامه‌ی NF VPN آیفون (جدید)", C.public_base() + "/iphone/")]] if C.public_base() else []) + \
+           [[("📲 Happ", "https://apps.apple.com/app/id6504287215"), ("📲 V2Box Pro", "https://apps.apple.com/app/id6756966178")],
             [("🔑 کانفیگ‌ها تک‌تک", "links"), ("🔄 کانفیگ دوباره", "ios")],
             [("🎫 پشتیبانی", "tk"), ("✈️ کانال ما", s["channel"])], [("🏠 منو", "home")]]
     await bot.send(chat_id, IOS_GUIDE.replace("{days}", fa(days_txt())).replace("{gb}", fa(s["ios_gb"])), kb(rows))
@@ -420,6 +429,7 @@ def admin_kb():
         [("⏳ مدت اعتبار کانفیگ آیفون/مینی‌اپ", "a:set:free_cfg_days")],
         [("📢 عضویت اجباری (کانال‌ها)", "a:jc"), ("🎭 استیکر پیام‌ها", "a:stk")],
         [("📊 آمار کامل", "a:st"), ("🔨 ساخت اپ اندروید", "a:build")],
+        [("🪟 ساخت نسخه‌ی ویندوز", "a:wbuild")],
         [("🔔 ارسال اعلان به گوشی‌ها", "a:ntf"), ("🗑 حذف آخرین اعلان", "a:ntfdel")],
         [("📣 پیام همگانی", "a:bc:copy"), ("↪️ فوروارد همگانی", "a:bc:fwd")],
         [("📰 تغییرات (مینی‌اپ news)", "a:cl"), ("👥 ربات گروه کامنت‌ها", "a:grp")],
@@ -712,6 +722,12 @@ async def admin_cb(chat_id, uid, msg_id, act):
             return
         asyncio.create_task(build_task(chat_id))
         return
+    elif act == "wbuild":
+        if BUILD_LOCK.locked():
+            await bot.send(chat_id, "⏳ ساخت اپ از قبل در جریانه؛ صبر کن تموم بشه.")
+            return
+        asyncio.create_task(win_task(chat_id))
+        return
     elif act == "post":
         await post_to_channel(chat_id)
         return
@@ -835,6 +851,51 @@ async def build_task(chat_id):
             await bot.call("deleteMessage", chat_id=chat_id, message_id=note["message_id"])
         except TgError:
             pass
+        await win_build(chat_id, vc, vn)
+
+
+async def win_task(chat_id):
+    async with BUILD_LOCK:
+        vc = int(db.get_setting("vpn_version_code", "0") or 0)
+        if not vc or not C.PUBLIC_HOST:
+            await bot.send(chat_id, "⚠️ اول یه بار اپ اندروید رو بساز؛ نسخه‌ی ویندوز همون شماره‌ی نسخه رو می‌گیره.")
+            return
+        await win_build(chat_id, vc, db.get_setting("vpn_version", f"1.{vc}"))
+
+
+async def win_build(chat_id, vc, vn):
+    """The Windows zip (same version number as the Android app). Failing here never affects the Android build."""
+    import winbuild
+    note = await bot.send(chat_id, f"🪟 در حال ساخت نسخه‌ی ویندوز {fa(vn)}…")
+    try:
+        paths, logtxt = await winbuild.build(C.APP_NAME, C.PUBLIC_HOST, C.PORT, C.CERT_PATH, server._page("vpnui.html"), vc, vn)
+    except Exception as e:
+        log.exception("win build")
+        paths, logtxt = {}, repr(e)
+    try:
+        await bot.call("deleteMessage", chat_id=chat_id, message_id=note["message_id"])
+    except TgError:
+        pass
+    if not paths:
+        await bot.send(chat_id, "❌ نسخه‌ی ویندوز ساخته نشد:\n<pre>" + esc(logtxt[-2500:]) + "</pre>")
+        return
+    base = C.public_base()
+    names = {"win": ("win_path", "ویندوز ۱۰ و ۱۱", "/download/windows"), "win7": ("win7_path", "ویندوز ۷ و ۸", "/download/windows7")}
+    for target, path in paths.items():
+        key, label, route = names[target]
+        old = db.get_setting(key)
+        db.set_setting(key, path)
+        if old and old != path and os.path.exists(old):
+            os.remove(old)
+        link = base + route if base else ""
+        try:
+            await bot.send_document(chat_id, path=path, filename=os.path.basename(path),
+                                    caption=f"🪟 فایل نصبی {label} — نسخه‌ی {fa(vn)} ✅\n\nلینک دانلود برای کاربرا:\n{esc(link)}")
+        except TgError as e:
+            await bot.send(chat_id, f"🪟 فایل نصبی {label} ساخته شد ✅ (ارسال در تلگرام نشد: {esc(e)})\n\nلینک دانلود:\n{esc(link)}")
+    db.set_setting("win_version", vn)
+    if len(paths) < 2:
+        await bot.send(chat_id, "⚠️ بخشی ساخته نشد:\n<pre>" + esc(logtxt[-1500:]) + "</pre>")
 
 
 async def post_to_channel(chat_id):
@@ -1121,6 +1182,9 @@ async def on_message(m):
         arg = text.split(maxsplit=1)[1] if " " in text else ""
         if arg.startswith("w_"):  # confirmation from the iPhone/computer web app
             await web_confirm(chat_id, uid, arg[2:])
+            return
+        if arg.startswith("i_"):  # login from the iPhone home-screen app
+            await iphone_confirm(chat_id, uid, arg[2:])
             return
         if arg == "news":
             await send_news(chat_id)
@@ -1595,7 +1659,7 @@ def join_kb(missing, done_cb):
 
 async def join_gate(chat_id, uid, text=""):
     """Forced channel join for the bot. Returns True if the user may continue."""
-    if is_admin(uid) or not force_join() or text.startswith("/start w_"):
+    if is_admin(uid) or not force_join() or text.startswith(("/start w_", "/start i_")):
         return True
     miss = await missing_channels(uid)
     if not miss:
@@ -1664,6 +1728,30 @@ async def web_confirm(chat_id, uid, code, msg_id=None):
         await bot.send(chat_id, msg, kb([back]) if back else None)
 
 
+async def iphone_confirm(chat_id, uid, code, msg_id=None):
+    import iphoneapp
+    miss = await missing_channels(uid, retry=bool(msg_id)) if force_join() else []
+    if miss:
+        text = ("📢 <b>برای ورود به NF VPN آیفون، اول عضو " + ("کانال‌های" if len(miss) > 1 else "کانال") + " ما شو</b>\n\n"
+                "۱. روی دکمه‌ی عضویت بزن و Join کن.\n۲. برگرد و «✅ عضو شدم» رو بزن.")
+        k = join_kb(miss, "ij:" + code)
+        if msg_id:
+            await bot.edit(chat_id, msg_id, text + "\n\n❌ هنوز عضو نشدی!", k)
+        else:
+            await bot.send(chat_id, text, k)
+        return
+    db.touch_user(uid)
+    if iphoneapp.confirm(code, uid):
+        msg = ("✅ <b>وارد شدی!</b>\n\nبرگرد به برنامه‌ی <b>NF VPN</b> روی آیفونت؛ چند ثانیه‌ی دیگه خودش باز می‌شه 🍏\n\n"
+               "💡 اگه هنوز NF VPN رو روی صفحه‌ی گوشیت نذاشتی: توی Safari دکمه‌ی Share و بعد «Add to Home Screen» رو بزن.")
+    else:
+        msg = "⌛️ این لینک ورود منقضی شده. توی NF VPN دوباره «ورود با تلگرام» رو بزن."
+    if msg_id:
+        await bot.edit(chat_id, msg_id, msg)
+    else:
+        await bot.send(chat_id, msg)
+
+
 async def on_callback(c):
     uid = c["from"]["id"]
     msg = c.get("message") or {}
@@ -1682,10 +1770,12 @@ async def on_callback(c):
         await on_group_callback(c, msg, data)
         return
     await bot.answer(c["id"])
-    if not data.startswith("wj:") and not await join_gate(chat_id, uid):
+    if not data.startswith(("wj:", "ij:")) and not await join_gate(chat_id, uid):
         return
     if data.startswith("wj:"):
         await web_confirm(chat_id, uid, data[3:], msg.get("message_id"))
+    elif data.startswith("ij:"):
+        await iphone_confirm(chat_id, uid, data[3:], msg.get("message_id"))
     elif data == "home":
         TICKET.pop(uid, None)
         await send_home(chat_id, uid)

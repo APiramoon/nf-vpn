@@ -499,3 +499,32 @@ def clean_summary(days=3):
                  "GROUP BY ip ORDER BY n DESC, ping ASC LIMIT 3", (g["kind"], g["asn"], since))
         out.append((g["kind"], g["asn"], g["isp"] or "", g["reports"], g["people"], [(t["ip"], t["n"], t["ping"]) for t in top]))
     return out
+
+
+# ---- iPhone web app (home-screen app): login with Telegram, the session is kept on the phone ----
+_conn.executescript("""
+CREATE TABLE IF NOT EXISTS iphone_sessions (token TEXT PRIMARY KEY, tg_id INTEGER NOT NULL, created_at INTEGER NOT NULL, seen_at INTEGER);
+CREATE INDEX IF NOT EXISTS iphone_sessions_tg ON iphone_sessions(tg_id);
+""")
+_conn.commit()
+
+
+def iphone_session_add(token, tg_id):
+    now = int(time.time())
+    _q("INSERT OR REPLACE INTO iphone_sessions(token, tg_id, created_at, seen_at) VALUES(?,?,?,?)", (token, int(tg_id), now, now), write=True)
+
+
+def iphone_session_get(token):
+    r = _q("SELECT tg_id FROM iphone_sessions WHERE token=?", (token,), one=True)
+    if r:
+        _q("UPDATE iphone_sessions SET seen_at=? WHERE token=?", (int(time.time()), token), write=True)
+    return int(r["tg_id"]) if r else 0
+
+
+def iphone_session_del(token):
+    _q("DELETE FROM iphone_sessions WHERE token=?", (token,), write=True)
+
+
+def iphone_stats():
+    r = _q("SELECT COUNT(DISTINCT tg_id) n FROM iphone_sessions", one=True)
+    return int(r["n"] or 0) if r else 0

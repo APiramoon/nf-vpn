@@ -172,6 +172,41 @@ def _page(name):
         return f.read()
 
 
+async def iphone_api(act, body, ip):
+    import iphoneapp
+    import webfree
+    try:
+        js = json.loads(body.decode() or "{}")
+        if not isinstance(js, dict):
+            js = {}
+    except ValueError:
+        js = {}
+    if act == "login":
+        return _json(*iphoneapp.login_start(webfree.BOT_USERNAME))
+    if act == "poll":
+        return _json(*iphoneapp.poll(str(js.get("code", ""))))
+    if act == "logout":
+        iphoneapp.logout(str(js.get("session", "")))
+        return _json(200, {"ok": True})
+    if act == "config":
+        tg = iphoneapp.user(str(js.get("session", "")))
+        if not tg:
+            return _json(401, {"error": "دوباره با تلگرام وارد شو", "login": True})
+        db.touch_user(tg)
+        code, data = await freevpn.config_for_telegram(tg)
+        if isinstance(data, dict):
+            data.pop("configs", None)  # the page only needs the links
+            info = app_info()
+            data.update({k: info[k] for k in ("news", "help", "donate", "popup") if k in info})
+            data["support"] = C.SUPPORT_URL
+            data["bot"] = webfree.BOT_USERNAME
+            data["days"] = freevpn.config_days()
+            data["tg"] = tg
+        db.count_inc("iphone_open")
+        return _json(code, data)
+    return _json(404, {"error": "not found"})
+
+
 async def route(method, path, headers, body, ip):
     """Returns (status, headers, body bytes)."""
     full_path, path = path, path.split("?", 1)[0]
@@ -193,7 +228,8 @@ async def route(method, path, headers, body, ip):
             data = {"error": "نسخه‌ی برنامه‌ت قدیمیه؛ لطفاً نسخه‌ی جدید NF VPN رو نصب کن 🙏", "update": True,
                     "download": (C.public_base() + "/download") if C.public_base() else ""}
             return 426, {"Content-Type": "application/json; charset=utf-8"}, json.dumps(data, ensure_ascii=False).encode()
-        code, data = await freevpn.config_for(device, ip=ip, platform="android")
+        plat = "windows" if js.get("platform") == "windows" else "android"
+        code, data = await freevpn.config_for(device, ip=ip, platform=plat)
         if code == 200:
             db.count_inc("app_open")
             db.seen("app", device)
@@ -271,6 +307,19 @@ async def route(method, path, headers, body, ip):
             js = {}
         code, data = await webfree.config_for(str(js.get("token", "")), ip)
         return _json(code, data)
+    if path in ("/iphone", "/iphone/") and method in ("GET", "HEAD"):
+        return 200, {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache"}, _page("iphone.html").encode()
+    if path == "/iphone/manifest.json":
+        man = {"name": "NF VPN", "short_name": "NF VPN", "start_url": "/iphone/", "scope": "/iphone/", "display": "standalone",
+               "background_color": "#05081a", "theme_color": "#05081a", "lang": "fa", "dir": "rtl",
+               "icons": [{"src": "/iphone/icon.png", "sizes": "192x192", "type": "image/png"}]}
+        return 200, {"Content-Type": "application/manifest+json", "Cache-Control": "public, max-age=86400"}, json.dumps(man, ensure_ascii=False).encode()
+    if path == "/iphone/icon.png" and method in ("GET", "HEAD"):
+        import base64
+        from icons import ICONS
+        return 200, {"Content-Type": "image/png", "Cache-Control": "public, max-age=604800"}, base64.b64decode(ICONS["xxxhdpi"])
+    if path.startswith("/iphone/api/") and method == "POST":
+        return await iphone_api(path[len("/iphone/api/"):], body, ip)
     if path in ("/ios", "/ios/") and method == "GET":
         return 200, {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache"}, _page("freeios.html").encode()
     if path == "/ios/api/free" and method == "POST":
@@ -302,6 +351,15 @@ async def route(method, path, headers, body, ip):
         return await support_api(method, headers, body, ip)
     if path == "/free/api/cleanips":
         return await cleanips_api(method, full_path, headers, body)
+    if path in ("/download/windows", "/windows", "/download/windows7", "/windows7") and method == "GET":
+        w7 = path.endswith("7")
+        z = db.get_setting("win7_path" if w7 else "win_path")
+        if z and os.path.exists(z):
+            db.count_inc("download_win7" if w7 else "download_win")
+            return 200, {"Content-Type": "application/vnd.microsoft.portable-executable", "Cache-Control": "no-cache, no-transform",
+                         "X-File-Size": str(os.path.getsize(z)),
+                         "Content-Disposition": f'attachment; filename="{os.path.basename(z)}"'}, ("file", z)
+        return 404, {"Content-Type": "text/plain; charset=utf-8"}, "نسخه‌ی ویندوز هنوز آماده نیست.".encode()
     if path in ("/apk", "/download", "/download/") and method == "GET":
         apk = db.get_setting("apk_path")
         if apk and os.path.exists(apk):
