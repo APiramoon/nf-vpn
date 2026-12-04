@@ -4,6 +4,9 @@
 
 A free, open-source VPN: an Android app and a Windows app built on the Xray core, a web app for iPhone, and a Telegram bot that runs it all on top of a [Marzban](https://github.com/Gozargah/Marzban) panel.
 
+
+> 🍏 **آموزش تصویری نصب روی آیفون** (فیلم + عکس): [docs/iphone](docs/iphone/README.md)
+
 ## دانلود · Download
 📲 **[دانلود NF VPN نسخه‌ی 1.30 (اندروید ۵ به بالا)](https://github.com/nufilter/nf-vpn/raw/main/releases/NF-VPN-1.30.apk)**
 
