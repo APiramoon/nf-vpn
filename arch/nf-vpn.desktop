@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=NF VPN
+GenericName=VPN Client
+Comment=Free, open-source Xray-based VPN client
+Exec=nf-vpn
+Icon=network-vpn
+Terminal=false
+Categories=Network;Security;
+Keywords=vpn;xray;proxy;tun;nufilter;
+StartupNotify=true

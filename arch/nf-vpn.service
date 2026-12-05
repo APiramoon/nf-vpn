@@ -1,0 +1,13 @@
+[Unit]
+Description=NF VPN Service (Headless / TUN)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/nf-vpn --headless --port 18080
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
