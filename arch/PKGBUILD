@@ -1,0 +1,42 @@
+# Maintainer: NF VPN <https://github.com/nufilter/nf-vpn>
+pkgname=nf-vpn
+pkgver=1.30.0
+pkgrel=1
+pkgdesc="Free, open-source Xray-based VPN client for Arch Linux (NUFiLTER)"
+arch=('any')
+url="https://github.com/nufilter/nf-vpn"
+license=('GPL-3.0-or-later')
+depends=('python' 'xray' 'iproute2' 'nftables')
+optdepends=(
+    'python-gobject: native GTK/WebKit2 window'
+    'webkit2gtk-4.1: native GTK/WebKit2 window'
+    'gtk3: native GTK/WebKit2 window'
+    'polkit: privilege elevation for TUN mode and Kill Switch'
+)
+source=("$pkgname-$pkgver.tar.gz::https://github.com/nufilter/nf-vpn/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+    local srcdir_root="$srcdir/nf-vpn-$pkgver"
+    if [ ! -d "$srcdir_root" ]; then
+        srcdir_root="$srcdir/nf-vpn"
+    fi
+
+    install -dm755 "$pkgdir/usr/lib/nf-vpn"
+    cp -r "$srcdir_root/arch/nf_vpn" "$pkgdir/usr/lib/nf-vpn/"
+
+    install -dm755 "$pkgdir/usr/share/nf-vpn"
+    install -Dm644 "$srcdir_root/vpnui.html" "$pkgdir/usr/share/nf-vpn/vpnui.html"
+    cp -r "$srcdir_root/appfonts" "$pkgdir/usr/share/nf-vpn/"
+
+    install -dm755 "$pkgdir/usr/bin"
+    cat << 'EOF' > "$pkgdir/usr/bin/nf-vpn"
+#!/bin/sh
+PYTHONPATH=/usr/lib/nf-vpn exec python3 -m nf_vpn "$@"
+EOF
+    chmod 755 "$pkgdir/usr/bin/nf-vpn"
+
+    install -Dm644 "$srcdir_root/arch/nf-vpn.desktop" "$pkgdir/usr/share/applications/nf-vpn.desktop"
+    install -Dm644 "$srcdir_root/arch/nf-vpn.service" "$pkgdir/usr/lib/systemd/system/nf-vpn.service"
+    install -Dm644 "$srcdir_root/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
