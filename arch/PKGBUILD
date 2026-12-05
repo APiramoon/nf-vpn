@@ -6,8 +6,9 @@ pkgdesc="Free, open-source Xray-based VPN client for Arch Linux (NUFiLTER)"
 arch=('any')
 url="https://github.com/nufilter/nf-vpn"
 license=('GPL-3.0-or-later')
-depends=('python' 'xray' 'iproute2' 'nftables')
+depends=('python' 'iproute2' 'nftables')
 optdepends=(
+    'xray: Xray-core binary (install from AUR or via install-arch.sh)'
     'python-gobject: native GTK/WebKit2 window'
     'webkit2gtk-4.1: native GTK/WebKit2 window'
     'gtk3: native GTK/WebKit2 window'
