@@ -48,10 +48,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="nf-vpn", description="NF VPN for Arch Linux")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--port", type=int, default=0, help="Local UI HTTP port (default: random)")
+    parser.add_argument("--server", default="", help="Backend server URL (e.g. https://example.com:8443)")
     parser.add_argument("--headless", action="store_true", help="Run without opening a GUI window")
     args = parser.parse_args(argv)
 
     server, port, bridge = start_server("127.0.0.1", args.port)
+    if args.server:
+        bridge.srv_base = args.server.rstrip("/")
     url = f"http://127.0.0.1:{port}/"
     print(f"NF VPN listening on {url}", flush=True)
 

@@ -34,6 +34,13 @@ class Bridge:
         self.socks_port = 10808
         self.http_port = 10809
         self.srv_base = DEFAULT_SRV_BASE
+        self.app_config: dict = {
+            "platform": "windows",
+            "os": "linux",
+            "version": __version__,
+            "socksPort": self.socks_port,
+            "httpPort": self.http_port,
+        }
         self._load_state()
         self._ssl_ctx = ssl.create_default_context()
         self._ssl_ctx.check_hostname = False
@@ -41,14 +48,23 @@ class Bridge:
 
     def _load_state(self):
         os.makedirs(STATE_DIR, exist_ok=True)
-        if os.path.isfile(CONFIG_FILE):
-            try:
-                with open(CONFIG_FILE, "r", encoding="utf-8") as f:
-                    data = json.load(f)
-                self.mode = data.get("mode", "proxy")
-                self.kill_switch = bool(data.get("kill_switch", False))
-            except (OSError, json.JSONDecodeError):
-                pass
+        for cfg_path in ("/usr/share/nf-vpn/config.json", CONFIG_FILE):
+            if os.path.isfile(cfg_path):
+                try:
+                    with open(cfg_path, "r", encoding="utf-8") as f:
+                        data = json.load(f)
+                    if "mode" in data:
+                        self.mode = data["mode"]
+                    if "kill_switch" in data:
+                        self.kill_switch = bool(data["kill_switch"])
+                    host = data.get("host", "")
+                    port = int(data.get("port", 443) or 443)
+                    if host:
+                        self.srv_base = f"https://{host}:{port}"
+                        self.app_config.update(data)
+                        self.app_config["platform"] = "windows"
+                except (OSError, json.JSONDecodeError, ValueError):
+                    pass
 
     def _save_state(self):
         os.makedirs(STATE_DIR, exist_ok=True)
@@ -100,13 +116,7 @@ class Bridge:
         n = lambda i: int(args[i]) if i < len(args) and args[i] is not None else 0
 
         if method == "getConfig":
-            return json.dumps({
-                "platform": "windows",
-                "os": "linux",
-                "version": __version__,
-                "socksPort": self.socks_port,
-                "httpPort": self.http_port,
-            })
+            return json.dumps(self.app_config)
 
         if method == "getDevice":
             return self.get_device_id()
