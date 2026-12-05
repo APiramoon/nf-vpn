@@ -6,8 +6,26 @@ if ! command -v pacman >/dev/null 2>&1; then
     exit 1
 fi
 
-echo "==> Installing dependencies (python, xray, iproute2, nftables, polkit)..."
-sudo pacman -S --needed --noconfirm python xray iproute2 nftables polkit
+echo "==> Installing dependencies (python, iproute2, nftables, polkit, curl, unzip)..."
+sudo pacman -S --needed --noconfirm python iproute2 nftables polkit curl unzip
+
+if ! command -v xray >/dev/null 2>&1; then
+    echo "==> xray not found in PATH; downloading Xray-core from GitHub..."
+    ARCH="$(uname -m)"
+    case "$ARCH" in
+        x86_64|amd64) XRAY_ZIP="Xray-linux-64.zip" ;;
+        aarch64|arm64) XRAY_ZIP="Xray-linux-arm64-v8a.zip" ;;
+        *) echo "Unsupported architecture: $ARCH"; exit 1 ;;
+    esac
+    TMP_DIR="$(mktemp -d)"
+    curl -fSL "https://github.com/XTLS/Xray-core/releases/latest/download/${XRAY_ZIP}" -o "$TMP_DIR/xray.zip"
+    unzip -qo "$TMP_DIR/xray.zip" -d "$TMP_DIR/xray"
+    sudo install -Dm755 "$TMP_DIR/xray/xray" /usr/local/bin/xray
+    sudo install -dm755 /usr/local/share/xray
+    [ -f "$TMP_DIR/xray/geoip.dat" ] && sudo install -Dm644 "$TMP_DIR/xray/geoip.dat" /usr/local/share/xray/geoip.dat
+    [ -f "$TMP_DIR/xray/geosite.dat" ] && sudo install -Dm644 "$TMP_DIR/xray/geosite.dat" /usr/local/share/xray/geosite.dat
+    rm -rf "$TMP_DIR"
+fi
 
 echo "==> Optional: installing GTK/WebKit2 for native window..."
 sudo pacman -S --needed --noconfirm python-gobject webkit2gtk-4.1 gtk3 || true
