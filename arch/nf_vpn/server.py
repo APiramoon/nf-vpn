@@ -77,7 +77,7 @@ def make_handler(hub: EventHub, bridge: Bridge):
                 self.wfile.write(data)
                 return
 
-            if path == "/events":
+            if path == "/__nf/ev" or path == "/events":
                 self.send_response(200)
                 self.send_header("Content-Type", "text/event-stream")
                 self.send_header("Cache-Control", "no-cache")
@@ -118,6 +118,25 @@ def make_handler(hub: EventHub, bridge: Bridge):
             self.send_error(404)
 
         def do_POST(self):
+            if self.path.startswith("/__nf/b/"):
+                method = self.path[len("/__nf/b/"):]
+                length = int(self.headers.get("Content-Length", "0"))
+                raw = self.rfile.read(length)
+                try:
+                    args = json.loads(raw.decode("utf-8"))
+                    if not isinstance(args, list):
+                        args = []
+                    res = bridge.call(method, args)
+                except Exception as e:
+                    res = json.dumps({"error": str(e)})
+                data = res.encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/plain; charset=utf-8")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
+
             if self.path == "/bridge":
                 length = int(self.headers.get("Content-Length", "0"))
                 raw = self.rfile.read(length)
