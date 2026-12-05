@@ -68,6 +68,29 @@ cd windows/setup && GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H window
 ```
 برای ویندوز ۷ و ۸ (`GOARCH=386`) باید با Go ۱.۲۴ وصله‌شده ساخته بشه (جایگزین `ProcessPrng` با `RtlGenRandom` و `LoadLibraryW`)، چون Go از ۱.۲۱ به بعد ویندوز ۷ رو پشتیبانی نمی‌کنه.
 
+## نصب روی آرچ لینوکس · Installing on Arch Linux
+کلاینت دسکتاپ آرچ لینوکس در [`arch/`](arch/README.md) قرار داره و از هسته‌ی رسمی `xray` در مخزن `[extra]`، پروکسی سیستم (GNOME/KDE)، حالت TUN (`nfvpn0`) و قفل ضد نشت (`nftables`) پشتیبانی می‌کنه.
+
+**روش اول: نصب سریع با اسکریپت**
+```bash
+git clone https://github.com/nufilter/nf-vpn.git
+cd nf-vpn/arch
+bash install-arch.sh
+```
+
+**روش دوم: ساخت پکیج با `makepkg`**
+```bash
+cd nf-vpn/arch
+makepkg -si
+```
+
+**اجرا · Running:**
+```bash
+nf-vpn            # پنجره‌ی دسکتاپ (GTK/WebKit2 یا مرورگر)
+nf-vpn --headless # اجرای بدون پنجره (سرویس)
+```
+> پیش‌نیازها: `python`، `xray`، `iproute2`، `nftables` (و به‌صورت اختیاری `python-gobject`، `webkit2gtk-4.1`، `gtk3`، `polkit`).
+
 ## فونت‌ها · Fonts
 فونت‌های IBM Plex، Sora و JetBrains Mono تحت مجوز SIL OFL 1.1 همراه پروژه هستن ([`appfonts/LICENSES.txt`](appfonts/LICENSES.txt)). فونت‌های فارسی دیگه (`appfonts/f-*.woff`) همراه مخزن نیستن؛ اگه مجوز استفاده‌شون رو داری، داخل `appfonts/` بذارشون.
 
